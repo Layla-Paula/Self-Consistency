@@ -2,8 +2,8 @@
 
 Repositório do Trabalho de Conclusão de Curso (TCC) de Engenharia de Software do UniAcademia – Centro Universitário, desenvolvido em 2026.
 
-Autora: Layla de Paula Silva<br>
-Orientador: Evaldo de Oliveira da Silva
+**Autora:** Layla de Paula Silva<br>
+**Orientador:** Evaldo de Oliveira da Silva
 
 O trabalho compara três técnicas de *prompting* no modelo **Llama 3.2 3B**, executado localmente com o [Ollama](https://ollama.com):
 
@@ -12,10 +12,6 @@ O trabalho compara três técnicas de *prompting* no modelo **Llama 3.2 3B**, ex
 - **Self-Consistency (SC)**: várias respostas por questão (com temperatura maior que zero) e escolha da resposta mais frequente por votação.
 
 A pergunta central é se o ganho de acurácia da SC compensa o custo de gerar várias respostas por questão.
-
-Este README segue o diagrama de atividades do trabalho.
-
-![Diagrama de atividades do experimento](docs/diagrama_atividades.png)
 
 ## Estrutura do projeto
 
@@ -32,6 +28,8 @@ Self-Consistency/
 │   ├── avaliacao/
 │   ├── preparacao/
 │   ├── agente_censo.py
+│   ├── ambiente.py
+│   ├── revisao_humana.py
 │   ├── consulta_censo.py
 │   ├── gerar_dicionario.py
 │   ├── protocolo_experimentos.py
@@ -46,9 +44,9 @@ Self-Consistency/
 │   ├── few_shot/
 │   ├── chain_of_thought/
 │   ├── self_consistency/
-│   └── metricas/
+│   ├── metricas/
+│   └── usc_exploratorio/
 ├── testes/
-├── usc_exploratorio/
 ├── recuperar_falhas.py
 ├── requirements.txt
 └── README.md
@@ -189,8 +187,8 @@ O arquivo guarda as respostas, a acurácia, os tokens usados e o ambiente em que
 Falhas técnicas (por exemplo, o Ollama sem resposta) não são respostas erradas. Para refazer só as questões com falha da SC, sem sobrescrever o arquivo original:
 
 ```bash
-python recuperar_falhas.py resultados/self_consistency             # lista as falhas, sem consultar o Ollama
-python recuperar_falhas.py resultados/self_consistency --executar  # refaz as falhas e grava _recuperacao.json
+python recuperar_falhas.py resultados/self_consistency --simular   # lista as falhas, sem consultar o Ollama
+python recuperar_falhas.py resultados/self_consistency             # refaz as falhas e grava _recuperacao.json
 ```
 
 ### 8. Análise dos resultados
@@ -226,10 +224,10 @@ Dessa forma, o custo-benefício da Self-Consistency depende do tipo de tarefa e 
 
 ## Referências científicas
 
-- Brown et al. (2020). *Language Models are Few-Shot Learners*.
-- Wei et al. (2022). *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*.
-- Wang et al. (2022). *Self-Consistency Improves Chain of Thought Reasoning in Language Models*.
-- Chen et al. (2023). *Universal Self-Consistency for Large Language Model Generation*.
+- Brown et al. (2020). [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165).
+- Wei et al. (2022). [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903).
+- Wang et al. (2022). [Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://arxiv.org/abs/2203.11171).
+- Chen et al. (2023). [Universal Self-Consistency for Large Language Model Generation](https://arxiv.org/abs/2311.17311).
 
 ## Testes
 
