@@ -1,0 +1,32 @@
+[
+  {
+    "id": "censo_2025_19",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "o parecer do juiz também contém um erro: afirma que a diferença é de mais de 300 vezes, quando a relação correta é de aproximadamente 3,14 vezes. A classificação como incorreta, entretanto, está adequada."
+  },
+  {
+    "id": "censo_2025_36",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "o parecer do juiz está correto na classificação, mas a diferença entre os sexos é pequena, aproximadamente 2,41%, e não necessariamente “significativa”, como afirma o parecer."
+  },
+  {
+    "id": "censo_2025_44",
+    "revisor": "layla",
+    "acertou": true,
+    "criterio": "o parecer do juiz está incorreto, pois exige uma explicação que não foi solicitada no enunciado."
+  },
+  {
+    "id": "censo_2025_48",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "o parecer do juiz está correto na classificação, mas deixou de apontar a contradição entre os próprios números apresentados pelo modelo e sua conclusão."
+  },
+  {
+    "id": "censo_2025_50",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "o parecer do juiz também apresenta uma interpretação equivocada. O valor porcentagem_rural = 1, mencionado pelo modelo, não comprova que todos os estudantes residentes na zona rural estudam em escolas rurais. O parecer está correto na classificação, mas não na justificativa."
+  }
+]

@@ -4,7 +4,7 @@
   "sha256_origem": "f036d124d45214191a33cc1acbfe2b91f827d31685d28b835da3d31978674ccc",
   "arquivo_revisoes": "chain_of_thought_censo_09112026_213647_659_recuperacao.revisoes.json",
   "revisor": "layla",
-  "gerado_em": "2026-11-11T00:05:56",
+  "gerado_em": "2026-11-12T16:26:36",
   "tecnica": "chain_of_thought",
   "dataset": "censo",
   "parametros": {

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "censo_2025_28",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "O modelo identifica corretamente que os Anos Iniciais possuem mais matrículas do que os Anos Finais e reconhece uma possível redução ao longo do Ensino Fundamental."
+  },
+  {
+    "id": "censo_2025_36",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "O parecer do juiz está correto."
+  }
+]

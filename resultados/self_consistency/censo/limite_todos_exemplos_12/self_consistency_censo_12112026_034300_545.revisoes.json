@@ -1,0 +1,44 @@
+[
+  {
+    "id": "censo_2025_25",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "o enunciado pergunta explicitamente qual dos dois contextos concentra mais matrículas, e o modelo não apresenta essa conclusão"
+  },
+  {
+    "id": "censo_2025_27",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "A resposta do modelo não corresponde à questão apresentada. Em vez de comparar as matrículas em Creche e Pré-Escola, apresenta informações sobre a média de matrículas por escola na rede municipal, que não têm relação com o enunciado."
+  },
+  {
+    "id": "censo_2025_28",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "o enunciado também pergunta o que essa diferença pode indicar sobre o fluxo escolar ao longo do Ensino Fundamental."
+  },
+  {
+    "id": "censo_2025_32",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "A resposta apresenta informações incorretas e não atende completamente ao enunciado."
+  },
+  {
+    "id": "censo_2025_34",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "A resposta do modelo não corresponde ao enunciado. Ela menciona uma organização por média de matrículas por escola, sem apresentar informações sobre a EJA."
+  },
+  {
+    "id": "censo_2025_36",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "A resposta do modelo apresenta valores incorretos para ambos os sexos e, consequentemente, calcula a razão de maneira equivocada."
+  },
+  {
+    "id": "censo_2025_43",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "O modelo identificou corretamente que a faixa etária de 4 a 5 anos possui mais matrículas.Entretanto, o enunciado também solicita que essa diferença seja relacionada à obrigatoriedade legal de matrícula na Pré-Escola a partir dos 4 anos."
+  }
+]

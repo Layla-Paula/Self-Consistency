@@ -1,6 +1,6 @@
 # Resultados experimentais — síntese para o TCC
 
-Atualizado em 11/11/2026 07:55. Execuções consideradas: **29**. As tabelas são recriadas a partir dos JSONs sempre que este script é executado.
+Atualizado em 12/11/2026 16:32. Execuções consideradas: **29**. As tabelas são recriadas a partir dos JSONs sempre que este script é executado.
 
 **Pergunta de pesquisa:** a Self-Consistency oferece ganhos de acurácia que compensam o aumento de tempo e tokens em relação a Few-shot e CoT?
 

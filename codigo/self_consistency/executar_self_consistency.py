@@ -37,8 +37,8 @@ except ImportError:
 from codigo.utils import MODELO_OLLAMA, SEMENTE_OLLAMA
 from codigo.ambiente import ambiente_atual
 MODELO = MODELO_OLLAMA
-TEMPERATURE = 0.3
-NUM_PREDICT = 2400
+TEMPERATURE = 0.7
+NUM_PREDICT = 1200
 N_AMOSTRAS = 5
 SALVAR_CADA = 10
 PASTA_BASE = Path("resultados/self_consistency")

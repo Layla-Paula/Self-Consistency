@@ -4,7 +4,7 @@
   "sha256_origem": "82fe6c9107df3fc534f734a46cca9df62d7d376bb906750bbdf5f4c8952a4690",
   "arquivo_revisoes": "self_consistency_censo_06112026_101955_256.revisoes.json",
   "revisor": "layla",
-  "gerado_em": "2026-11-10T18:16:27",
+  "gerado_em": "2026-11-12T16:26:36",
   "tecnica": "self_consistency",
   "dataset": "censo",
   "parametros": {

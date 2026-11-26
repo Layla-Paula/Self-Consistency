@@ -1,0 +1,20 @@
+[
+  {
+    "id": "censo_2025_28",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "a interpretação da diferença está incorreta. O modelo atribui a redução das matrículas a uma possível migração de estudantes para o Ensino Médio ou Técnico, o que não explica adequadamente a diferença entre as duas etapas do Ensino Fundamental."
+  },
+  {
+    "id": "censo_2025_48",
+    "revisor": "layla",
+    "acertou": true,
+    "criterio": "Embora o modelo não apresente os valores exatos (2.298.005 e 160.154), a questão não exige explicitamente esses números, mas uma comparação e interpretação do predomínio."
+  },
+  {
+    "id": "censo_2025_50",
+    "revisor": "layla",
+    "acertou": false,
+    "criterio": "A resposta do modelo não atende ao enunciado e apresenta valores incorretos."
+  }
+]
