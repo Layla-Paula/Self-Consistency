@@ -2,7 +2,7 @@
 
 Repositório do Trabalho de Conclusão de Curso (TCC) de Engenharia de Software do UniAcademia – Centro Universitário, desenvolvido em 2026.
 
-Autora: Layla de Paula Silva
+Autora: Layla de Paula Silva<br>
 Orientador: Evaldo de Oliveira da Silva
 
 O trabalho compara três técnicas de *prompting* no modelo **Llama 3.2 3B**, executado localmente com o [Ollama](https://ollama.com):
@@ -12,6 +12,10 @@ O trabalho compara três técnicas de *prompting* no modelo **Llama 3.2 3B**, ex
 - **Self-Consistency (SC)**: várias respostas por questão (com temperatura maior que zero) e escolha da resposta mais frequente por votação.
 
 A pergunta central é se o ganho de acurácia da SC compensa o custo de gerar várias respostas por questão.
+
+Este README segue o diagrama de atividades do trabalho.
+
+![Diagrama de atividades do experimento](docs/diagrama_atividades.png)
 
 ## Estrutura do projeto
 
@@ -26,8 +30,10 @@ Self-Consistency/
 │   │   ├── prompts.py
 │   │   └── votacao.py
 │   ├── avaliacao/
+│   ├── preparacao/
 │   ├── agente_censo.py
 │   ├── consulta_censo.py
+│   ├── gerar_dicionario.py
 │   ├── protocolo_experimentos.py
 │   ├── monitor_ollama.py
 │   ├── analisar_resultados.py
@@ -41,6 +47,10 @@ Self-Consistency/
 │   ├── chain_of_thought/
 │   ├── self_consistency/
 │   └── metricas/
+├── testes/
+├── usc_exploratorio/
+├── recuperar_falhas.py
+├── requirements.txt
 └── README.md
 ```
 
@@ -59,7 +69,7 @@ cd Self-Consistency
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install requests tqdm psutil datasets deep-translator argostranslate python-docx openpyxl matplotlib
+python -m pip install -r requirements.txt
 ```
 
 No Linux ou no macOS, ative o ambiente com `source .venv/bin/activate`.
@@ -87,14 +97,16 @@ Todos os comandos partem da raiz do projeto.
 
 ### 2. Preparação dos dados e conversão em JSON
 
-Os scripts baixam os conjuntos, traduzem o GSM8K e o AQuA-RAT para o português e geram um JSON final para cada conjunto. Os microdados do Censo são baixados do INEP e preparados com o dicionário de variáveis.
+Os scripts de `codigo/preparacao/` baixam os conjuntos, traduzem o GSM8K e o AQuA-RAT para o português com o Argos Translate (tradução local, sem internet depois de baixar o modelo de tradução) e geram um JSON final para cada conjunto. Os microdados do Censo são baixados do INEP e preparados com o dicionário de variáveis.
 
 ```bash
-python baixar_e_traduzir_gsm8k.py
-python baixar_e_traduzir_aqua_rat_argos.py
-python baixar_preparar_censo.py
-python gerar_dicionario.py
+python -m codigo.preparacao.baixar_e_traduzir_gsm8k_argos
+python -m codigo.preparacao.baixar_e_traduzir_aqua_rat_argos
+python -m codigo.preparacao.baixar_preparar_censo
+python -m codigo.gerar_dicionario
 ```
+
+O `baixar_preparar_censo` lê as 50 questões do arquivo `dados/censo_escolar/originais/Censo_Escolar_2025_50_Questoes.docx`. Para usar outro arquivo, passe `--docx CAMINHO`. Se o ZIP do INEP já estiver na pasta, use `--sem-download`.
 
 Os arquivos finais ficam em `dados/`, nos caminhos definidos em `codigo/utils.py`:
 
@@ -104,7 +116,7 @@ dados/aqua_rat/final/aqua_rat_ptbr_argos.json
 dados/censo_escolar/final/censo_escolar_2025.json
 ```
 
-Os dados não são versionados no repositório.
+Os dados estão versionados no repositório (originais, JSONs finais, revisões do AQuA-RAT, microdados do Censo e o cache SQL). Por isso, não é preciso refazer a preparação para reproduzir os experimentos. Os scripts acima servem para gerar os arquivos de novo.
 
 ### 3. Ingestão dos dados no modelo local
 
@@ -122,16 +134,21 @@ python -m codigo.chain_of_thought.executar_cot
 python -m codigo.self_consistency.executar_self_consistency
 ```
 
-Os parâmetros ficam como constantes no início de cada script e em `codigo/protocolo_experimentos.py`:
+Os parâmetros ficam como constantes no início de cada script (`TEMPERATURE`, `NUM_PREDICT` e, na SC, `N_AMOSTRAS`) e em `codigo/protocolo_experimentos.py` (`LIMITES_PADRAO`, `N_EXEMPLOS_PADRAO` e `SEMENTE_EXEMPLOS`). Para rodar outra configuração, altere as constantes e execute de novo.
 
-| Parâmetro | Onde | Valores usados no trabalho |
+| Parâmetro | Experimento principal | Testes complementares |
 |---|---|---|
-| `TEMPERATURE` | cada `executar_*.py` | 0 no Few-Shot e no CoT. 0,3, 0,5 e 0,7 na SC |
-| `NUM_PREDICT` | cada `executar_*.py` | 1.200 e 2.400 tokens por resposta |
-| `N_AMOSTRAS` | `executar_self_consistency.py` | 5 respostas por questão na SC |
-| `LIMITES_PADRAO` | `protocolo_experimentos.py` | Quantidade de questões por conjunto (`None` usa todas) |
-| `N_EXEMPLOS_PADRAO` | `protocolo_experimentos.py` | 10 exemplos no GSM8K e no AQuA-RAT, 6 no Censo |
-| `SEMENTE_EXEMPLOS` | `protocolo_experimentos.py` | 42 |
+| Modelo | Llama 3.2 3B | Mesmo modelo |
+| `temperature`, Few-Shot e CoT | 0 | - |
+| `temperature`, SC | 0,7 | 0,3 e 0,5 |
+| `num_predict` | 1.200 e 2.400 | - |
+| `num_ctx` | 8.192 | - |
+| Amostras da SC | 5 | 3 |
+| Exemplos, GSM8K e AQuA-RAT | 10 | 100 |
+| Exemplos, Censo Escolar | 6 | 12 |
+| Questões, GSM8K e AQuA-RAT | 200 | Outros recortes |
+| Questões, Censo Escolar | 44 | 38, com 12 exemplos |
+| Semente | 42 | - |
 
 ### 5. Extração da resposta final
 
@@ -157,7 +174,7 @@ python -m codigo.revisao_humana revisar   ARQUIVO.json --revisor layla
 python -m codigo.revisao_humana kappa     ARQUIVO.json layla prof
 ```
 
-A acurácia do Censo só é calculada depois que todas as pendências são revisadas.
+Nos experimentos principais do Censo Escolar, a acurácia definitiva só é calculada após a revisão de todas as respostas pendentes. No teste exploratório do juiz de consenso, os resultados com avaliações pendentes são identificados como provisórios.
 
 ### 7. Registro dos resultados
 
@@ -190,6 +207,30 @@ O relatório traz o resumo por configuração, os tokens por técnica e as compa
 
 Teste exploratório, fora do método principal: `codigo/avaliacao/usc_censo.py` aplica às gerações já salvas da SC no Censo um juiz inspirado na Universal Self-Consistency (Chen et al., 2023).
 
+## Resultados principais
+
+A tabela apresenta a acurácia agregada das três técnicas nas configurações do experimento principal.
+
+| Conjunto | Limite de tokens | Few-Shot | CoT | SC |
+|---|---|---|---|---|
+| GSM8K | 1.200 | 10,3% | 63,1% | 71,3% |
+| GSM8K | 2.400 | 10,0% | 63,2% | 72,5% |
+| AQuA-RAT | 1.200 | 31,5% | 38,2% | 47,5% |
+| AQuA-RAT | 2.400 | 31,0% | 41,5% | 44,5% |
+| Censo Escolar | 1.200 | 17,0% | 13,6% | 10,2% |
+| Censo Escolar | 2.400 | 21,6% | 13,6% | 6,8% |
+
+Os resultados indicam que a Self-Consistency pode melhorar a acurácia em tarefas de raciocínio matemático, especialmente no GSM8K, mas apresenta um custo computacional superior (de 4,8 a 6,8 vezes os tokens da CoT por questão). No Censo Escolar, a técnica não apresentou ganhos de acurácia nas configurações principais.
+
+Dessa forma, o custo-benefício da Self-Consistency depende do tipo de tarefa e dos recursos computacionais disponíveis.
+
+## Referências científicas
+
+- Brown et al. (2020). *Language Models are Few-Shot Learners*.
+- Wei et al. (2022). *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*.
+- Wang et al. (2022). *Self-Consistency Improves Chain of Thought Reasoning in Language Models*.
+- Chen et al. (2023). *Universal Self-Consistency for Large Language Model Generation*.
+
 ## Testes
 
 Os testes não precisam do Ollama (o modelo é substituído por versões falsas):
@@ -200,6 +241,6 @@ python -m unittest discover -s testes -t .
 
 ## Autoria
 
-Layla Paula, com orientação do Prof. Evaldo de Oliveira da Silva, UniAcademia – Centro Universitário (Juiz de Fora, MG).
+Layla de Paula Silva, com orientação do Prof. Evaldo de Oliveira da Silva, UniAcademia – Centro Universitário (Juiz de Fora, MG).
 
 O uso de inteligência artificial no trabalho está declarado no artigo.
