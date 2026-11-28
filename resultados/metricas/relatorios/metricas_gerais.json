@@ -3,7 +3,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\gsm8k\\limite_2000_exemplos_10\\few_shot_gsm8k_24102026_173553_941.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/gsm8k/limite_2000_exemplos_10/few_shot_gsm8k_24102026_173553_941.json",
       "id_execucao": "few_shot_gsm8k_24102026_173553_941",
       "data": "2026-10-24T17:35:53",
       "status": "concluido",
@@ -43,7 +43,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\gsm8k\\limite_200_exemplos_10\\few_shot_gsm8k_10112026_003629_320.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/gsm8k/limite_200_exemplos_10/few_shot_gsm8k_10112026_003629_320.json",
       "id_execucao": "few_shot_gsm8k_10112026_003629_320",
       "data": "2026-11-10T00:36:29",
       "status": "concluido",
@@ -83,7 +83,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\gsm8k\\limite_200_exemplos_10\\few_shot_gsm8k_10112026_003806_673.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/gsm8k/limite_200_exemplos_10/few_shot_gsm8k_10112026_003806_673.json",
       "id_execucao": "few_shot_gsm8k_10112026_003806_673",
       "data": "2026-11-10T00:38:06",
       "status": "concluido",
@@ -123,7 +123,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\gsm8k\\limite_300_exemplos_10\\few_shot_gsm8k_01112026_094258_337.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/gsm8k/limite_300_exemplos_10/few_shot_gsm8k_01112026_094258_337.json",
       "id_execucao": "few_shot_gsm8k_01112026_094258_337",
       "data": "2026-11-01T09:42:58",
       "status": "concluido",
@@ -163,7 +163,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\gsm8k\\limite_500_exemplos_10\\few_shot_gsm8k_23102026_173932_363.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/gsm8k/limite_500_exemplos_10/few_shot_gsm8k_23102026_173932_363.json",
       "id_execucao": "few_shot_gsm8k_23102026_173932_363",
       "data": "2026-10-23T17:39:32",
       "status": "concluido",
@@ -203,7 +203,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\aqua_rat\\limite_200_exemplos_10\\few_shot_aqua_rat_10112026_015908_460.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/aqua_rat/limite_200_exemplos_10/few_shot_aqua_rat_10112026_015908_460.json",
       "id_execucao": "few_shot_aqua_rat_10112026_015908_460",
       "data": "2026-11-10T01:59:08",
       "status": "concluido",
@@ -243,7 +243,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\aqua_rat\\limite_200_exemplos_10\\few_shot_aqua_rat_10112026_025930_983.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/aqua_rat/limite_200_exemplos_10/few_shot_aqua_rat_10112026_025930_983.json",
       "id_execucao": "few_shot_aqua_rat_10112026_025930_983",
       "data": "2026-11-10T02:59:31",
       "status": "concluido",
@@ -283,7 +283,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\aqua_rat\\limite_300_exemplos_10\\few_shot_aqua_rat_01112026_095918_674.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/aqua_rat/limite_300_exemplos_10/few_shot_aqua_rat_01112026_095918_674.json",
       "id_execucao": "few_shot_aqua_rat_01112026_095918_674",
       "data": "2026-11-01T09:59:18",
       "status": "concluido",
@@ -323,7 +323,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\aqua_rat\\limite_500_exemplos_10\\few_shot_aqua_rat_23102026_182538_594.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/aqua_rat/limite_500_exemplos_10/few_shot_aqua_rat_23102026_182538_594.json",
       "id_execucao": "few_shot_aqua_rat_23102026_182538_594",
       "data": "2026-10-23T18:25:38",
       "status": "concluido",
@@ -363,7 +363,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\censo\\limite_todos_exemplos_6\\few_shot_censo_01112026_111329_820.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/censo/limite_todos_exemplos_6/few_shot_censo_01112026_111329_820.json",
       "id_execucao": "few_shot_censo_01112026_111329_820",
       "data": "2026-11-01T11:13:29",
       "status": "concluido",
@@ -403,7 +403,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\censo\\limite_todos_exemplos_6\\few_shot_censo_10112026_025919_976_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/censo/limite_todos_exemplos_6/few_shot_censo_10112026_025919_976_recuperacao.json",
       "id_execucao": "few_shot_censo_10112026_025919_976_recuperacao",
       "data": "2026-11-10T02:59:19",
       "status": "concluido",
@@ -443,7 +443,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\censo\\limite_todos_exemplos_6\\few_shot_censo_10112026_040924_646.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/censo/limite_todos_exemplos_6/few_shot_censo_10112026_040924_646.json",
       "id_execucao": "few_shot_censo_10112026_040924_646",
       "data": "2026-11-10T04:09:24",
       "status": "concluido",
@@ -483,7 +483,7 @@
     {
       "tecnica": "few_shot",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\few_shot\\censo\\limite_todos_exemplos_6\\few_shot_censo_24102026_165026_358.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/few_shot/censo/limite_todos_exemplos_6/few_shot_censo_24102026_165026_358.json",
       "id_execucao": "few_shot_censo_24102026_165026_358",
       "data": "2026-10-24T16:50:26",
       "status": "concluido",
@@ -523,7 +523,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\gsm8k\\limite_2000_exemplos_10\\chain_of_thought_gsm8k_24102026_173622_971.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/gsm8k/limite_2000_exemplos_10/chain_of_thought_gsm8k_24102026_173622_971.json",
       "id_execucao": "chain_of_thought_gsm8k_24102026_173622_971",
       "data": "2026-10-24T17:36:22",
       "status": "concluido",
@@ -563,7 +563,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\gsm8k\\limite_200_exemplos_10\\chain_of_thought_gsm8k_09112026_112836_587.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/gsm8k/limite_200_exemplos_10/chain_of_thought_gsm8k_09112026_112836_587.json",
       "id_execucao": "chain_of_thought_gsm8k_09112026_112836_587",
       "data": "2026-11-09T11:28:36",
       "status": "concluido",
@@ -603,7 +603,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\gsm8k\\limite_200_exemplos_10\\chain_of_thought_gsm8k_09112026_122742_240.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/gsm8k/limite_200_exemplos_10/chain_of_thought_gsm8k_09112026_122742_240.json",
       "id_execucao": "chain_of_thought_gsm8k_09112026_122742_240",
       "data": "2026-11-09T12:27:42",
       "status": "concluido",
@@ -643,7 +643,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\gsm8k\\limite_200_exemplos_10\\chain_of_thought_gsm8k_09112026_142158_447.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/gsm8k/limite_200_exemplos_10/chain_of_thought_gsm8k_09112026_142158_447.json",
       "id_execucao": "chain_of_thought_gsm8k_09112026_142158_447",
       "data": "2026-11-09T14:21:58",
       "status": "concluido",
@@ -683,7 +683,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\gsm8k\\limite_200_exemplos_10\\chain_of_thought_gsm8k_10112026_074821_000.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/gsm8k/limite_200_exemplos_10/chain_of_thought_gsm8k_10112026_074821_000.json",
       "id_execucao": "chain_of_thought_gsm8k_10112026_074821_000",
       "data": "2026-11-10T07:48:21",
       "status": "concluido",
@@ -723,7 +723,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\gsm8k\\limite_200_exemplos_10\\chain_of_thought_gsm8k_10112026_075921_073.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/gsm8k/limite_200_exemplos_10/chain_of_thought_gsm8k_10112026_075921_073.json",
       "id_execucao": "chain_of_thought_gsm8k_10112026_075921_073",
       "data": "2026-11-10T07:59:21",
       "status": "concluido",
@@ -763,7 +763,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\gsm8k\\limite_300_exemplos_10\\chain_of_thought_gsm8k_31102026_191245_813.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/gsm8k/limite_300_exemplos_10/chain_of_thought_gsm8k_31102026_191245_813.json",
       "id_execucao": "chain_of_thought_gsm8k_31102026_191245_813",
       "data": "2026-10-31T19:12:45",
       "status": "concluido",
@@ -803,7 +803,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\gsm8k\\limite_500_exemplos_10\\chain_of_thought_gsm8k_23102026_173810_433.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/gsm8k/limite_500_exemplos_10/chain_of_thought_gsm8k_23102026_173810_433.json",
       "id_execucao": "chain_of_thought_gsm8k_23102026_173810_433",
       "data": "2026-10-23T17:38:10",
       "status": "concluido",
@@ -843,7 +843,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\aqua_rat\\limite_200_exemplos_10\\chain_of_thought_aqua_rat_09112026_134546_966.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/aqua_rat/limite_200_exemplos_10/chain_of_thought_aqua_rat_09112026_134546_966.json",
       "id_execucao": "chain_of_thought_aqua_rat_09112026_134546_966",
       "data": "2026-11-09T13:45:46",
       "status": "concluido",
@@ -883,7 +883,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\aqua_rat\\limite_200_exemplos_10\\chain_of_thought_aqua_rat_09112026_165916_982.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/aqua_rat/limite_200_exemplos_10/chain_of_thought_aqua_rat_09112026_165916_982.json",
       "id_execucao": "chain_of_thought_aqua_rat_09112026_165916_982",
       "data": "2026-11-09T16:59:16",
       "status": "concluido",
@@ -923,7 +923,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\aqua_rat\\limite_200_exemplos_10\\chain_of_thought_aqua_rat_10112026_090139_499.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/aqua_rat/limite_200_exemplos_10/chain_of_thought_aqua_rat_10112026_090139_499.json",
       "id_execucao": "chain_of_thought_aqua_rat_10112026_090139_499",
       "data": "2026-11-10T09:01:39",
       "status": "concluido",
@@ -963,7 +963,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\aqua_rat\\limite_200_exemplos_10\\chain_of_thought_aqua_rat_10112026_090451_319.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/aqua_rat/limite_200_exemplos_10/chain_of_thought_aqua_rat_10112026_090451_319.json",
       "id_execucao": "chain_of_thought_aqua_rat_10112026_090451_319",
       "data": "2026-11-10T09:04:51",
       "status": "concluido",
@@ -1003,7 +1003,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\aqua_rat\\limite_300_exemplos_10\\chain_of_thought_aqua_rat_31102026_205138_005.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/aqua_rat/limite_300_exemplos_10/chain_of_thought_aqua_rat_31102026_205138_005.json",
       "id_execucao": "chain_of_thought_aqua_rat_31102026_205138_005",
       "data": "2026-10-31T20:51:38",
       "status": "concluido",
@@ -1043,7 +1043,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\aqua_rat\\limite_500_exemplos_10\\chain_of_thought_aqua_rat_23102026_182358_684.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/aqua_rat/limite_500_exemplos_10/chain_of_thought_aqua_rat_23102026_182358_684.json",
       "id_execucao": "chain_of_thought_aqua_rat_23102026_182358_684",
       "data": "2026-10-23T18:23:58",
       "status": "concluido",
@@ -1083,7 +1083,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\censo\\limite_todos_exemplos_6\\chain_of_thought_censo_09112026_213647_659_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_09112026_213647_659_recuperacao.json",
       "id_execucao": "chain_of_thought_censo_09112026_213647_659_recuperacao",
       "data": "2026-11-09T21:36:47",
       "status": "concluido",
@@ -1123,7 +1123,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\censo\\limite_todos_exemplos_6\\chain_of_thought_censo_09112026_213816_160_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_09112026_213816_160_recuperacao.json",
       "id_execucao": "chain_of_thought_censo_09112026_213816_160_recuperacao",
       "data": "2026-11-09T21:38:16",
       "status": "concluido",
@@ -1163,7 +1163,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\censo\\limite_todos_exemplos_6\\chain_of_thought_censo_10112026_111223_836_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_10112026_111223_836_recuperacao.json",
       "id_execucao": "chain_of_thought_censo_10112026_111223_836_recuperacao",
       "data": "2026-11-10T11:12:23",
       "status": "concluido",
@@ -1203,7 +1203,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\censo\\limite_todos_exemplos_6\\chain_of_thought_censo_10112026_113438_387.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_10112026_113438_387.json",
       "id_execucao": "chain_of_thought_censo_10112026_113438_387",
       "data": "2026-11-10T11:34:38",
       "status": "concluido",
@@ -1243,7 +1243,7 @@
     {
       "tecnica": "chain_of_thought",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\chain_of_thought\\censo\\limite_todos_exemplos_6\\chain_of_thought_censo_24102026_165056_552.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_24102026_165056_552.json",
       "id_execucao": "chain_of_thought_censo_24102026_165056_552",
       "data": "2026-10-24T16:50:56",
       "status": "concluido",
@@ -1283,7 +1283,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_02112026_172343_666.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_02112026_172343_666.json",
       "id_execucao": "self_consistency_gsm8k_02112026_172343_666",
       "data": "2026-11-02T17:23:43",
       "status": "concluido",
@@ -1323,7 +1323,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_02112026_181703_963.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_02112026_181703_963.json",
       "id_execucao": "self_consistency_gsm8k_02112026_181703_963",
       "data": "2026-11-02T18:17:03",
       "status": "concluido",
@@ -1363,7 +1363,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_03112026_181106_970.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_03112026_181106_970.json",
       "id_execucao": "self_consistency_gsm8k_03112026_181106_970",
       "data": "2026-11-03T18:11:06",
       "status": "concluido",
@@ -1403,7 +1403,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_04112026_064138_008.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_04112026_064138_008.json",
       "id_execucao": "self_consistency_gsm8k_04112026_064138_008",
       "data": "2026-11-04T06:41:38",
       "status": "concluido",
@@ -1443,7 +1443,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_04112026_064224_865.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_04112026_064224_865.json",
       "id_execucao": "self_consistency_gsm8k_04112026_064224_865",
       "data": "2026-11-04T06:42:24",
       "status": "concluido",
@@ -1483,7 +1483,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_05112026_074646_210.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_05112026_074646_210.json",
       "id_execucao": "self_consistency_gsm8k_05112026_074646_210",
       "data": "2026-11-05T07:46:46",
       "status": "concluido",
@@ -1523,7 +1523,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_05112026_104203_537.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_05112026_104203_537.json",
       "id_execucao": "self_consistency_gsm8k_05112026_104203_537",
       "data": "2026-11-05T10:42:03",
       "status": "concluido",
@@ -1563,7 +1563,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_05112026_230315_915.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_05112026_230315_915.json",
       "id_execucao": "self_consistency_gsm8k_05112026_230315_915",
       "data": "2026-11-05T23:03:15",
       "status": "concluido",
@@ -1603,7 +1603,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_07112026_004415_418.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_07112026_004415_418.json",
       "id_execucao": "self_consistency_gsm8k_07112026_004415_418",
       "data": "2026-11-07T00:44:15",
       "status": "concluido",
@@ -1643,7 +1643,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_07112026_074100_883.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_07112026_074100_883.json",
       "id_execucao": "self_consistency_gsm8k_07112026_074100_883",
       "data": "2026-11-07T07:41:00",
       "status": "concluido",
@@ -1683,7 +1683,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_07112026_163825_898.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_07112026_163825_898.json",
       "id_execucao": "self_consistency_gsm8k_07112026_163825_898",
       "data": "2026-11-07T16:38:25",
       "status": "concluido",
@@ -1723,7 +1723,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_200_exemplos_10\\self_consistency_gsm8k_07112026_193504_388.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_07112026_193504_388.json",
       "id_execucao": "self_consistency_gsm8k_07112026_193504_388",
       "data": "2026-11-07T19:35:04",
       "status": "concluido",
@@ -1763,7 +1763,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_300_exemplos_10\\self_consistency_gsm8k_01112026_094317_987.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_300_exemplos_10/self_consistency_gsm8k_01112026_094317_987.json",
       "id_execucao": "self_consistency_gsm8k_01112026_094317_987",
       "data": "2026-11-01T09:43:17",
       "status": "concluido",
@@ -1803,7 +1803,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_300_exemplos_10\\self_consistency_gsm8k_30102026_095544_097.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_300_exemplos_10/self_consistency_gsm8k_30102026_095544_097.json",
       "id_execucao": "self_consistency_gsm8k_30102026_095544_097",
       "data": "2026-10-30T09:55:44",
       "status": "concluido",
@@ -1843,7 +1843,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_500_exemplos_10\\self_consistency_gsm8k_23102026_174408_346.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_500_exemplos_10/self_consistency_gsm8k_23102026_174408_346.json",
       "id_execucao": "self_consistency_gsm8k_23102026_174408_346",
       "data": "2026-10-23T17:44:08",
       "status": "concluido",
@@ -1883,7 +1883,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "gsm8k",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\gsm8k\\limite_500_exemplos_10\\self_consistency_gsm8k_29102026_072101_597.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/gsm8k/limite_500_exemplos_10/self_consistency_gsm8k_29102026_072101_597.json",
       "id_execucao": "self_consistency_gsm8k_29102026_072101_597",
       "data": "2026-10-29T07:21:01",
       "status": "concluido",
@@ -1923,7 +1923,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_02112026_230152_194.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_02112026_230152_194.json",
       "id_execucao": "self_consistency_aqua_rat_02112026_230152_194",
       "data": "2026-11-02T23:01:52",
       "status": "concluido",
@@ -1963,7 +1963,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_03112026_001535_638.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_03112026_001535_638.json",
       "id_execucao": "self_consistency_aqua_rat_03112026_001535_638",
       "data": "2026-11-03T00:15:35",
       "status": "concluido",
@@ -2003,7 +2003,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_04112026_121642_917.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_04112026_121642_917.json",
       "id_execucao": "self_consistency_aqua_rat_04112026_121642_917",
       "data": "2026-11-04T12:16:42",
       "status": "concluido",
@@ -2043,7 +2043,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_04112026_124157_905.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_04112026_124157_905.json",
       "id_execucao": "self_consistency_aqua_rat_04112026_124157_905",
       "data": "2026-11-04T12:41:57",
       "status": "concluido",
@@ -2083,7 +2083,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_05112026_135731_329.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_05112026_135731_329.json",
       "id_execucao": "self_consistency_aqua_rat_05112026_135731_329",
       "data": "2026-11-05T13:57:31",
       "status": "concluido",
@@ -2123,7 +2123,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_05112026_164632_416.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_05112026_164632_416.json",
       "id_execucao": "self_consistency_aqua_rat_05112026_164632_416",
       "data": "2026-11-05T16:46:32",
       "status": "concluido",
@@ -2163,7 +2163,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_06112026_161228_029_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_06112026_161228_029_recuperacao.json",
       "id_execucao": "self_consistency_aqua_rat_06112026_161228_029_recuperacao",
       "data": "2026-11-06T16:12:28",
       "status": "concluido",
@@ -2203,7 +2203,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_07112026_084757_647_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_07112026_084757_647_recuperacao.json",
       "id_execucao": "self_consistency_aqua_rat_07112026_084757_647_recuperacao",
       "data": "2026-11-07T08:47:58",
       "status": "concluido",
@@ -2243,7 +2243,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_07112026_204513_438_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_07112026_204513_438_recuperacao.json",
       "id_execucao": "self_consistency_aqua_rat_07112026_204513_438_recuperacao",
       "data": "2026-11-07T20:45:13",
       "status": "concluido",
@@ -2283,7 +2283,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_08112026_033027_484_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_08112026_033027_484_recuperacao.json",
       "id_execucao": "self_consistency_aqua_rat_08112026_033027_484_recuperacao",
       "data": "2026-11-08T03:30:27",
       "status": "concluido",
@@ -2323,7 +2323,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_200_exemplos_10\\self_consistency_aqua_rat_08112026_040953_685_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_08112026_040953_685_recuperacao.json",
       "id_execucao": "self_consistency_aqua_rat_08112026_040953_685_recuperacao",
       "data": "2026-11-08T04:09:53",
       "status": "concluido",
@@ -2363,7 +2363,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_300_exemplos_10\\self_consistency_aqua_rat_01112026_185821_073.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_300_exemplos_10/self_consistency_aqua_rat_01112026_185821_073.json",
       "id_execucao": "self_consistency_aqua_rat_01112026_185821_073",
       "data": "2026-11-01T18:58:21",
       "status": "concluido",
@@ -2403,7 +2403,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_300_exemplos_10\\self_consistency_aqua_rat_30102026_181751_262_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_300_exemplos_10/self_consistency_aqua_rat_30102026_181751_262_recuperacao.json",
       "id_execucao": "self_consistency_aqua_rat_30102026_181751_262_recuperacao",
       "data": "2026-10-30T18:17:51",
       "status": "concluido",
@@ -2443,7 +2443,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "aqua_rat",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\aqua_rat\\limite_500_exemplos_10\\self_consistency_aqua_rat_23102026_214529_970.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/aqua_rat/limite_500_exemplos_10/self_consistency_aqua_rat_23102026_214529_970.json",
       "id_execucao": "self_consistency_aqua_rat_23102026_214529_970",
       "data": "2026-10-23T21:45:29",
       "status": "concluido",
@@ -2483,7 +2483,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_02112026_105203_661.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_02112026_105203_661.json",
       "id_execucao": "self_consistency_censo_02112026_105203_661",
       "data": "2026-11-02T10:52:03",
       "status": "concluido",
@@ -2523,7 +2523,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_03112026_085936_418.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_03112026_085936_418.json",
       "id_execucao": "self_consistency_censo_03112026_085936_418",
       "data": "2026-11-03T08:59:36",
       "status": "concluido",
@@ -2563,7 +2563,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_03112026_104526_347.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_03112026_104526_347.json",
       "id_execucao": "self_consistency_censo_03112026_104526_347",
       "data": "2026-11-03T10:45:26",
       "status": "concluido",
@@ -2603,7 +2603,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_03112026_200059_571.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_03112026_200059_571.json",
       "id_execucao": "self_consistency_censo_03112026_200059_571",
       "data": "2026-11-03T20:00:59",
       "status": "concluido",
@@ -2643,7 +2643,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_04112026_221348_220.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_04112026_221348_220.json",
       "id_execucao": "self_consistency_censo_04112026_221348_220",
       "data": "2026-11-04T22:13:48",
       "status": "concluido",
@@ -2683,7 +2683,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_05112026_023410_580.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_05112026_023410_580.json",
       "id_execucao": "self_consistency_censo_05112026_023410_580",
       "data": "2026-11-05T02:34:10",
       "status": "concluido",
@@ -2723,7 +2723,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_06112026_064329_370_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_06112026_064329_370_recuperacao.json",
       "id_execucao": "self_consistency_censo_06112026_064329_370_recuperacao",
       "data": "2026-11-06T06:43:29",
       "status": "concluido",
@@ -2763,7 +2763,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_06112026_101955_256_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_06112026_101955_256_recuperacao.json",
       "id_execucao": "self_consistency_censo_06112026_101955_256_recuperacao",
       "data": "2026-11-06T10:19:55",
       "status": "concluido",
@@ -2803,7 +2803,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_06112026_165221_362_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_06112026_165221_362_recuperacao.json",
       "id_execucao": "self_consistency_censo_06112026_165221_362_recuperacao",
       "data": "2026-11-06T16:52:21",
       "status": "concluido",
@@ -2843,7 +2843,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_08112026_222632_256_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_08112026_222632_256_recuperacao.json",
       "id_execucao": "self_consistency_censo_08112026_222632_256_recuperacao",
       "data": "2026-11-08T22:26:32",
       "status": "concluido",
@@ -2883,7 +2883,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_08112026_222646_864_recuperacao.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_08112026_222646_864_recuperacao.json",
       "id_execucao": "self_consistency_censo_08112026_222646_864_recuperacao",
       "data": "2026-11-08T22:26:46",
       "status": "concluido",
@@ -2923,7 +2923,7 @@
     {
       "tecnica": "self_consistency",
       "dataset": "censo",
-      "arquivo": "C:\\Users\\lahyl\\OneDrive\\Documentos\\Self-Consistency\\resultados\\self_consistency\\censo\\limite_todos_exemplos_6\\self_consistency_censo_09112026_142911_042.json",
+      "arquivo": "/home/home/layla/Documentos/tcc/Self-Consistency/resultados/self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_09112026_142911_042.json",
       "id_execucao": "self_consistency_censo_09112026_142911_042",
       "data": "2026-11-09T14:29:11",
       "status": "concluido",
