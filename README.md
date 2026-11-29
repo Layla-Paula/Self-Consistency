@@ -120,7 +120,7 @@ Os dados estão versionados no repositório (originais, JSONs finais, revisões 
 
 Os JSONs são lidos e as questões são enviadas ao Llama 3.2 3B pela API local do Ollama (`http://localhost:11434/api/generate`). Os parâmetros fixos do modelo ficam em `codigo/utils.py`: `num_ctx` 8192, `top_k` 40, `top_p` 0,9 e semente 42.
 
-Os exemplos do *prompt* vêm sempre da partição de treino, e a questão avaliada nunca é enviada com o gabarito. No Censo, os exemplos usados nas demonstrações saem do cálculo da acurácia.
+Os exemplos utilizados nos *prompts* são selecionados a partir dos respectivos conjuntos de dados e excluídos das questões utilizadas na avaliação. A questão avaliada é enviada ao modelo sem o gabarito, que é utilizado posteriormente para verificar se a resposta está correta.
 
 ### 4. Execução das técnicas
 
@@ -193,7 +193,7 @@ python recuperar_falhas.py resultados/self_consistency             # refaz as fa
 
 ### 8. Análise dos resultados
 
-Os comandos abaixo só leem os JSONs de resultados. Não executam o Ollama e não alteram nenhum resultado.
+Os comandos abaixo utilizam os JSONs dos experimentos já realizados para gerar análises e relatórios, sem consultar o Ollama ou modificar os arquivos originais das execuções.
 
 ```bash
 python -m codigo.avaliacao.comparar_configuracoes --revisor layla

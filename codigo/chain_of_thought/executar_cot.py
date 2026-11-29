@@ -1,7 +1,9 @@
-from codigo.agente_censo import consultar_censo_agente, executar_consultas_demonstracao
-"""Execução Chain-of-Thought: GSM8K, AQuA-RAT e Censo Escolar.
+"""Execução Chain-of-Thought: GSM8K, AQuA-RAT e Censo Escolar
 
 """
+
+from codigo.agente_censo import consultar_censo_agente, executar_consultas_demonstracao
+
 import json
 import os
 import statistics
@@ -40,37 +42,57 @@ NUM_PREDICT = 1200
 SALVAR_CADA = 10
 PASTA_BASE = Path("resultados/chain_of_thought")
 
-# Faixas temáticas das 50 questões do Censo (posições no JSON).
-# A seleção é automática, determinística e alterna entre os seis blocos.
+
 
 # Avaliação do Censo 
 from codigo.avaliacao.avaliacao_censo import avaliar_censo
 from codigo.ambiente import ambiente_atual
 
+
+
+# REGISTRO TEMPORAL
+
 def agora():
     return datetime.now().isoformat(timespec="seconds")
+
+
+# PERSISTÊNCIA EM JSON
 
 def salvar(caminho, dados):
     caminho = Path(caminho)
     caminho.parent.mkdir(parents=True, exist_ok=True)
+    # Escrevo em arquivo temporário antes de substituir o destino.
     temporario = caminho.with_suffix(".tmp")
     with temporario.open("w", encoding="utf-8") as arquivo:
         json.dump(dados, arquivo, ensure_ascii=False, indent=2)
+    # Substituo o destino depois de concluir a escrita.
     os.replace(temporario, caminho)
+
+
+# SELEÇÃO COMPARTILHADA
 
 def selecionar_exemplos(dataset, registros, quantidade):
     return selecionar_exemplos_comuns(dataset, registros, quantidade)
 
+
+
+# CONSOLIDAÇÃO DOS INDICADORES
+
 def metricas(resultados, tempo_total, quantidade, dataset):
     """Falhas técnicas não participam da acurácia nem das médias de desempenho."""
+    # Incluo apenas registros sem falha técnica e com veredito booleano.
     avaliadas = [
         r for r in resultados
         if not r.get("falha_tecnica", False) and isinstance(r.get("acertou"), bool)
     ]
+    # Separo falhas técnicas para documentar exclusões.
     falhas = [r for r in resultados if r.get("falha_tecnica", False)]
+    # Uso apenas tempos numéricos das questões avaliadas.
     tempos = [r["tempo_segundos"] for r in avaliadas if isinstance(r.get("tempo_segundos"), (int, float))]
+    # Calculo a proporção de acertos entre questões com veredito.
     def acuracia(itens):
         return round(100 * sum(r["acertou"] for r in itens) / len(itens), 2) if itens else None
+    # Calculo médias dos valores disponíveis nas questões avaliadas.
     def media(chave):
         valores = [r[chave] for r in avaliadas if isinstance(r.get(chave), (int, float))]
         return round(statistics.mean(valores), 2) if valores else None
@@ -81,6 +103,7 @@ def metricas(resultados, tempo_total, quantidade, dataset):
             "erros": sum(not r["acertou"] for r in itens),
             "acuracia_percentual": acuracia(itens),
         }
+    # Consolido separadamente as divisões originais quando existentes.
     por_split = {}
     if dataset != "censo":
         for split in ("train", "validation", "test"):
@@ -112,7 +135,12 @@ def metricas(resultados, tempo_total, quantidade, dataset):
         "ram_ollama_media_mib": media("ram_ollama_media_mib"),
     }
 
+
+
+# RECURSOS GLOBAIS OPCIONAIS
+
 def recursos():
+    # Retorno ausência de informação quando a biblioteca não está disponível.
     if psutil is None:
         return {"cpu_percentual": None, "ram_percentual": None}
     return {
@@ -120,14 +148,26 @@ def recursos():
         "ram_percentual": psutil.virtual_memory().percent,
     }
 
+
+# IDENTIFICAÇÃO DA EXECUÇÃO
+
 def identificador_novo(dataset, limite, quantidade):
+    # Organizo os arquivos conforme técnica, conjunto, limite e exemplos.
     pasta = pasta_configuracao("chain_of_thought", dataset, limite, quantidade)
     return novo_nome("chain_of_thought", dataset, pasta)
 
+
+# FORMATAÇÃO DO TEMPO
+
 def tempo_legivel(segundos):
+    # Converto segundos em horas e minutos para exibição.
     horas, resto = divmod(round(segundos), 3600)
     minutos, segundos = divmod(resto, 60)
     return f"{horas}h {minutos}min {segundos}s" if horas else f"{minutos}min {segundos}s"
+
+
+
+# APRESENTAÇÃO DOS RESULTADOS
 
 def mostrar_resumo(dataset, dados, caminho):
     m = dados["metricas"]
@@ -143,7 +183,12 @@ def mostrar_resumo(dataset, dados, caminho):
     print(f"Tempo de execução: {tempo_legivel(m['tempo_total_segundos'])}")
     print(f"Resultados salvos em: {caminho}")
 
+
+
+# EXECUÇÃO EXPERIMENTAL
+
 def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retomar=None):
+    # Organizo os carregadores por conjunto para reutilizar o mesmo fluxo.
     carregadores = {
         "gsm8k": carregar_gsm8k,
         "aqua_rat": carregar_aqua_rat,
@@ -151,14 +196,19 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
     }
     if dataset not in carregadores:
         raise ValueError(f"Dataset desconhecido: {dataset}")
+    # Distingo o limite padrão da solicitação explícita de todas as questões.
     limite = resolver_limite(dataset, limite)
     quantidade = N_EXEMPLOS_PADRAO[dataset] if n_exemplos is None else n_exemplos
+    # Carrego todos os splits, sem restringir a avaliação ao test.
     registros = carregadores[dataset](split=None)
+    # Confiro os IDs para evitar registros duplicados ou ausentes.
     ids = [str(q.get("id", "")) for q in registros]
     if not all(ids) or len(ids) != len(set(ids)):
         raise ValueError("Há IDs ausentes ou duplicados no dataset.")
 
+    # Reutilizo a seleção comum para comparar as técnicas nas mesmas condições.
     exemplos = selecionar_exemplos(dataset, registros, quantidade)
+    # Uso um conjunto de IDs para excluir as demonstrações da avaliação.
     ids_exemplos = {str(e["id"]) for e in exemplos}
 
     # Exclui automaticamente as questões utilizadas como exemplos, pelos IDs.
@@ -172,6 +222,7 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
     if not questoes:
         raise ValueError("Nenhuma questão disponível para avaliação após excluir os exemplos.")
 
+    # Inicializo as ferramentas opcionais, utilizadas apenas pelo Censo.
     sessao = None
     contextos_exemplos = None
     consultas_exemplos = None
@@ -182,12 +233,16 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
             raise ImportError(
                 "O Censo exige SessaoCenso e verificar_consultas em codigo/consulta_censo.py."
             ) from erro
+        # Valido o planejamento das questões antes de abrir a sessão.
         verificar_consultas(exemplos + questoes)
         sessao = SessaoCenso()
         contextos_exemplos = {str(e["id"]): "Consulte a tabela matriculas por SQL." for e in exemplos}
+        # Executo as consultas de referência das demonstrações para obter evidências reais.
         consultas_exemplos = executar_consultas_demonstracao(sessao, exemplos)
+        # Recupero os raciocínios previamente elaborados, sem gerar novos nesta etapa.
         raciocinios_exemplos = {}
         for exemplo in exemplos:
+            # Exijo uma resolução não vazia para cada demonstração CoT.
             raciocinio = str(exemplo.get("raciocinio") or "").strip()
             if not raciocinio:
                 raise ValueError(
@@ -196,11 +251,13 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
                 )
             raciocinios_exemplos[str(exemplo["id"])] = raciocinio
 
+    # Organizo os arquivos conforme técnica, conjunto, limite e exemplos.
     pasta = pasta_configuracao("chain_of_thought", dataset, limite, quantidade)
     nome = (Path(retomar).name.removesuffix(".progresso.json") if retomar
             else identificador_novo(dataset, limite, quantidade))
     caminho = pasta / f"{nome}.json"
     progresso = pasta / f"{nome}.progresso.json"
+    # Registro a configuração e os IDs para rastreabilidade e retomada.
     parametros = {
         "modelo": MODELO,
         "seed": SEMENTE_OLLAMA,
@@ -221,6 +278,7 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
     parametros['top_k'] = 40
     parametros['top_p'] = 0.9
     parametros['num_ctx'] = 8192
+    # Retomo somente quando a configuração coincide com o checkpoint.
     if retomar:
         with progresso.open("r", encoding="utf-8") as arquivo:
             dados = json.load(arquivo)
@@ -240,14 +298,17 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
             "status": "em_andamento",
         }
 
+    # Identifico os registros já salvos, inclusive falhas técnicas.
     concluidos = {str(r["id"]) for r in resultados}
     if len(concluidos) != len(resultados):
         raise ValueError("Checkpoint contém questões duplicadas.")
     pendentes = [q for q in questoes if str(q["id"]) not in concluidos]
+    # Recupero a duração acumulada de execuções interrompidas.
     tempo_anterior = dados.get("tempo_acumulado_segundos", 0.0)
     inicio = time.perf_counter()
     print(f"\n{dataset.upper()} | {len(questoes)} questões | {quantidade} exemplos")
 
+    # Salvo resultados e indicadores parciais para permitir retomada.
     def checkpoint():
         total = tempo_anterior + time.perf_counter() - inicio
         dados["tempo_acumulado_segundos"] = total
@@ -260,18 +321,23 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
             desc=f"Chain-of-Thought {dataset}",
             bar_format="{desc}: {percentage:3.0f}%|{bar:16}| {n_fmt}/{total_fmt} [{elapsed}<{remaining}]", ascii=" #", mininterval=1.0, leave=True,
         ):
+            # Registro se a questão pertence às demonstrações; a exclusão anterior deve impedir isso.
             demonstracao = str(questao["id"]) in ids_exemplos
             if dataset == "gsm8k":
                 exemplos_prompt = [e for e in exemplos if str(e["id"]) != str(questao["id"])]
                 if not exemplos_prompt:
                     raise ValueError("É necessário ter outra demonstração para avaliar esta questão.")
+                # Construo o prompt com raciocínios dos exemplos, não da questão atual.
                 prompt = prompt_cot_gsm8k(questao, exemplos_prompt)
+                # Recupero o gabarito separadamente para corrigir a geração.
                 gabarito = extrair_gabarito_gsm8k(questao)
             elif dataset == "aqua_rat":
                 exemplos_prompt = [e for e in exemplos if str(e["id"]) != str(questao["id"])]
                 if not exemplos_prompt:
                     raise ValueError("É necessário ter outra demonstração para avaliar esta questão.")
+                # Construo o prompt com raciocínios dos exemplos, não da questão atual.
                 prompt = prompt_cot_aqua_rat(questao, exemplos_prompt)
+                # Recupero o gabarito separadamente para corrigir a geração.
                 gabarito = extrair_gabarito_aqua_rat(questao)
             else:
                 contexto = sessao.consultar(questao)
@@ -279,10 +345,14 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
                 exemplos_prompt = [e for e in exemplos if str(e["id"]) != str(questao["id"])]
                 if not exemplos_prompt:
                     raise ValueError("Censo precisa de pelo menos dois exemplos para executar demonstrações.")
+                # Construo o prompt com raciocínios dos exemplos, não da questão atual.
                 prompt = prompt_cot_censo(questao, contexto, exemplos_prompt, contextos_exemplos, raciocinios_exemplos, consultas_exemplos)
+                # Recupero o gabarito separadamente para corrigir a geração.
                 gabarito = extrair_gabarito_censo(questao)
 
+            # Inicio a medição individual antes da consulta ao modelo.
             inicio_questao = time.perf_counter()
+            # Uso o agente SQL no Censo e a API direta nos demais conjuntos.
             info = (consultar_censo_agente(
                 prompt, sessao, temperature=TEMPERATURE,
                 num_predict=NUM_PREDICT, retornar_metricas=True,
@@ -290,17 +360,22 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
                 prompt, temperature=TEMPERATURE,
                 num_predict=NUM_PREDICT, retornar_metricas=True,
             ))
+            # Meço a geração antes da avaliação da resposta.
             duracao = round(time.perf_counter() - inicio_questao, 3)
+            # Protejo o acesso aos metadados caso a consulta falhe.
             if not isinstance(info, dict):
                 info = {"resposta": None}
             texto = info.get("resposta")
+            # Distingo ausência de geração de uma resposta incorreta.
             erro_consulta = texto is None
 
+            # Trato a ausência de resposta; após o continue anterior este teste é redundante quando repetido.
             if erro_consulta:
                 # consultar_ollama já fez as três tentativas. Registra e segue.
                 detalhe = info.get("erro_detalhado") or info.get("erro") or (
                     "Falha do Ollama após 3 tentativas (ver erro no terminal)"
                 )
+                # Registro a resposta, a classificação e os metadados para análise posterior.
                 resultados.append({
                     "id": str(questao["id"]), "split": questao.get("split"),
                     "usada_como_exemplo": False, "avaliacao_independente": False,
@@ -318,10 +393,12 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
                 continue
 
             if dataset == "gsm8k":
+                # Extraio o número final, sem avaliar cada etapa do raciocínio.
                 resposta = extrair_resposta_numerica(texto)
                 valida = bool(resposta)
                 acertou = comparar_numeros(resposta, gabarito) if valida else False
             elif dataset == "aqua_rat":
+                # Extraio a alternativa final para comparação com o gabarito.
                 resposta = extrair_letra_resposta(texto)
                 valida = bool(resposta)
                 acertou = resposta == gabarito if valida else False
@@ -330,10 +407,12 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
                 valida = bool(resposta)
                 # Avalia automaticamente com o gabarito, sem usá-lo no prompt da questão.
                 # Respostas inconclusivas ou sem resultado identificável são erros.
+                # Delego a avaliação textual ao módulo específico.
                 avaliacao_censo = avaliar_censo(questao, resposta, consultar_ollama)
                 acertou = avaliacao_censo["acertou"]
                 # Avaliação indecisa NÃO é falha técnica: fica pendente para revisão humana (igual à Self-Consistency).
                 if acertou is None and not avaliacao_censo.get("revisao_necessaria"):
+                    # Registro a resposta, a classificação e os metadados para análise posterior.
                     resultados.append({
                         "id": str(questao["id"]), "split": questao.get("split"),
                         "usada_como_exemplo": False, "avaliacao_independente": False,
@@ -353,11 +432,14 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
                     continue
 
             # Falha HTTP/timeout não é erro matemático; resposta sem letra/número é erro.
+            # Trato a ausência de resposta; após o continue anterior este teste é redundante quando repetido.
             if erro_consulta:
                 acertou = None
 
             independente = not demonstracao  # Todos os splits são avaliados, exceto demonstrações.
+            # Marco decisões inconclusivas para revisão humana.
             revisao = bool(dataset == "censo" and acertou is None)  # pendente de revisão humana
+            # Trato a ausência de resposta; após o continue anterior este teste é redundante quando repetido.
             if erro_consulta:
                 motivo = "Falha na consulta ao modelo"
             elif not valida:
@@ -372,6 +454,7 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
             if dataset == "censo" and not erro_consulta:
                 motivo = avaliacao_censo["motivo"]
 
+            # Registro a resposta, a classificação e os metadados para análise posterior.
             resultados.append({
                 "id": str(questao["id"]),
                 "split": questao.get("split"),
@@ -393,12 +476,15 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
                 "rodadas_censo": info.get("rodadas_censo", 0) if dataset == "censo" else 0,
                 **{k: info.get(k) for k in ("cpu_ollama_percentual", "ram_ollama_pico_mib", "ram_ollama_media_mib", "amostras_monitoramento")},
             })
+            # Salvo o progresso a cada dez registros.
             if len(resultados) % SALVAR_CADA == 0:
                 checkpoint()
+    # Preservo o progresso em interrupções capturáveis e propago a exceção.
     except BaseException:
         checkpoint()
         raise
 
+    # Finalizo o registro experimental e consolido os indicadores.
     dados["data_fim"] = agora()
     dados["status"] = ("concluido_com_falhas" if any(r.get("falha_tecnica") for r in resultados)
                        else "concluido")
@@ -407,9 +493,13 @@ def executar_dataset(dataset, limite=USAR_LIMITE_PADRAO, n_exemplos=None, retoma
     dados.pop("metricas_parciais", None)
     salvar(caminho, dados)
     if progresso.exists():
+        # Removo o checkpoint somente após salvar o resultado definitivo.
         progresso.unlink()
     mostrar_resumo(dataset, dados, caminho)
     return dados
+
+
+# INTERFACES POR CONJUNTO
 
 def executar_gsm8k(limite=USAR_LIMITE_PADRAO, n_exemplos=None, retomar=None):
     return executar_dataset("gsm8k", limite, n_exemplos, retomar)

@@ -1,15 +1,24 @@
 
+# Uso JSON para converter registros Python em texto e vice-versa
 import json
+# Uso operações do sistema de arquivos, como replace e fsync
 import os
+# Uso expressões regulares para localizar padrões no texto
 import re
+# Crio arquivos temporários para evitar sobrescrita parcial
 import tempfile
+# Represento caminhos como objetos
 from pathlib import Path
 
+# Reutilizo o script anterior como módulo, com o apelido base
 from codigo.preparacao import baixar_e_traduzir_aqua_rat_argos as base
 
 
+# Reconheço números isolados, com separadores de ponto ou vírgula.
 NUMEROS = re.compile(r'(?<!\w)\d+(?:[.,]\d+)*(?!\w)')
+# Reconheço operadores, priorizando os compostos.
 OPERADORES = re.compile(r'<=|>=|!=|==|≠|≤|≥|=|<|>')
+# Reconheço expressões simples entre números ou variáveis.
 FORMULAS = re.compile(
     r'(?<!\w)(?:[A-Za-z]{1,3}|\d+(?:[.,]\d+)?)'
     r'\s*(?:\^|@|[+*/=<>]|≠|≤|≥)\s*'
@@ -21,28 +30,36 @@ INGLES = re.compile(
     r'\b(?:the answer is|how many|how much|therefore|hence|'
     r'the following|which of the following|eqautions)\b', re.I
 )
+# Procuro palavras de negação em inglês.
 NEGACAO_EN = re.compile(r"\b(?:not|never|cannot|can't|without)\b", re.I)
+# Procuro possíveis equivalentes de negação em português.
 NEGACAO_PT = re.compile(r'\b(?:não|nunca|sem|impossível)\b', re.I)
 
 # Uma única expressão reúne os trechos matemáticos que não devem ser traduzidos.
+# Combino os padrões com |, que significa OU; pattern recupera a expressão de cada regex.
 MATEMATICA = re.compile(
     rf'{FORMULAS.pattern}|{NUMEROS.pattern}|{OPERADORES.pattern}|'
     rf'[{re.escape(SIMBOLOS)}]'
 )
 
 
+# Separo os trechos matemáticos e copio cada ocorrência literalmente; traduzo somente os intervalos restantes.
 def proteger_matematica(tradutor, texto, falhas, nivel=0):
     """Traduz só o texto entre números, fórmulas, operadores e símbolos."""
     partes = []
     inicio = 0
+    # finditer fornece os trechos encontrados e suas posições.
     for achado in MATEMATICA.finditer(texto):
         partes.append(traduzir_em_partes(tradutor, texto[inicio:achado.start()], falhas, nivel))
+        # Copio o trecho matemático sem enviar ao tradutor.
         partes.append(achado.group())
         inicio = achado.end()
     partes.append(traduzir_em_partes(tradutor, texto[inicio:], falhas, nivel))
+    # Uno os fragmentos sem adicionar separadores.
     return ''.join(partes)
 
 
+# Reúno alertas de perda de números, símbolos, negação e possíveis problemas de codificação.
 def problemas_traducao(ingles, portugues):
     """Retorna alertas; não afirma que a tradução foi revisada manualmente."""
     alertas = []
@@ -71,6 +88,7 @@ def problemas_traducao(ingles, portugues):
     return alertas
 
 
+# Comparo enunciado, resolução e cada alternativa com o inglês.
 def conferir_questao(questao):
     """Verifica os três campos traduzidos contra o original inglês."""
     avisos = []
@@ -95,7 +113,9 @@ REVISAO = Path('dados/aqua_rat/revisao/questoes_revisao_true.json')
 LETRAS = 'ABCDE'
 
 
+# Gravo em temporário na mesma pasta e substituo o destino somente após finalizar a escrita.
 def salvar_json_seguro(caminho, objeto):
+    # Crio a pasta do arquivo e as intermediárias; exist_ok=True aceita pasta existente.
     caminho.parent.mkdir(parents=True, exist_ok=True)
     tmp = None
     try:
@@ -104,14 +124,19 @@ def salvar_json_seguro(caminho, objeto):
             tmp = Path(f.name)
             json.dump(objeto, f, ensure_ascii=False, indent=2)
             f.write('\n')
+            # Envio o buffer do Python ao sistema operacional.
             f.flush()
+            # Solicito a sincronização dos dados do descritor em disco.
             os.fsync(f.fileno())
+        # Substituo o destino pelo temporário completo.
         os.replace(tmp, caminho)
     finally:
         if tmp is not None and tmp.exists():
+            # Removo o temporário que sobrou.
             tmp.unlink()
 
 
+# Tento traduzir o trecho inteiro; se falhar, divido em duas metades recursivamente até o limite.
 def traduzir_em_partes(tradutor, trecho, sem_traducao, nivel=0):
     """Tenta traduzir; se vier vazio/erro, divide recursivamente em palavras."""
     if not trecho.strip() or not re.search(r'[A-Za-z]', trecho):
@@ -125,18 +150,22 @@ def traduzir_em_partes(tradutor, trecho, sem_traducao, nivel=0):
             return prefixo + resultado.strip() + sufixo
     except Exception:
         pass
+    # Limito a profundidade da recursão a 12; não é um limite de 12 chamadas totais.
     if nivel < 12:
         palavras = re.findall(r'\S+\s*', miolo)
         if len(palavras) > 1:
+            # Calculo o índice central com divisão inteira, para separar as duas metades.
             meio = len(palavras) // 2
             return (prefixo
                     + proteger_matematica(tradutor, ''.join(palavras[:meio]), sem_traducao, nivel + 1)
                     + proteger_matematica(tradutor, ''.join(palavras[meio:]), sem_traducao, nivel + 1)
                     + sufixo)
+    # Registro o trecho que não consegui traduzir.
     sem_traducao.append(miolo)
     return trecho
 
 
+# Confiro tipos e campos não vazios, sem avaliar o significado.
 def traducao_preenchida(q):
     if not isinstance(q, dict):
         return False
@@ -150,6 +179,7 @@ def traducao_preenchida(q):
     return True
 
 
+# Indexo o histórico pelo ID; registros repetidos ficam com a última ocorrência.
 def carregar_falhas():
     falhas = {}
     if not FALHAS.exists():
@@ -165,6 +195,7 @@ def carregar_falhas():
     return falhas
 
 
+# Leio o JSONL sem modificá-lo e rejeito IDs duplicados.
 def carregar_progresso():
     """Lê o JSONL sem alterar seu conteúdo e verifica IDs duplicados."""
     registros = {}
@@ -180,6 +211,7 @@ def carregar_progresso():
     return registros
 
 
+# Reescrevo o progresso com substituições e acréscimos, preservando os demais registros.
 def atualizar_progresso(substituicoes, acrescimos):
     """Reescreve atomicamente o progresso somente se houver recuperação."""
     if not substituicoes and not acrescimos:
@@ -200,22 +232,29 @@ def atualizar_progresso(substituicoes, acrescimos):
             for q in acrescimos:
                 saida.write(json.dumps(q, ensure_ascii=False) + '\n')
             saida.flush()
+            # Solicito a sincronização dos dados do descritor em disco.
             os.fsync(saida.fileno())
+        # Substituo o destino pelo temporário completo.
         os.replace(tmp, destino)
     finally:
         if tmp is not None and tmp.exists():
+            # Removo o temporário que sobrou.
             tmp.unlink()
 
 
+# Substituo temporariamente a função de tradução do módulo base e restauro-a mesmo em caso de erro.
 def recuperar_traducao(q, tradutor):
     trechos_falhos = []
+    # Guardo a referência da função original para restaurá-la depois.
     funcao_original = base.traduzir_parte_sem_matematica
     try:
+        # Troco temporariamente a função do módulo por uma lambda que usa a proteção adicional.
         base.traduzir_parte_sem_matematica = (
             lambda modelo, texto: proteger_matematica(modelo, texto, trechos_falhos)
         )
         resultado = base.traduzir_questao(q, tradutor)
     finally:
+        # Restauro a função original no finally, mesmo se ocorrer erro.
         base.traduzir_parte_sem_matematica = funcao_original
     if trechos_falhos:
         raise ValueError(f'{len(trechos_falhos)} trecho(s) não traduzido(s): {trechos_falhos[:2]!r}')
@@ -228,6 +267,7 @@ def recuperar_traducao(q, tradutor):
     return {k: resultado[k] for k in base.ORDEM_CAMPOS}
 
 
+# Coordeno a recuperação, a sinalização e a atualização dos arquivos.
 def executar_revisao():
     for caminho in (base.ARQUIVO_ORIGINAL, base.ARQUIVO_TRADUCOES_EM_ANDAMENTO, base.ARQUIVO_FINAL):
         if not caminho.is_file():
@@ -252,6 +292,7 @@ def executar_revisao():
             raise ValueError(f'ID duplicado no JSON final: {id_}')
         final[id_] = q
     for nome, ids in (('progresso', set(progresso)), ('final', set(final)), ('falhas', set(falhas))):
+        # Uso diferença de conjuntos para localizar IDs que não existem no original.
         desconhecidos = ids - set(originais)
         if desconhecidos:
             raise ValueError(f'IDs desconhecidos em {nome}: {sorted(desconhecidos)[:5]}')
@@ -266,6 +307,7 @@ def executar_revisao():
             recuperados_progresso += 1
 
     # Só aciona Argos para IDs realmente ausentes/inválidos ou falhas ainda não resolvidas.
+    # Seleciono IDs ausentes ou com campos incompletos associados ao histórico de falhas.
     alvos = [id_ for id_ in originais if
              id_ not in progresso or id_ not in final or
              (id_ in falhas and (not traducao_preenchida(progresso.get(id_)) or
@@ -353,6 +395,7 @@ def executar_revisao():
         pendentes[id_] = {'id': id_, 'erro': erro}
 
     if pendentes:
+        # Crio a pasta do histórico e as intermediárias, sem erro se já existirem.
         FALHAS.parent.mkdir(parents=True, exist_ok=True)
         # Histórico da tradução, não relatório de revisão.
         tmp = None
@@ -362,11 +405,15 @@ def executar_revisao():
                 tmp = Path(f.name)
                 for item in pendentes.values():
                     f.write(json.dumps(item, ensure_ascii=False) + '\n')
+                # Envio o buffer do Python ao sistema operacional.
                 f.flush()
+                # Solicito a sincronização dos dados do descritor em disco.
                 os.fsync(f.fileno())
+            # Substituo o destino pelo temporário completo.
             os.replace(tmp, FALHAS)
         finally:
             if tmp is not None and tmp.exists():
+                # Removo o temporário que sobrou.
                 tmp.unlink()
         print(f'Falhas ainda pendentes: {len(pendentes)} ({FALHAS})')
     elif FALHAS.exists():
@@ -375,10 +422,12 @@ def executar_revisao():
     else:
         print('Nenhuma falha de tradução pendente.')
 
+    # Filtro somente registros com a flag exatamente True.
     selecionadas = [q for q in dados['problemas'] if q.get('revisao_necessaria') is True]
     salvar_json_seguro(REVISAO, {'total_questoes': len(selecionadas), 'problemas': selecionadas})
     print(f'Questões true exportadas: {len(selecionadas)} -> {REVISAO}')
     print('Questões false preservadas; questões true não foram retraduzidas para revisão.')
+
 
 
 if __name__ == '__main__':

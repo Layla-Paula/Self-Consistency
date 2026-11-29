@@ -1,17 +1,5 @@
 """Revisão humana das respostas pendentes do Censo + estatísticas do TCC.
 
-Uso (na raiz do projeto):
-  python -m codigo.revisao_humana pendentes ARQUIVO.json
-  python -m codigo.revisao_humana revisar   ARQUIVO.json --revisor layla
-  python -m codigo.revisao_humana resumo    ARQUIVO.json
-  python -m codigo.revisao_humana kappa     ARQUIVO.json layla prof
-  python -m codigo.revisao_humana exportar  ARQUIVO.json --revisor layla
-  python -m codigo.revisao_humana revisar-pasta PASTA --revisor layla
-  python -m codigo.revisao_humana exportar-pasta PASTA --revisor layla
-  Opcional: --questoes dados/censo_escolar/final/censo_escolar_2025.json
-
-O arquivo de resultados NUNCA é alterado. As decisões ficam em
-ARQUIVO.revisoes.json (um registro por questão e por revisor).
 """
 import hashlib
 import json
@@ -24,70 +12,93 @@ from pathlib import Path
 
 # ---------------- estatística (só biblioteca padrão) ----------------
 
+# Calculo a faixa de confiança de uma proporção usando Wilson, com z padrão de 1,96.
 def intervalo_wilson(acertos, total, z=1.96):
     """Intervalo de confiança de 95% para uma proporção (Wilson)."""
     if total <= 0:
         return (0.0, 0.0)
+    # Divido acertos pelo total para obter a proporção observada.
     p = acertos / total
+    # Calculo o denominador do ajuste de Wilson.
     d = 1 + z * z / total
+    # Calculo o centro ajustado do intervalo.
     centro = (p + z * z / (2 * total)) / d
+    # Calculo a metade da largura do intervalo.
     meia = z * math.sqrt(p * (1 - p) / total + z * z / (4 * total * total)) / d
+    # Limito os extremos ao intervalo de zero a um.
     return (max(0.0, centro - meia), min(1.0, centro + meia))
 
 
+# Calculo o p-valor bicaudal a partir dos pares discordantes, usando a distribuição binomial.
 def mcnemar_exato(b, c):
     """Teste de McNemar exato (bicaudal). b = só A acertou; c = só B acertou."""
+    # Considero somente os pares discordantes.
     n = b + c
     if n == 0:
         return 1.0
+    # Uso a menor contagem para calcular a cauda inferior.
     k = min(b, c)
+    # Somando combinações, obtenho a probabilidade binomial sob igualdade de chances.
     cauda = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+    # Dobro a cauda para o teste bicaudal, limitando o p-valor a um.
     return min(1.0, 2 * cauda)
 
 
+# Cruzo os IDs comuns e conto os acertos exclusivos de cada método.
 def comparar_pareado(acertos_a, acertos_b):
     """acertos_a/b: dicts id -> bool, sobre as MESMAS questões."""
+    # Uso a interseção dos IDs para comparar as mesmas questões.
     ids = sorted(set(acertos_a) & set(acertos_b))
     b = sum(1 for i in ids if acertos_a[i] and not acertos_b[i])
     c = sum(1 for i in ids if acertos_b[i] and not acertos_a[i])
     return {'n': len(ids), 'so_a': b, 'so_b': c, 'p_mcnemar': mcnemar_exato(b, c)}
 
 
+# Meço a concordância entre revisores descontando a concordância esperada ao acaso.
 def kappa_cohen(a, b):
     """Concordância entre dois revisores. a, b: dicts id -> bool."""
     ids = sorted(set(a) & set(b))
     n = len(ids)
     if n == 0:
         return {'n': 0, 'kappa': None, 'concordancia': None}
+    # Calculo a fração de decisões iguais.
     obs = sum(a[i] == b[i] for i in ids) / n
+    # Calculo a proporção de acertos indicada por cada revisor.
     pa, pb = sum(a[i] for i in ids) / n, sum(b[i] for i in ids) / n
+    # Calculo a concordância esperada pelas proporções marginais.
     esp = pa * pb + (1 - pa) * (1 - pb)
+    # Evito divisão por zero quando a concordância esperada é um.
     kappa = None if esp == 1 else (obs - esp) / (1 - esp)
     return {'n': n, 'kappa': kappa, 'concordancia': obs}
 
 
 # ---------------- leitura e resumo ----------------
 
+# Aceito resultados em uma lista ou no campo resultados de um dicionário.
 def _questoes(dados):
     return dados['resultados'] if isinstance(dados, dict) else dados
 
 
+# Derivo o nome do arquivo separado de decisões humanas.
 def caminho_revisoes(arquivo):
     arquivo = Path(arquivo)
     return arquivo.with_name(arquivo.stem + '.revisoes.json')
 
 
+# Recupero decisões anteriores ou começo com lista vazia.
 def carregar_revisoes(arquivo):
     c = caminho_revisoes(arquivo)
     return json.loads(c.read_text(encoding='utf-8')) if c.exists() else []
 
 
+# Seleciono questões sem veredito e sinalizadas para revisão.
 def pendentes(questoes):
     return [q for q in questoes if q.get('acertou') is None
             and q.get('tipo_resultado') == 'avaliacao_pendente'
             or (q.get('acertou') is None and q.get('revisao_necessaria'))]
 
 
+# Filtro pelo revisor e mantenho a última decisão de cada ID.
 def veredito_revisor(revisoes, revisor):
     """id -> bool, última decisão de cada questão para esse revisor."""
     saida = {}
@@ -97,6 +108,7 @@ def veredito_revisor(revisoes, revisor):
     return saida
 
 
+# Preservo decisões automáticas booleanas e completo as demais com decisões humanas.
 def acertos_finais(questoes, revisoes, revisor):
     """id -> bool, ou None onde ainda falta decisão."""
     humano = veredito_revisor(revisoes, revisor)
@@ -109,6 +121,7 @@ def acertos_finais(questoes, revisoes, revisor):
     return saida
 
 
+# Calculo limites de acurácia e, quando todas estão decididas, a acurácia e Wilson.
 def resumo(questoes, revisoes=(), revisor=None):
     certos = sum(q.get('acertou') is True for q in questoes)
     errados = sum(q.get('acertou') is False for q in questoes)
@@ -131,6 +144,7 @@ def resumo(questoes, revisoes=(), revisor=None):
 
 # ---------------- linha de comando ----------------
 
+# Repito a leitura até receber uma opção válida.
 def _pedir(msg, validos):
     while True:
         r = input(msg).strip().lower()
@@ -139,6 +153,7 @@ def _pedir(msg, validos):
         print(f'  Digite uma destas opções: {", ".join(validos)}')
 
 
+# Leio o dataset sem alterá-lo e indexo perguntas pelo ID.
 def carregar_enunciados(caminho="dados/censo_escolar/final/censo_escolar_2025.json"):
     """Lê as perguntas originais sem modificar o dataset nem os resultados."""
     origem = Path(caminho)
@@ -148,6 +163,7 @@ def carregar_enunciados(caminho="dados/censo_escolar/final/censo_escolar_2025.js
     dados = json.loads(origem.read_text(encoding='utf-8'))
     enunciados = {}
 
+    # Percorro listas e dicionários aninhados recursivamente.
     def percorrer(objeto):
         if isinstance(objeto, list):
             for item in objeto:
@@ -166,6 +182,7 @@ def carregar_enunciados(caminho="dados/censo_escolar/final/censo_escolar_2025.js
     return enunciados
 
 
+# Recupero o parecer explícito ou extraio do motivo de execuções antigas.
 def parecer_do_juiz(q):
     """Veredito do juiz (CORRETA/INCORRETA). Nas execuções antigas o campo parecer_llm
     não foi gravado, mas o veredito está no começo do texto de 'motivo'."""
@@ -175,19 +192,23 @@ def parecer_do_juiz(q):
     return achado.group(1) if achado else None
 
 
+# Busco o enunciado no resultado ou no índice do dataset.
 def pergunta_da_questao(q, enunciados):
     return str(q.get('pergunta') or q.get('enunciado') or enunciados.get(str(q.get('id'))) or '').strip()
 
 
+# Derivo o nome do JSON consolidado.
 def caminho_final(arquivo):
     arquivo = Path(arquivo)
     return arquivo.with_name(arquivo.stem + '.final.json')
 
 
+# Combino decisões e metadados sem alterar o arquivo original; separo falhas técnicas.
 def montar_resultado_final(arquivo, revisor, enunciados=None):
     """Junta o JSON original (rubricas) com as decisões humanas do revisor.
     Não altera nenhum arquivo; devolve o dicionário do resultado final."""
     arquivo = Path(arquivo)
+    # Leio os bytes originais para calcular a assinatura SHA-256.
     bruto = arquivo.read_bytes()
     dados = json.loads(bruto.decode('utf-8'))
     questoes = _questoes(dados)
@@ -199,10 +220,13 @@ def montar_resultado_final(arquivo, revisor, enunciados=None):
             ultima[r['id']] = r
     linhas = []
     for q in questoes:
+        # Dou prioridade à falha técnica, sem atribuir acerto ou erro.
         if q.get('falha_tecnica'):
             final, origem, criterio = None, 'falha_tecnica', q.get('motivo_falha_tecnica')
+        # Preservo o veredito automático quando ele é booleano.
         elif isinstance(q.get('acertou'), bool):
             final, origem, criterio = q['acertou'], q.get('metodo_avaliacao') or 'automatico', q.get('motivo')
+        # Uso a decisão humana apenas se não houver veredito automático.
         elif q['id'] in ultima:
             final, origem = bool(ultima[q['id']]['acertou']), 'revisao_humana'
             criterio = ultima[q['id']].get('criterio')
@@ -212,6 +236,7 @@ def montar_resultado_final(arquivo, revisor, enunciados=None):
                        'gabarito': q.get('gabarito'), 'resposta': q.get('resposta'),
                        'veredito_final': final, 'origem_veredito': origem, 'criterio': criterio,
                        'parecer_llm': parecer_do_juiz(q), 'falha_tecnica': bool(q.get('falha_tecnica'))})
+    # Excluo falhas técnicas do denominador da acurácia exportada.
     validas = [x for x in linhas if not x['falha_tecnica']]
     acertos = sum(x['veredito_final'] is True for x in validas)
     pend = sum(x['veredito_final'] is None for x in validas)
@@ -231,6 +256,7 @@ def montar_resultado_final(arquivo, revisor, enunciados=None):
             'parametros': cabecalho.get('parametros'), 'resumo': resumo_final, 'resultados': linhas}
 
 
+# Gravo a consolidação em outro arquivo e bloqueio sobrescrita da origem.
 def exportar(arquivo, revisor, saida=None, arquivo_questoes="dados/censo_escolar/final/censo_escolar_2025.json"):
     final = montar_resultado_final(arquivo, revisor, carregar_enunciados(arquivo_questoes))
     destino = Path(saida) if saida else caminho_final(arquivo)
@@ -240,6 +266,7 @@ def exportar(arquivo, revisor, saida=None, arquivo_questoes="dados/censo_escolar
     return destino, final
 
 
+# Conto a fila original e as decisões já registradas pelo revisor.
 def contar_pendentes_arquivo(arquivo, revisor):
     """Retorna o total de questões que precisam de revisão e quantas já foram revisadas."""
     dados = json.loads(Path(arquivo).read_text(encoding='utf-8'))
@@ -249,6 +276,7 @@ def contar_pendentes_arquivo(arquivo, revisor):
     return len(fila_total), feitas
 
 
+# Apresento cada pendência, registro decisão e critério e salvo a cada questão.
 def revisar(arquivo, revisor, arquivo_questoes="dados/censo_escolar/final/censo_escolar_2025.json",
             progresso_pasta=None):
     dados = json.loads(Path(arquivo).read_text(encoding='utf-8'))
@@ -257,6 +285,7 @@ def revisar(arquivo, revisor, arquivo_questoes="dados/censo_escolar/final/censo_
     ja = veredito_revisor(revisoes, revisor)
     enunciados = carregar_enunciados(arquivo_questoes)
     todas = pendentes(questoes)
+    # Retiro da fila as questões já decididas por este revisor.
     fila = [q for q in todas if q['id'] not in ja]
     total = len(todas)
     feitas = total - len(fila)
@@ -274,13 +303,16 @@ def revisar(arquivo, revisor, arquivo_questoes="dados/censo_escolar/final/censo_
         print('\nENUNCIADO ORIGINAL:\n', enunciados.get(str(q['id']), '[Não encontrado no dataset original]'))
         print('\nGABARITO:\n', q.get('gabarito'))
         print('\nRESPOSTA DO MODELO:\n', q.get('resposta'))
+        # Mostro o parecer como auxílio, não como decisão final.
         print('\nPARECER DO JUIZ (só triagem, não decide):', parecer_do_juiz(q) or 'sem parecer', '-', q.get('motivo'))
         r = _pedir('\nA resposta está correta? [c]orreta / [e]rrada / [s]air: ', ('c', 'e', 's'))
         if r == 's':
             exportar(arquivo, revisor, arquivo_questoes=arquivo_questoes)
             return False
         criterio = input('Critério usado (1 linha, ex.: "tem os dois totais e a conclusão"): ').strip()
+        # Transformo a opção c em True e e em False e registro o critério.
         revisoes.append({'id': q['id'], 'revisor': revisor, 'acertou': r == 'c', 'criterio': criterio})
+        # Salvo imediatamente a lista de decisões para permitir retomada.
         caminho_revisoes(arquivo).write_text(json.dumps(revisoes, ensure_ascii=False, indent=2),
                                               encoding='utf-8')
         feitas += 1
@@ -296,6 +328,7 @@ def revisar(arquivo, revisor, arquivo_questoes="dados/censo_escolar/final/censo_
     return True
 
 
+# Busco JSONs de execuções concluídas do Censo, excluindo derivados.
 def arquivos_da_pasta(pasta):
     """Busca recursiva somente JSONs originais de execuções concluídas do Censo."""
     pasta = Path(pasta)
@@ -304,6 +337,7 @@ def arquivos_da_pasta(pasta):
     ignorar = ('.progresso.json', '.revisoes.json', '.final.json',
                '.auditado.json')
     encontrados = []
+    # Percorro também as subpastas em ordem de caminho.
     for arquivo in sorted(pasta.rglob('*.json')):
         if arquivo.name.endswith(ignorar):
             continue
@@ -312,6 +346,7 @@ def arquivos_da_pasta(pasta):
         except (OSError, ValueError, UnicodeError):
             print('AVISO: JSON inválido ignorado:', arquivo)
             continue
+        # Aceito apenas resultados concluídos do dataset Censo.
         if (isinstance(dados, dict) and dados.get('dataset') == 'censo'
                 and dados.get('status') == 'concluido'
                 and isinstance(dados.get('resultados'), list)):
@@ -319,6 +354,7 @@ def arquivos_da_pasta(pasta):
     return encontrados
 
 
+# Coordeno a revisão de várias execuções e o progresso acumulado.
 def revisar_pasta(pasta, revisor, arquivo_questoes):
     arquivos = arquivos_da_pasta(pasta)
     print(f'{len(arquivos)} execução(ões) concluída(s) encontrada(s).')
@@ -343,6 +379,7 @@ def revisar_pasta(pasta, revisor, arquivo_questoes):
     print(f'Revisão da pasta concluída: {progresso[1]}/{progresso[0]} revisadas.')
 
 
+# Exporto os resultados consolidados de cada execução encontrada.
 def exportar_pasta(pasta, revisor, arquivo_questoes):
     arquivos = arquivos_da_pasta(pasta)
     print(f'{len(arquivos)} execução(ões) concluída(s) encontrada(s).')
@@ -352,7 +389,9 @@ def exportar_pasta(pasta, revisor, arquivo_questoes):
               f'| falhas técnicas: {final["resumo"]["falhas_tecnicas"]}')
 
 
+# Interpreto argumentos da linha de comando e encaminho para a operação escolhida.
 def main(argv=None):
+    # Uso os argumentos do terminal ou os recebidos pela função.
     a = list(sys.argv[1:] if argv is None else argv)
     if len(a) < 2:
         print(__doc__)

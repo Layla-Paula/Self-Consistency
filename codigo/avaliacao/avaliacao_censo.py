@@ -1,14 +1,25 @@
-"""Avaliacao compartilhada do Censo"""
+"""Avaliacao compartilhada do Censo,
+determina como as respostas do modelo são classificadas como corretas, incorretas ou pendentes de revisão humana no Censo Escolar"""
+
 
 import re
 import json
+# Uso normalização Unicode para remover acentos.
 import unicodedata
 from collections import Counter
 
+
+# NORMALIZAR
+
+# Padronizo o texto para reconhecer palavras independentemente de acentos e maiúsculas.
 def _normalizar(texto):
     texto = unicodedata.normalize('NFKD', str(texto).lower())
     return ''.join(c for c in texto if not unicodedata.combining(c))
 
+
+# NUMEROS
+
+# Extraio inteiros distintos, interpretando pontos de milhar brasileiros.
 def _numeros(texto):
     # Captura milhares brasileiros (178.766) e inteiros sem separador (178766).
     tokens = re.findall(r'(?<![\w])\d{1,3}(?:\.\d{3})+(?:,\d+)?|(?<![\w])\d+(?:[.,]\d+)?', str(texto))
@@ -22,10 +33,15 @@ def _numeros(texto):
 
 # Extracao numerica: separador de milhar brasileiro e decimais com virgula/ponto.
 # O texto original nao e modificado; nunca usar comparacao por substring.
+# Uso Decimal para comparar valores decimais sem aproximação binária.
 from decimal import Decimal, InvalidOperation
 
 _PADRAO_VALOR = re.compile(r"(?<![\w])[-+]?\d{1,3}(?:\.\d{3})+(?:,\d+)?(?![\w])|(?<![\w])[-+]?\d+(?:[.,]\d+)?(?![\w])")
 
+
+# VALORES DECIMAIS
+
+# Extraio valores com sinal e decimais sem alterar a resposta original.
 def _valores_decimais(texto):
     valores = []
     for m in _PADRAO_VALOR.finditer(str(texto)):
@@ -40,9 +56,17 @@ def _valores_decimais(texto):
             pass
     return valores
 
+
+# NUMERO EXATO
+
+# Comparo valores Decimal completos, não fragmentos de texto.
 def _numero_exato(texto, esperado):
     return Decimal(str(esperado).replace(',', '.')) in _valores_decimais(texto)
 
+
+# ROTULO VALOR
+
+# Procuro o rótulo e o valor no mesmo segmento.
 def _rotulo_valor(texto, rotulo, esperado):
     # O valor deve estar associado ao rotulo na mesma linha/segmento.
     # Suporta 'Norte: 24,42%' e '24,42% - Norte'.
@@ -53,6 +77,10 @@ def _rotulo_valor(texto, rotulo, esperado):
             return True
     return False
 
+
+# AVALIACAO DETERMINISTICA
+
+# Verifico se um total único pode ser reconhecido; esta função não é chamada neste módulo.
 def _avaliacao_deterministica(gabarito, resposta):
     """Só confirma acerto quando há um número único e inequívoco no gabarito.
 
@@ -76,6 +104,10 @@ def _avaliacao_deterministica(gabarito, resposta):
         return True, 'Valor principal do gabarito encontrado na resposta em texto.'
     return None
 
+
+# EXTRAIR JSON
+
+# Tento interpretar o retorno do juiz como JSON, inclusive quando há texto externo.
 def _extrair_json(texto):
     if not texto:
         return None
@@ -90,6 +122,10 @@ def _extrair_json(texto):
                 pass
     return None
 
+
+# TEM VALOR
+
+# Reutilizo a comparação numérica exata.
 def _tem_valor(texto, valor):
     """Reconhece inteiros com ou sem separadores de milhar."""
     return _numero_exato(texto, valor)
@@ -106,6 +142,10 @@ _UFS = {
     'SE':'sergipe','TO':'tocantins',
 }
 
+
+# UFS CITADAS
+
+# Identifico as UFs citadas, tratando PA separadamente.
 def _ufs_citadas(resposta):
     texto = _normalizar(resposta)
     # Primeiro retira nomes completos para não confundir 'mato grosso' com MS.
@@ -126,6 +166,10 @@ def _ufs_citadas(resposta):
             encontradas.add(uf)
     return encontradas
 
+
+# PAR NUMERO
+
+# Procuro rótulos e valores na mesma linha; auxiliar não chamado neste módulo.
 def _par_numero(resposta, rotulos, valor):
     # Não basta mencionar o número correto em qualquer ponto do texto.
     linhas = re.split(r'[\n;]', _normalizar(resposta))
@@ -135,12 +179,20 @@ def _par_numero(resposta, rotulos, valor):
                 return True
     return False
 
+
+# CONTRADICAO SOMA
+
+# Procuro uma soma explícita iniciada por um dos valores esperados.
 def _contradicao_soma(resposta, valores):
     # Sinaliza a apresentação de uma soma como total da categoria.
     texto = _normalizar(resposta)
     return any(re.search(r'(?<!\d)' + str(v) + r'\s*\+\s*\d', texto)
                for v in valores)
 
+
+# VALOR DO TOKEN
+
+# Converto um token numérico em Decimal ou retorno None.
 def _valor_do_token(token):
     if re.fullmatch(r"[-+]?\d{1,3}(?:\.\d{3})+(?:,\d+)?", token):
         token = token.replace('.', '').replace(',', '.')
@@ -152,6 +204,10 @@ def _valor_do_token(token):
         return None
 
 
+
+# ACEITOS
+
+# Defino os valores aceitos, incluindo truncamento e arredondamento quando autorizado.
 def _aceitos(valor, inteiro=False):
     """Valores aceitos para uma média: o decimal oficial e, se inteiro=True,
     também as versões truncada e arredondada (535,7 -> 535 ou 536)."""
@@ -162,6 +218,10 @@ def _aceitos(valor, inteiro=False):
             base.to_integral_value(rounding='ROUND_HALF_UP')}
 
 
+
+# AGRUPAR EM TRECHOS
+
+# Agrupo fichas consecutivas do mesmo tipo: rótulo ou número.
 def _agrupar_em_trechos(fichas):
     """Divide a lista de fichas em trechos de rótulos e de números que se alternam."""
     trechos = []
@@ -173,6 +233,10 @@ def _agrupar_em_trechos(fichas):
     return [lista for _, lista in trechos]
 
 
+
+# PAREAR TRECHOS
+
+# Associo grupos vizinhos por posição e sinalizo quantidades incompatíveis.
 def _parear_trechos(trechos, saida):
     """Liga cada trecho de números ao trecho de rótulos vizinho.
 
@@ -199,6 +263,10 @@ def _parear_trechos(trechos, saida):
     return ambiguo
 
 
+
+# CONFERIR PARES
+
+# Confiro se cada categoria recebeu seu próprio valor, sem trocas.
 def _conferir_pares(resposta, pares):
     """Confere se cada rótulo recebeu o seu valor, sem trocas.
 
@@ -220,7 +288,9 @@ def _conferir_pares(resposta, pares):
                 fichas.append((m.start(), 'N', valor))
         if not any(f[1] == 'L' for f in fichas) or not any(f[1] == 'N' for f in fichas):
             continue
+        # Ordeno as fichas pela posição original no texto.
         fichas.sort(key=lambda f: f[0])
+        # Acumulo a indicação de ambiguidade sem apagar ocorrências anteriores.
         ambiguo |= _parear_trechos(_agrupar_em_trechos(fichas), donos)
     aceitos = {chave: valores for chave, (_, valores) in pares.items()}
     for chave, recebidos in donos.items():
@@ -233,6 +303,10 @@ def _conferir_pares(resposta, pares):
     return None if ambiguo else False
 
 
+
+# TEM CONTRADICAO TOTAL
+
+# Procuro totais concorrentes após conectivos de contraste.
 def _tem_contradicao_total(texto, correto):
     """Evita aprovar números concorrentes declarados como total no mesmo enunciado."""
     t = _normalizar(texto)
@@ -254,11 +328,19 @@ _RECUSA = re.compile(r'nao (?:foi possivel|e possivel|ha como|consegu)|nao (?:pe
                      r'ausencia d|impossibilit|nao ha (?:dados|registros)|dados consultados nao')
 
 
+
+# NUMEROS GRANDES
+
+# Seleciono zero e valores cuja magnitude atinge o limite.
 def _numeros_grandes(resposta, minimo=1000):
     """Valores que parecem totais (>= minimo) ou zero; ignora '4 a 5 anos', anos e ordinais."""
     return [v for v in _valores_decimais(resposta) if v == 0 or abs(v) >= minimo]
 
 
+
+# DECIDIR COMPARATIVA
+
+# Combino valores, conclusão, recusa e exigências do enunciado.
 def _decidir_comparativa(resposta, pares, certa=None, errada=None, percentuais=False,
                          exige_totais=False, basta_conclusao=False):
     """Rubrica para perguntas do tipo 'compare A e B' (totais + conclusão).
@@ -275,9 +357,11 @@ def _decidir_comparativa(resposta, pares, certa=None, errada=None, percentuais=F
     ok_errada = bool(errada and re.search(errada, t))
     if ok_certa and ok_errada:
         return None
+    # Rejeito uma conclusão reconhecida como contrária ao gabarito.
     if ok_errada:
         return False, 'Conclusão contrária ao gabarito.'
     esperados = set().union(*(v for _, v in pares.values()))
+    # Recupero os números completos presentes na resposta.
     valores = _valores_decimais(resposta)
     if percentuais:
         tem_numero = bool(valores)
@@ -285,6 +369,7 @@ def _decidir_comparativa(resposta, pares, certa=None, errada=None, percentuais=F
         tem_numero = bool(_numeros_grandes(resposta))
     algum_esperado = any(v in esperados for v in valores)
     confere = _conferir_pares(resposta, pares)
+    # Preservo a incerteza quando não consigo associar valores com segurança.
     if confere is None:
         # associação ambígua: só decide se NENHUM valor correto aparece na resposta
         if not algum_esperado and tem_numero:
@@ -305,6 +390,10 @@ def _decidir_comparativa(resposta, pares, certa=None, errada=None, percentuais=F
     return None
 
 
+
+# CRITERIOS CENSO
+
+# Seleciono a rubrica pelo ID da questão; verifico a resposta produzida.
 def _criterios_censo(questao, resposta):
     """Rubricas objetivas para as questões 01–20, com base nos gabaritos.
 
@@ -329,13 +418,17 @@ def _criterios_censo(questao, resposta):
             return None
         return decisao(resultado and extra, explicacao)
 
+    # Aplico os requisitos específicos da questão 1.
     if numero == 1:
         return decisao(tem(178766) and not re.search(r'(?<!\d)0\s+escolas\b', t), 'Total correto de escolas, sem afirmação contraditória.')
+    # Aplico os requisitos específicos da questão 2.
     if numero == 2:
         return decisao(tem(46018380) and not _tem_contradicao_total(resposta, 46018380), 'Verificação do total de matrículas, não apenas do código proposto.')
+    # Aplico os requisitos específicos da questão 3.
     if numero == 3:
         return decisao(('atividade complementar' in t and ('aee' in t or 'atendimento educacional especializado' in t)),
                        'Devem ser identificados os dois tipos de turma excluídos.')
+    # Aplico os requisitos específicos da questão 4.
     if numero == 4:
         # A questão 04 exige contagem e identificação das 27 UFs.
         # Aceita siglas ou nomes completos, sem confundir PA com a preposição "para".
@@ -372,16 +465,20 @@ def _criterios_censo(questao, resposta):
         completa = len(identificadas) == 27
         return decisao(quantidade and completa,
                        'Deve informar 27 UFs e identificar todas as 26 unidades estaduais e o Distrito Federal.')
+    # Aplico os requisitos específicos da questão 5.
     if numero == 5:
         return decisao(tem(5571) and not ('uf' in t and 'value_counts' in t),
                        'Deve identificar 5.571 municípios distintos; contar UFs não resolve.')
+    # Aplico os requisitos específicos da questão 6.
     if numero == 6:
         return decisao('nu_ano_censo' in t and '2025' in t and ('ano' in t or 'referencia' in t),
                        'Variável, significado e ano de referência.')
+    # Aplico os requisitos específicos da questão 7.
     if numero == 7:
         negativa = bool(re.search(r'\b(nao\s+(?:existe|existem|ha)|nenhuma escola|zero ocorrencias|0 ocorrencias)\b', t))
         afirmacao = bool(re.search(r'(?<!nao )\b(?:existe|existem|ha)\s+(?:alguma|uma|escola|escolas)', t)) and not negativa
         return decisao(negativa and not afirmacao and not re.search(r'\b(?:mas|porem|entretanto)\s+(?:ha|existem|existe)\b', t), 'Não há escolas com QT_MAT_BAS igual a zero.')
+    # Aplico os requisitos específicos da questão 8.
     if numero == 8:
         correta = ('co_rede' in t and 'tp_dependencia' in t and
                    ('publica' in t and 'privada' in t) and
@@ -390,11 +487,13 @@ def _criterios_censo(questao, resposta):
         erro_rede = bool(bloco and all(x in bloco.group() for x in ('federal', 'estadual', 'municipal', 'privada')))
         return decisao(correta and not erro_rede and ('duas' in t or '2 categoria' in t or 'publica e privada' in t),
                        'CO_REDE agrupa pública/privada; TP_DEPENDENCIA possui quatro categorias.')
+    # Aplico os requisitos específicos da questão 9.
     if numero == 9:
         return _decisao_pares(resposta, {
             'publica': (('publica', 'publicas'), {Decimal(137020)}),
             'privada': (('privada', 'privadas'), {Decimal(41746)})},
             'Contagens das redes pública e privada.')
+    # Aplico os requisitos específicos da questão 10.
     if numero == 10:
         conclusao_errada = re.search(r'\b(?:estadual|federal|privada)\s+(?:concentra|tem|possui)\s+(?:o\s+)?maior', t)
         return _decisao_pares(resposta, {
@@ -404,9 +503,11 @@ def _criterios_censo(questao, resposta):
             'privada': (('privada', 'privadas'), {Decimal(9245384)})},
             'Quatro totais de matrículas por dependência e predominância municipal.',
             extra=not conclusao_errada)
+    # Aplico os requisitos específicos da questão 11.
     if numero == 11:
         return decisao('federal' in t and tem(716) and tem(383526),
                        'Menor dependência é federal, com 716 escolas e 383.526 matrículas.')
+    # Aplico os requisitos específicos da questão 12.
     if numero == 12:
         return _decisao_pares(resposta, {
             'federal': (('federal', 'federais'), _aceitos('535.7', True)),
@@ -414,16 +515,19 @@ def _criterios_censo(questao, resposta):
             'municipal': (('municipal', 'municipais'), _aceitos('216.4', True)),
             'privada': (('privada', 'privadas'), _aceitos('221.5', True))},
             'Médias por todas as quatro dependências e identificação da maior.')
+    # Aplico os requisitos específicos da questão 13.
     if numero == 13:
         return _decisao_pares(resposta, {
             'municipal': (('municipal', 'municipais'), _aceitos('216.4', True)),
             'estadual': (('estadual', 'estaduais'), _aceitos('448.3', True))},
             'Comparação efetiva entre as médias municipal e estadual.',
             extra=('metade' in t or 'dobro' in t or 'menor' in t))
+    # Aplico os requisitos específicos da questão 14.
     if numero == 14:
         return decisao('tp_categoria_escola_privada' in t and all(x in t for x in
                        ('particular', 'comunitaria', 'confessional', 'filantropica')),
                        'Variável e as quatro categorias privadas.')
+    # Aplico os requisitos específicos da questão 15.
     if numero == 15:
         return _decisao_pares(resposta, {
             'particular': (('particular', 'particulares'), {Decimal(7085034)}),
@@ -431,27 +535,32 @@ def _criterios_censo(questao, resposta):
             'Matrículas particular e filantrópica e comparação conclusiva entre ambas.',
             extra=(('maior' in t or 'mais matriculas' in t or 'superior' in t or 'concentra' in t)
                    and not re.search(r'filantropica\s+(?:concentra|tem|possui)\s+(?:o\s+)?(?:maior|mais)', t)))
+    # Aplico os requisitos específicos da questão 16.
     if numero == 16:
         return decisao('parceria' in t and ('poder publico' in t or 'administracao publica' in t) and ('financiamento' in t or 'convenio' in t or 'itinerario' in t),
                        'Interpretação da parceria com o poder público.')
+    # Aplico os requisitos específicos da questão 17.
     if numero == 17:
         return _decisao_pares(resposta, {
             'urbana': (('urbana', 'urbanas', 'urbano', 'urbanos'), {Decimal(128037)}),
             'rural': (('rural', 'rurais'), {Decimal(50729)})},
             'Exige os dois totais por localização, sem apresentar somas contraditórias como totais.',
             extra=not _contradicao_soma(resposta, (128037, 50729)))
+    # Aplico os requisitos específicos da questão 18.
     if numero == 18:
         return _decisao_pares(resposta, {
             'urbana': (('urbana', 'urbanas', 'urbano', 'urbanos'), {Decimal(40871166)}),
             'rural': (('rural', 'rurais'), {Decimal(5147214)})},
             'Totais corretos de matrículas urbanas e rurais, sem afirmar igualdade.',
             extra=not re.search(r'\b(iguais|mesmo total|mesma quantidade)\b', t))
+    # Aplico os requisitos específicos da questão 19.
     if numero == 19:
         return _decisao_pares(resposta, {
             'urbana': (('urbana', 'urbanas', 'urbano', 'urbanos'), _aceitos('319.2', True)),
             'rural': (('rural', 'rurais'), _aceitos('101.5', True))},
             'Médias urbana e rural corretas, sem valor urbano contraditório.',
             extra=(not tem(270) and not re.search(r'\b(?:e tambem|mas tambem)\s*\d', t)))
+    # Aplico os requisitos específicos da questão 20.
     if numero == 20:
         regioes = {'norte': '24.42', 'nordeste': '21.34', 'centro-oeste': '5.90', 'sul': '5.77', 'sudeste': '3.30'}
         ok = all(_rotulo_valor(resposta, regiao, valor) for regiao, valor in regioes.items())
@@ -462,6 +571,7 @@ def _criterios_censo(questao, resposta):
         return decisao(ok and 'norte' in t, 'Percentuais exatos associados às cinco regiões.')
     # As questões 22 e 23 pedem QUAIS UFs, não os valores por UF.
     # Não exigir os números evita falsos negativos de respostas corretas.
+    # Aplico os requisitos específicos da questão (22, 23).
     if numero in (22, 23):
         esperadas = ({'SP', 'MG', 'BA', 'RJ', 'PR'} if numero == 22 else
                      {'RR', 'AP', 'AC', 'RO', 'TO'})
@@ -469,6 +579,7 @@ def _criterios_censo(questao, resposta):
         return decisao(citadas == esperadas,
                        'Comparação exata do conjunto das cinco UFs; ordem e valores não exigidos.')
     # Casos em que o juiz semântico aceitou contradições verificáveis.
+    # Aplico os requisitos específicos da questão 28.
     if numero == 28:
         # A pergunta exige a comparação; inverter a direção é erro inequívoco.
         invertida = bool(re.search(r'anos iniciais.{0,100}(?:menor(?:es)?|menos|inferior(?:es)?)\s+(?:que|do que|aos?)', t, re.S))
@@ -490,6 +601,7 @@ def _criterios_censo(questao, resposta):
             if _RECUSA.search(t):
                 return decisao(False, 'A resposta não apresenta a diferença solicitada.')
         return None
+    # Aplico os requisitos específicos da questão 41.
     if numero == 41:
         # A associacao das faixas etarias as etapas pode aparecer em periodos
         # diferentes; janelas de caracteres cruzam afirmacoes corretas.
@@ -500,6 +612,7 @@ def _criterios_censo(questao, resposta):
             'faixa11': (('11 a 14 anos', '11 a 14'), {Decimal(11194106)})},
             certa=r'anos iniciais.{0,120}(?:6 a 10|6-10)|(?:6 a 10|6-10).{0,120}anos iniciais')
         return decisao(*r) if r else None
+    # Aplico os requisitos específicos da questão 43.
     if numero == 43:
         # Não aceitar separadores numéricos malformados como se fossem totais corretos.
         if re.search(r'(?<!\d)496\.8651(?!\d)', t):
@@ -510,6 +623,7 @@ def _criterios_censo(questao, resposta):
             certa=r'(?:4 a 5|4 e 5)[^.;\n\d]{0,60}(?:maior|mais|concentra|superior)|(?:maior|mais)[^.;\n\d]{0,60}(?:4 a 5|4 e 5)',
             errada=r'(?:0 a 3)[^.;\n\d]{0,60}(?:tem|apresenta|possui|e a)[^.;\n\d]{0,20}(?:maior|mais)')
         return decisao(*r) if r else None
+    # Aplico os requisitos específicos da questão 44.
     if numero == 44:
         # A pergunta também solicita quantidades por turno; só a predominância não basta.
         if not all(tem(n) for n in (42131013, 3240654, 646713)):
@@ -517,6 +631,7 @@ def _criterios_censo(questao, resposta):
         return decisao(True, 'Três totais corretos e Diurno como predominante.') if (
             re.search(r'diurno.{0,100}(?:maioria|concentra|predomina|maior)|(?:maioria|concentra|predomina|maior).{0,100}diurno', t)
             and not re.search(r'(?:noturno|ead).{0,40}(?:concentra|maioria|predomina)', t)) else None
+    # Aplico os requisitos específicos da questão 25.
     if numero == 25:
         r = _decidir_comparativa(resposta, {
             'indigena': (('terra indigena', 'indigena', 'indigenas'), {Decimal(280634)}),
@@ -525,6 +640,7 @@ def _criterios_censo(questao, resposta):
             errada=r'indigena[^.;\n\d]{0,80}(?:concentra|tem|apresenta|possui)\s+(?:o\s+)?(?:maior|mais)',
             exige_totais=True)
         return decisao(*r) if r else None
+    # Aplico os requisitos específicos da questão 26.
     if numero == 26:
         r = _decidir_comparativa(resposta, {
             'infantil': (('educacao infantil', 'infantil'), {Decimal(9286182)}),
@@ -536,6 +652,7 @@ def _criterios_censo(questao, resposta):
             errada=r'(?:infantil|medio|profissional|eja)[^.;\n\d]{0,60}(?:concentra|tem|possui)\s+(?:o\s+)?(?:maior|mais)|(?:maior|mais)[^.]{0,60}\b(?:e|sao)\s+(?:a|o)?\s*(?:educacao infantil|ensino medio|educacao profissional|eja)\b',
             exige_totais=True)
         return decisao(*r) if r else None
+    # Aplico os requisitos específicos da questão 27.
     if numero == 27:
         r = _decidir_comparativa(resposta, {
             'creche': (('creche',), {Decimal(4182646)}),
@@ -543,6 +660,7 @@ def _criterios_censo(questao, resposta):
             certa=r'pre-?\s?escola[^.;\n\d]{0,80}(?:mais|maior)',
             errada=r'creche[^.;\n\d]{0,60}(?:tem|possui|apresenta|e a etapa)[^.;\n\d]{0,30}(?:mais|maior)')
         return decisao(*r) if r else None
+    # Aplico os requisitos específicos da questão 29.
     if numero == 29:
         # O enunciado exige a tabela de TODOS os nove anos e a conclusão.
         valores = (2890337, 2874392, 2850775, 2984869, 2913871,
@@ -569,6 +687,7 @@ def _criterios_censo(questao, resposta):
         if not _valores_decimais(resposta) or _RECUSA.search(t):
             return decisao(False, 'O enunciado pede a tabela de matrículas por ano; a resposta não a apresenta.')
         return None
+    # Aplico os requisitos específicos da questão 32.
     if numero == 32:
         r = _decidir_comparativa(resposta, {
             'concomitante': (('concomitante',), {Decimal(348446)}),
@@ -582,6 +701,7 @@ def _criterios_censo(questao, resposta):
         if simultaneo and posterior:
             return decisao(True, 'Totais e diferença conceitual corretos.')
         return None
+    # Aplico os requisitos específicos da questão 34.
     if numero == 34:
         r = _decidir_comparativa(resposta, {
             'fundamental': (('eja fundamental', 'fundamental'), {Decimal(1406442)}),
@@ -590,6 +710,7 @@ def _criterios_censo(questao, resposta):
             errada=r'medio[^.;\n\d]{0,60}(?:concentra|tem|possui)\s+(?:o\s+)?(?:mais|maior)',
             basta_conclusao=True)
         return decisao(*r) if r else None
+    # Aplico os requisitos específicos da questão 37.
     if numero == 37:
         r = _decidir_comparativa(resposta, {
             'feminino': (('feminin[oa]s?', 'mulheres', 'meninas'), _aceitos('49.4')),
@@ -597,6 +718,7 @@ def _criterios_censo(questao, resposta):
             percentuais=True,
             exige_totais=True)
         return decisao(*r) if r else None
+    # Aplico os requisitos específicos da questão 38.
     if numero == 38:
         soma = _numero_exato(resposta, 23149061)
         percentual = (_numero_exato(resposta, '58.25') or
@@ -605,6 +727,7 @@ def _criterios_censo(questao, resposta):
             return decisao(True, 'Soma de 23.149.061 e percentual de 58,25% corretos.')
         # Respostas que apresentam um percentual explicitamente incompatível
         # ou um número isolado errado são erros objetivos.
+        # Recupero os números completos presentes na resposta.
         valores = _valores_decimais(resposta)
         if re.fullmatch(r'\s*\d+(?:[.,]\d+)?\s*%?\s*', resposta) and not percentual:
             return decisao(False, 'Percentual informado é diferente de 58,25%.')
@@ -613,6 +736,7 @@ def _criterios_censo(questao, resposta):
         if percentual and not soma:
             return decisao(False, 'Informou o percentual, mas omitiu a soma exigida.')
         return None
+    # Aplico os requisitos específicos da questão 45.
     if numero == 45:
         r = _decidir_comparativa(resposta, {
             'matutino': (('matutino',), {Decimal(24171117)}),
@@ -621,6 +745,7 @@ def _criterios_censo(questao, resposta):
             errada=r'vespertino[^.;\n\d]{0,80}(?:e\s+)?(?:mais|maior|numeroso)',
             basta_conclusao=True)
         return decisao(*r) if r else None
+    # Aplico os requisitos específicos da questão 48.
     if numero == 48:
         r = _decidir_comparativa(resposta, {
             'comuns': (('classes comuns', 'classe comum', 'comuns'), {Decimal(2298005)}),
@@ -632,6 +757,7 @@ def _criterios_censo(questao, resposta):
         if re.search(r'inclus(?:ao|iva|ivo)|turmas regulares|ensino regular', t):
             return decisao(True, 'Totais, predomínio e relação com a inclusão escolar.')
         return None
+    # Aplico os requisitos específicos da questão 50.
     if numero == 50:
         # Duas dimensões diferentes: residência do aluno e localização da escola.
         # Uma conclusão isolada ("sim, é possível") não resolve a pergunta.
@@ -650,39 +776,55 @@ def _criterios_censo(questao, resposta):
             return None  # associação de 4 números e justificativa exige conferência semântica
         return None
     # Questões com resultado numérico inequívoco, além das 01–23.
+    # Aplico os requisitos específicos da questão 24.
     if numero == 24:
         return decisao(tem(2512355) and ('sao paulo' in t or re.search(r'\bsp\b', t)),
                        'Município São Paulo/SP e total 2.512.355.')
+    # Aplico os requisitos específicos da questão 31.
     if numero == 31:
         return decisao(tem(2490145) and _numero_exato(resposta, '78.1'),
                        'Total técnico e percentual sobre Educação Profissional.')
+    # Aplico os requisitos específicos da questão 33.
     if numero == 33:
         return decisao(tem(2252069) and _numero_exato(resposta, '4.89'),
                        'Total EJA e percentual correto.')
+    # Aplico os requisitos específicos da questão 35.
     if numero == 35:
         return decisao(tem(3637), 'Total nacional de matrículas em classes bilíngues de surdos.')
+    # Aplico os requisitos específicos da questão 40.
     if numero == 40:
         return decisao(tem(6275577) and ('nao declarad' in t),
                        'Total de não declaradas e identificação da categoria.')
+    # Aplico os requisitos específicos da questão 42.
     if numero == 42:
         return decisao(tem(3974803) and ('eja' in t or 'profissional' in t),
                        'Total de 18+ e modalidade associada.')
+    # Aplico os requisitos específicos da questão 46.
     if numero == 46:
         return decisao(tem(10143262) and _numero_exato(resposta, '22.04'),
                        'Total em tempo integral e percentual.')
+    # Aplico os requisitos específicos da questão 47.
     if numero == 47:
         return decisao(tem(2458159) and _numero_exato(resposta, '5.34'),
                        'Total Educação Especial e percentual.')
+    # Aplico os requisitos específicos da questão 49.
     if numero == 49:
         return decisao(all(tem(x) for x in (9078809, 1431234, 7647575)) and 'municipal' in t,
                        'Totais de transporte escolar e predomínio municipal.')
     return None
 
+
+# AVALIAR CENSO
+
+# Aplico as verificações iniciais, as rubricas e, se necessário, a triagem pelo juiz.
 def avaliar_censo(questao, resposta, consultar_ollama=None):
     """Avalia com rubricas e juiz; indecisão requer revisão, não falha de geração."""
+    # Recupero o gabarito somente para a etapa de avaliação.
     gabarito = str(questao.get('resposta_esperada') or questao.get('gabarito') or '').strip()
+    # Recupero o enunciado para contextualizar a correção.
     enunciado = str(questao.get('pergunta') or questao.get('enunciado') or '').strip()
     resposta = str(resposta or '').strip()
+    # Rejeito saídas brutas de ferramentas em vez de respostas finais.
     if resposta.startswith(('{', '[')) or re.search(r'(?im)^\s*(?:FERRAMENTA|ASSISTENTE|DICIONARIO)\s*:|```sql', resposta):
         return {'acertou': False, 'motivo': 'Saída bruta de ferramenta não constitui resposta final.',
                 'revisao_necessaria': False, 'metodo_avaliacao': 'formato_invalido_censo'}
@@ -697,13 +839,16 @@ def avaliar_censo(questao, resposta, consultar_ollama=None):
     resultado = _criterios_censo(questao, resposta)
     # Rubricas objetivas prevalecem sobre o avaliador LLM.
     # Um erro objetivo não pode ser transformado em acerto pelo juiz semântico.
+    # Se a regra decidiu, devolvo o resultado sem consultar o juiz.
     if resultado is not None:
         return resultado
 
     # Para as demais questões (e rubricas negativas), usa avaliação semântica.
+    # Sem juiz, encaminho a questão para revisão humana.
     if consultar_ollama is None:
         return {'acertou': None, 'motivo': 'Sem avaliador: revisão humana necessária.',
                 'revisao_necessaria': True, 'metodo_avaliacao': 'avaliador_indisponivel'}
+    # Construo o prompt de correção com questão, gabarito e resposta.
     prompt = f"""Você corrige respostas do Censo Escolar. Julgue APENAS a resposta dada,
 comparando-a com a questão e o gabarito. Não avalie a intenção nem a qualidade
 aparente do código: se o valor pedido não foi efetivamente respondido, está errado.
@@ -722,6 +867,7 @@ RESPOSTA: {resposta}"""
     # Até três julgamentos quando o avaliador responde JSON inválido.
     # Cada chamada também tem os retries de conexão definidos em utils.py.
     ultimo_motivo = 'Avaliador inconclusivo.'
+    # Limito a triagem a três chamadas lógicas.
     for tentativa_avaliador in range(1, 4):
         try:
             info_avaliador = consultar_ollama(
@@ -730,6 +876,7 @@ RESPOSTA: {resposta}"""
             if not isinstance(info_avaliador, dict):
                 info_avaliador = {'resposta': None, 'tentativas': 3,
                                   'erro_detalhado': 'Avaliador sem metadados.'}
+            # Interpreto o texto retornado pelo avaliador.
             julgamento = _extrair_json(info_avaliador.get('resposta'))
         except Exception as erro:
             julgamento = None
@@ -740,6 +887,7 @@ RESPOSTA: {resposta}"""
         if isinstance(julgamento, dict):
             veredito = str(julgamento.get('veredito', '')).upper().strip()
             justificativa = str(julgamento.get('justificativa', '')).strip()
+            # Exijo um parecer reconhecido e uma justificativa; ainda não é veredito final.
             if veredito in ('CORRETA', 'INCORRETA') and justificativa:
                 return {'acertou': None, 'motivo': f'Parecer do juiz: {veredito}. {justificativa}',
                         'revisao_necessaria': True,
