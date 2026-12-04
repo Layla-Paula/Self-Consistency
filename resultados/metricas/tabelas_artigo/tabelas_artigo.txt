@@ -1,0 +1,48 @@
+Tabela 1 — Acurácia (%)
+Conjunto      | Limite | Few-Shot                     | CoT                          | SC                          
+--------------+--------+------------------------------+------------------------------+-----------------------------
+GSM8K         | 1200   | 10,3% (3 exec.: 9,5 a 11,5)  | 63,1% (5 exec.: 62,0 a 64,5) | 71,3% (5 exec.: 69,5 a 72,5)
+GSM8K         | 2400   | 10,0% (2 exec.: 9,0 a 11,0)  | 63,2% (3 exec.: 62,5 a 64,5) | 72,5% (3 exec.: 72,5 a 72,5)
+AQuA-RAT      | 1200   | 31,5% (2 exec.: 31,0 a 32,0) | 38,3% (4 exec.: 35,5 a 40,0) | 47,5% (5 exec.: 45,0 a 49,5)
+AQuA-RAT      | 2400   | 31,0% (2 exec.: 30,0 a 32,0) | 41,5% (2 exec.: 40,0 a 43,0) | 44,5% (2 exec.: 44,5 a 44,5)
+Censo Escolar | 1200   | 17,0% (2 exec.: 13,6 a 20,5) | 13,6% (3 exec.: 2,3 a 25,0)  | 10,2% (4 exec.: 6,8 a 13,6) 
+Censo Escolar | 2400   | 21,6% (2 exec.: 20,5 a 22,7) | 13,6% (2 exec.: 11,4 a 15,9) | 6,8% (2 exec.: 6,8 a 6,8)   
+
+Tabela 2 — Diferenças (pp) e McNemar
+Conjunto      | Limite | SC-CoT | p CoT           | SC-FS | p FS           
+--------------+--------+--------+-----------------+-------+----------------
+GSM8K         | 1200   | +8,2   | 0,002 a 0,193   | +61,0 | < 0,001        
+GSM8K         | 2400   | +9,3   | 0,002 a 0,017   | +62,5 | < 0,001        
+AQuA-RAT      | 1200   | +9,3   | < 0,001 a 0,220 | +16,0 | < 0,001 a 0,005
+AQuA-RAT      | 2400   | +3,0   | 0,272 a 0,795   | +13,5 | 0,002 a 0,006  
+Censo Escolar | 1200   | -3,4   | 0,021 a 1,000   | -6,8  | 0,070 a 1,000  
+Censo Escolar | 2400   | -6,8   | 0,125 a 0,625   | -14,8 | 0,016 a 0,070  
+
+Tabela 3 — Tokens e ICER
+Conjunto      | Limite | Few-Shot | CoT    | SC      | ICER FS       | ICER CoT     
+--------------+--------+----------+--------+---------+---------------+--------------
+GSM8K         | 1200   | 1.088    | 2.416  | 12.103  | 181           | 1.181        
+GSM8K         | 2400   | 1.088    | 2.428  | 12.107  | 176           | 1.037        
+AQuA-RAT      | 1200   | 1.591    | 3.044  | 14.983  | 837           | 1.291        
+AQuA-RAT      | 2400   | 1.641    | 3.268  | 15.701  | 1.041         | 4.144        
+Censo Escolar | 1200   | 19.089   | 19.264 | 111.197 | não se aplica | não se aplica
+Censo Escolar | 2400   | 16.490   | 16.637 | 113.594 | não se aplica | não se aplica
+
+Análise de sensibilidade — Censo 1200
+Métrica               | Sem suspeita  | Com suspeita   
+----------------------+---------------+----------------
+Execuções             | 4             | 5              
+Avaliações            | 176           | 220            
+Acertos               | 18            | 18             
+Acurácia (%)          | 10,2          | 8,2            
+Mínimo (%)            | 6,8           | 0,0            
+Máximo (%)            | 13,6          | 13,6           
+Tokens                | 111.197       | 112.956        
+Diferença (pp) SC/CoT | -3,4          | -5,5           
+Comparações SC/CoT    | 12            | 15             
+Razão tokens SC/CoT   | 5,8           | 5,9            
+p SC/CoT              | 0,021 a 1,000 | < 0,001 a 1,000
+Diferença (pp) SC/FS  | -6,8          | -8,9           
+Comparações SC/FS     | 8             | 10             
+Razão tokens SC/FS    | 5,8           | 5,9            
+p SC/FS               | 0,070 a 1,000 | 0,004 a 1,000  

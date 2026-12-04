@@ -1,0 +1,465 @@
+﻿dataset;id;split;enunciado_original;enunciado_traduzido;alternativas_originais;alternativas_traduzidas;classificacao;justificativa
+aqua_rat;aqua_rat_train_00163;train;The total age of A and B is 10 years more than the total age of B and C. C is how many years younger than A.?;A idade total de A e B é 10 anos mais do que a idade total de B e C. C é quantos anos mais jovem do que A.?;"A) 16
+B) 12
+C) 10
+D) 20
+E) 10";"A) 16
+B) 12
+C) 10
+D) 20
+E) 10";correta;
+aqua_rat;aqua_rat_train_00028;train;The slant height of a cone is 35 cm and radius of the base is 14cm, find the curved surface of the cone.;A altura inclinada de um cone é 35 cm e raio da base é 14cm, encontrar a superfície curva do cone.;"A) 4150
+B) 1780
+C) 1540
+D) 1500
+E) 6100";"A) 4150
+B) 1780
+C) 1540
+D) 1500
+E) 6100";leve;"'slant height' traduzido como 'altura inclinada' (geratriz); valores preservados."
+aqua_rat;aqua_rat_train_00006;train;If (x^2 + 4x - 11)/5 ≤ x + 1, then x could be represented by which of the following?;Se (x^2 + 4x - 11)/5 ≤ x + 1, então x poderia ser representado por qual dos seguintes?;"A) − 3 ≤ x ≤ 4
+B) − 4 ≤ x ≤ 3
+C) − 3 ≤ x ≤ 3
+D) − 4 ≤ x ≤ − 3
+E) 3 ≤ x ≤ 4";"A) − 3 ≤ x ≤ 4
+B) − 4 ≤ x ≤ 3
+C) − 3 ≤ x ≤ 3
+D) − 4 ≤ x ≤ − 3
+E) 3 ≤ x ≤ 4";correta;
+aqua_rat;aqua_rat_train_00189;train;A committee of 2 people is to be selected out of 3 teachers and 4 preachers. If the committee is selected at random, what is the probability that the committee will be composed of at least 1 preacher?;Um comité de 2 as pessoas devem ser seleccionadas de 3 professores e 4 Pregadores. Se o comité for seleccionado aleatoriamente, qual é a probabilidade de o comité ser composto de, pelo menos, 1 Pregador?;"A) 1/4
+B) 1/3
+C) 2/3
+D) 6/7
+E) 8/9";"A) 1/4
+B) 1/3
+C) 2/3
+D) 6/7
+E) 8/9";leve;"Concordância ('2 as pessoas devem'); maiúscula indevida em 'Pregadores'."
+aqua_rat;aqua_rat_train_00070;train;Sum of the squares of three numbers is 351 and the sum of their products taken two at a time is 245. Find the sum?;Soma dos quadrados de três números é 351 e a soma dos seus produtos tomados dois de cada vez é 245Encontraste a quantia?;"A) 20
+B) 22
+C) 25
+D) 26
+E) 29";"A) 20
+B) 22
+C) 25
+D) 26
+E) 29";grave;"'Find the sum?' virou 'Encontraste a quantia?', trocando soma por quantia; sem pontuação antes."
+aqua_rat;aqua_rat_train_00062;train;If rupee one produces rupees nine over a period of 40 years, find the rate of simple interest?;Se uma rupia produzir nove rupias durante um período de 40 anos, encontrar a taxa de juros simples?;"A) 22 1/8 %
+B) 22 3/2 %
+C) 28 1/2 %
+D) 22 1/2 %
+E) 32 1/2 %";"A) 22 1/8 %
+B) 22 3/2 %
+C) 28 1/2 %
+D) 22 1/2 %
+E) 32 1/2 %";correta;
+aqua_rat;aqua_rat_train_00057;train;The edge of a cube is 7a cm. Find its surface?;A borda de um cubo é 7a cm. Encontrar a superfície?;"A) 24a8
+B) 24a4
+C) 24a1
+D) 24a2
+E) 294a2";"A) 24a8
+B) 24a4
+C) 24a1
+D) 24a2
+E) 294a2";correta;
+aqua_rat;aqua_rat_train_00035;train;Krishan and Nandan jointly started a business. Krishan invested six times as Nandan did and invested his money for double time as compared to Nandan. Nandan earned Rs. 6000. If the gain is proportional to the money invested and the time for which the money is invested then the total gain was?;Krishan e Nandan começaram um negócio em conjunto. Krishan investiu seis vezes como Nandan fez e investiu seu dinheiro por tempo duplo em comparação com Nandan. Nandan ganhou Rs. 6000. Se o ganho é proporcional ao dinheiro investido e ao tempo para o qual o dinheiro é investido, então o ganho total foi?;"A) Rs.78000
+B) Rs.48000
+C) Rs.6000
+D) Rs.82000
+E) Rs.32000";"A) Rs.78000
+B) Rs.48000
+C) Rs.6000
+D) Rs.82000
+E) Rs.32000";leve;"Redação truncada ('seis vezes como Nandan fez'); sentido recuperável."
+aqua_rat;aqua_rat_train_00188;train;A book store bought copies of a new book by a popular author, in anticipation of robust sales. The store bought 400 copies from their supplier, each copy at wholesale price W. The store sold the first 150 copies in the first week at 80% more than W, and then over the next month, sold a 100 more at 20% more than W. Finally, to clear shelf space, the store sold the remaining copies to a bargain retailer at 40% less than W. What was the bookstore’s net percent profit or loss on the entire lot of 400 books?;Uma loja de livros comprou cópias de um novo livro de um autor popular, na expectativa de vendas robustas. A loja comprou 400 cópias do seu fornecedor, cada cópia a preço grossista W. A loja vendeu o primeiro 150 cópias na primeira semana em 80% mais de W, e depois no mês seguinte, vendeu um 100 mais em 20% mais de W. Finalmente, para limpar espaço de prateleira, a loja vendeu as cópias restantes para um varejista pechincha em 40% inferior a W. Qual foi a porcentagem líquida de lucro ou perda da livraria em todo o lote de 400 Livros?;"A) 30% loss
+B) 10% loss
+C) 10% profit
+D) 20% profit
+E) 60% profit";"A) 30% perda
+B) 10% perda
+C) 10% lucro
+D) 20% lucro
+E) 60% lucro";leve;"Concordância e preposições ('o primeiro 150 cópias', 'um 100 mais'); sentido preservado."
+aqua_rat;aqua_rat_train_00026;train;A school currently maintains a fixed number of students per class. If the ratio of students per class were to be increased by 1, 10 fewer classes would be run for a total of 120 students. What is the current ratio Q of students per class?;Atualmente, uma escola mantém um número fixo de alunos por turma. Se a proporção de estudantes por turma fosse aumentada em 1, 10 menos classes seriam executadas para um total de 120 estudantes. Qual é a relação atual Q de alunos por classe?;"A) Q=3
+B) Q=4
+C) 6
+D) 8
+E) 12";"A) Q=3
+B) Q=4
+C) 6
+D) 8
+E) 12";leve;"'ratio' traduzido como 'proporção' e 'relação'; redação 'seriam executadas'."
+aqua_rat;aqua_rat_train_00173;train;Two pipes A and B can separately fill a cistern in 10 and 15 minutes respectively. A person opens both the pipes together when the cistern should have been was full he finds the waste pipe open. He then closes the waste pipe and in another 4 minutes the cistern was full. In what time can the waste pipe empty the cistern when fill?;Dois tubos A e B podem preencher separadamente uma cisterna 10 e 15 minutos, respectivamente. Uma pessoa abre ambos os canos juntos quando a cisterna deveria estar cheia ele encontra o tubo de lixo aberto. Ele então fecha o tubo de lixo e em outro 4 minutos a cisterna estava cheia. Em que tempo o tubo de desperdício pode esvaziar a cisterna quando preencher?;"A) 6
+B) 8
+C) 7
+D) 4
+E) 1";"A) 6
+B) 8
+C) 7
+D) 4
+E) 1";leve;"'waste pipe' traduzido como 'tubo de lixo' e 'tubo de desperdício'; 'em outro 4 minutos'."
+aqua_rat;aqua_rat_train_00139;train;X completes a work in 20 days and Y complete the same work in 30 days. If both of them work together, then the number of days required to complete the work will be?;X completa um trabalho em 20 dias e Y completar o mesmo trabalho em 30 dias. Se ambos trabalharem juntos, então o número de dias necessários para completar o trabalho será?;"A) 10 days.
+B) 12 days.
+C) 14 days.
+D) 8 days.
+E) 20 days.";"A) 10 dias.
+B) 12 dias.
+C) 14 dias.
+D) 8 dias.
+E) 20 dias.";leve;"Verbo no infinitivo ('Y completar'); sentido preservado."
+aqua_rat;aqua_rat_train_00022;train;What is the least value of x, So that 2x5475 is divisible by 9;Qual é o menor valor de x, de modo que 2x5475 é divisível por 9;"A) 7
+B) 8
+C) 4
+D) 3
+E) 2";"A) 7
+B) 8
+C) 4
+D) 3
+E) 2";correta;
+aqua_rat;aqua_rat_train_00151;train;A woman complete a journey in 20 hours. She travels first half of the journey at the rate of 21 km/hr and second half at the rate of 24 km/hr. Find the total journey in km.;Uma mulher completa uma viagem 20 horas. Ela viaja na primeira metade da viagem ao ritmo de 21 km/hr e segunda metade à taxa de 24 km/hr. Encontre a viagem total em km.;"A) 334 km.
+B) 216 km.
+C) 314 km.
+D) 448 km.
+E) 544 km.";"A) 334 km.
+B) 216 km.
+C) 314 km.
+D) 448 km.
+E) 544 km.";leve;"Falta preposição ('completa uma viagem 20 horas'); sentido recuperável."
+aqua_rat;aqua_rat_train_00108;train;The population of a town increased from 1,75,000 to 2,62,500 in a decade. The average percent increase of population per year is :;A população de uma cidade aumentou de 1,75,000 para 2,62,500 numa década. O aumento médio percentual da população por ano é:;"A) 4.37%
+B) 5%
+C) 6%
+D) 8.75%
+E) None of these";"A) 4.37%
+B) 5%
+C) 6%
+D) 8.75%
+E) Nenhum destes";correta;
+aqua_rat;aqua_rat_train_00008;train;The entrance fee for a fair is $5 for persons under the age of 18, and 20% more for persons older. Each ride at the fair costs $0.50. If Joe goes with her 6 years old twin brothers, and they each took 3 rides in total. How much money does Joe end up spending at the fair?;A taxa de entrada para uma feira é $5 para pessoas com menos de 18, e 20% mais para as pessoas mais velhas. Cada passeio ao preço justo $0.50. Se o Joe for com ela 6 irmãos gêmeos de anos, e cada um levou 3 passeios no total. Quanto dinheiro é que o Joe acaba por gastar na feira?;"A) 16
+B) 20.5
+C) 17.5
+D) 20
+E) 4.5";"A) 16
+B) 20.5
+C) 17.5
+D) 20
+E) 4.5";grave;"'her 6 years old twin brothers' virou 'ela 6 irmãos gêmeos de anos', sugerindo 6 irmãos; 'fair' traduzido como 'preço justo'."
+aqua_rat;aqua_rat_train_00007;train;Find the smallest number of five digits exactly divisible by 22,33,66 and 44.;Encontrar o menor número de cinco dígitos exatamente divisível por 22,33,66 e 44.;"A) 10101
+B) 11000
+C) 10110
+D) 10111
+E) 10100";"A) 10101
+B) 11000
+C) 10110
+D) 10111
+E) 10100";correta;
+aqua_rat;aqua_rat_train_00023;train;Square P is inscribed in circle Q. If the perimeter of P is 40, what is the circumference of Q?;Quadrado P está inscrito no círculo Q. Se o perímetro de P é 40, qual é a circunferência de Q?;"A) 11√ 2π
+B) 10√ 2π
+C) 9√ 2π
+D) 8√ 2π
+E) 7√ 2π";"A) 11√ 2π
+B) 10√ 2π
+C) 9√ 2π
+D) 8√ 2π
+E) 7√ 2π";correta;
+aqua_rat;aqua_rat_train_00055;train;How many keystrokes are needed to type the numbers from 1 to 500?;Quantas teclas são necessárias para digitar os números de 1 para 500?;"A) 1156
+B) 1392
+C) 1480
+D) 1562
+E) 1788";"A) 1156
+B) 1392
+C) 1480
+D) 1562
+E) 1788";leve;"'from 1 to 500' traduzido como 'de 1 para 500'; sentido preservado."
+aqua_rat;aqua_rat_train_00059;train;A board 7ft. 9 inches long is divided into 3 equal parts . What is the length of each part?;Um tabuleiro 7ft. 9 polegadas de comprimento é dividido em 3 partes iguais . Qual é o comprimento de cada parte?;"A) 31 inches
+B) 32 inches
+C) 33 inches
+D) 34 inches
+E) 35 inches";"A) 31 polegadas
+B) 32 polegadas
+C) 33 polegadas
+D) 34 polegadas
+E) 35 polegadas";leve;"'board' traduzido como 'tabuleiro' e '7ft.' mantido; sentido recuperável."
+aqua_rat;aqua_rat_train_00129;train;If by selling an article for Rs.60, a person loses 1/7 of money, what would he have gained or lost % by selling it for Rs.77?;Se por vender um artigo para Rs.60, uma pessoa perde 1/7 de dinheiro, o que teria ganho ou perdido por vender Rs.77?;"A) 5%
+B) 10%
+C) 20%
+D) 30%
+E) 45%";"A) 5%
+B) 10%
+C) 20%
+D) 30%
+E) 45%";leve;"Omitiu '%' em 'ganho ou perdido'; as alternativas indicam percentuais."
+aqua_rat;aqua_rat_train_00154;train;Find the number which when multiplied by 15 is increased by 196.;Encontrar o número que quando multiplicado por 15 é aumentada em 196.;"A) 14
+B) 20
+C) 26
+D) 28
+E) 30";"A) 14
+B) 20
+C) 26
+D) 28
+E) 30";leve;"Concordância ('o número ... é aumentada'); sentido preservado."
+aqua_rat;aqua_rat_train_00197;train;Present ages of Sameer and Anand are in the ratio of 5 : 4 respectively. Four years hence, the ratio of their ages will become 11 : 9 respectively. What is Anand's present age in years?;As idades atuais de Sameer e Anand estão na proporção de 5 : 4 respectivamente. Quatro anos, portanto, a proporção de suas idades se tornará 11 : 9 respectivamente. Qual é a idade atual de Anand em anos?;"A) A)24
+B) B)89
+C) C)67
+D) D)32
+E) E)45";"A) A)24
+B) B)89
+C) C)67
+D) D)32
+E) E)45";leve;"'Four years hence' traduzido como 'Quatro anos, portanto'; o tempo futuro ainda é recuperável."
+aqua_rat;aqua_rat_train_00143;train;If a sum of money doubles itself in 20 years at simple interest, the ratepercent per annum is;Se uma soma de dinheiro se duplica em 20 anos com juros simples, a taxa por ano é;"A) 12
+B) 12.5
+C) 13
+D) 5
+E) 14";"A) 12
+B) 12.5
+C) 13
+D) 5
+E) 14";correta;
+aqua_rat;aqua_rat_train_00050;train;A man sold 20 articles for $60 and gained 20%. How many articles should he sell for $50 to incur a loss 20%?;Um homem vendido 20 artigos para $60 e ganho 20%Quantos artigos ele deve vender para $50 Incorrer numa perda 20%?;"A) 25
+B) 36
+C) 40
+D) 50
+E) 48";"A) 25
+B) 36
+C) 40
+D) 50
+E) 48";leve;"Concordância e pontuação ('Um homem vendido', 'ganho 20%Quantos'); sentido recuperável."
+aqua_rat;aqua_rat_train_00166;train;A and B invests Rs.3000 and Rs.7000 respectively in a business. If A doubles his capital after 6 months. In what ratio should A and B divide that year's profit?;A e B investem Rs.3000 e Rs.7000 respectivamente numa empresa. Se A duplicar o seu capital depois 6 meses. Em que proporção devem A e B dividir o lucro desse ano?;"A) 9:6
+B) 9:8
+C) 9:14
+D) 9:9
+E) 9:5";"A) 9:6
+B) 9:8
+C) 9:14
+D) 9:9
+E) 9:5";leve;"Falta preposição ('depois 6 meses'); sentido preservado."
+aqua_rat;aqua_rat_train_00191;train;Mary's income is 60 percent more than Tim's income, and Tim's income is 40 percent less than Juan's income. What percent of Juan's income is Mary's income?;A renda de Maria é 60 % a mais do que o rendimento do Tim, e o rendimento do Tim é 40 1% menos do que o rendimento do Juan. Que percentagem do rendimento do Juan é o da Mary?;"A) 124%
+B) 120%
+C) 96%
+D) 80%
+E) 64%";"A) 124%
+B) 120%
+C) 96%
+D) 80%
+E) 64%";grave;Inseriu dígito espúrio: '40 percent' virou '40 1%'.
+aqua_rat;aqua_rat_train_00107;train;The average of 6 observations is 11. A new observation is included and the new average is decreased by 1. The seventh observation is?;A média de 6 observações 11. Está incluída uma nova observação e a nova média diminui em 1. A sétima observação é?;"A) 4
+B) 3
+C) 5
+D) 6
+E) 7";"A) 4
+B) 3
+C) 5
+D) 6
+E) 7";leve;"Falta verbo ('A média de 6 observações 11'); sentido recuperável."
+aqua_rat;aqua_rat_train_00056;train;In a two-digit number, the digit in the unit's place is four times the digit in ten's place and the sum of the digits is equal to 10. What is the number?;Em uma two-digit número, o algarismo no lugar da unidade é quatro vezes o algarismo no lugar de dez e a soma dos algarismos é igual a 10Qual é o número?;"A) 82
+B) 41
+C) 14
+D) 56
+E) 28";"A) 82
+B) 41
+C) 14
+D) 56
+E) 28";leve;'two-digit' não traduzido e pontuação perdida ('10Qual').
+aqua_rat;aqua_rat_train_00114;train;Amy has to visit towns B and C in any order. The roads connecting these towns with her home are shown on the diagram. How many different routes can she take starting from A and returning to A, going through both B and C (but not more than once through each) and not travelling any road twice on the same trip?;A Amy tem de visitar as cidades B e C em qualquer ordem. As estradas que ligam estas cidades à sua casa são mostradas no diagrama. Quantas rotas diferentes ela pode tomar a partir de A e voltar para A, passando por B e C (mas não mais de uma vez através de cada) e não viajar nenhuma estrada duas vezes na mesma viagem?;"A) 10
+B) 8
+C) 6
+D) 4
+E) 2";"A) 10
+B) 8
+C) 6
+D) 4
+E) 2";correta;
+aqua_rat;aqua_rat_train_00150;train;A bag contains 5 red, 2 green balls. 3 balls are drawn randomly. What is the probability that balls drawn contain exactly two green balls?;Um saco contém 5 vermelho, 2 Bolas verdes. 3 as bolas são desenhadas aleatoriamente. Qual é a probabilidade de bolas desenhadas conterem exatamente duas bolas verdes?;"A) 1/7
+B) 2/9
+C) 3/11
+D) 4/17
+E) 2/3";"A) 1/7
+B) 2/9
+C) 3/11
+D) 4/17
+E) 2/3";leve;"'drawn' traduzido como 'desenhadas' e concordância ('3 as bolas'); sentido recuperável."
+aqua_rat;aqua_rat_train_00071;train;What is the are of an equilateral triangle of side 16 cm?;O que é o são de um triângulo equilátero de lado 16 cm?;"A) 64√6 cm2
+B) 64√3 cm2
+C) 64√9 cm2
+D) 34√3 cm2
+E) 24√3 cm2";"A) 64√6 cm2
+B) 64√3 cm2
+C) 64√9 cm2
+D) 34√3 cm2
+E) 24√3 cm2";grave;"'are' (área, erro do original) virou 'o são'; a grandeza pedida deixa de estar indicada no texto."
+aqua_rat;aqua_rat_train_00001;train;In the coordinate plane, points (x, 1) and (5, y) are on line k. If line k passes through the origin and has slope 1/5, then what are the values of x and y respectively?;No plano de coordenadas, pontos (x, 1) e (5, y) estão na linha k. Se a linha k passar pela origem e tiver inclinação 1/5, então quais são os valores de x e y respectivamente?;"A) 4 and 1
+B) 1 and 5
+C) 5 and 1
+D) 3 and 5
+E) 5 and 3";"A) 4 e 1
+B) 1 e 5
+C) 5 e 1
+D) 3 e 5
+E) 5 e 3";correta;
+aqua_rat;aqua_rat_train_00040;train;The age of man is three times the sum of the ages of his two sons.Four years hence,his age will be double of the sum of the ages of his sons.The fatherâ€™s present age is :;A idade do homem é três vezes a soma das idades de seus dois filhos. Daqui a quatro anos, sua idade será o dobro da soma das idades de seus filhos. O pai € TM s idade presente é :;"A) 36 years
+B) 45 years
+C) 50 years
+D) 55 years
+E) 75 years";"A) 36 anos
+B) 45 anos
+C) 50 anos
+D) 55 anos
+E) 75 anos";leve;"Artefato de codificação herdado ('O pai € TM s idade'); sentido recuperável."
+aqua_rat;aqua_rat_train_00185;train;On Sunday morning, Pugsley and Wednesday are trading pet spiders. If Pugsley were to give Wednesday four of his spiders, Wednesday would then have four times as many spiders as Pugsley does. But, if Wednesday were to give Pugsley five of her spiders, Pugsley would now have five fewer spiders than Wednesday had before they traded. How many pet spiders does Pugsley have before the trading game commences?;No domingo de manhã, Pugsley e quarta-feira estão trocando aranhas de estimação. Se Pugsley desse quarta-feira quatro de suas aranhas, quarta-feira teria quatro vezes mais aranhas do que Pugsley. Mas, se quarta-feira desse a Pugsley cinco de suas aranhas, Pugsley teria agora cinco aranhas a menos do que quarta-feira antes de negociarem. Quantas aranhas de estimação tem Pugsley antes do jogo começar?;"A) 6
+B) 7
+C) 8
+D) 10
+E) 12";"A) 6
+B) 7
+C) 8
+D) 10
+E) 12";leve;"Nome 'Wednesday' traduzido como 'quarta-feira'; consistente no texto, mas confuso."
+aqua_rat;aqua_rat_train_00087;train;A particular store purchased a stock of turtleneck sweaters and marked up its cost by 20%. During the New Year season, it further marked up its prices by 25% of the original retail price. In February, the store then offered a discount of 15%. What was its profit on the items sold in February?;Uma loja particular comprou um estoque de camisolas de gola alta e marcou o seu custo por 20%Durante a temporada de Ano Novo, marcou ainda mais os seus preços 25% do preço de venda inicial. Em fevereiro, a loja então ofereceu um desconto de 15%Qual foi o seu lucro com os itens vendidos em fevereiro?;"A) 27.5%
+B) 30%
+C) 35%
+D) 37.5%
+E) 40%";"A) 27.5%
+B) 30%
+C) 35%
+D) 37.5%
+E) 40%";leve;"Pontuação perdida ('20%Durante', '15%Qual') e 'marked up' como 'marcou'; aumento ainda recuperável por 'ainda mais'."
+aqua_rat;aqua_rat_train_00168;train;A boat covers a certain distance downstream in 1 hour, while it comes back in 11â„2 hours. If the speed of the stream be 3 kmph, what is the speed of the boat in still water?;Um barco cobre uma certa distância rio abaixo em 1 hora, enquanto volta 11â„2 horas. Se a velocidade do fluxo for 3 kmph, qual é a velocidade do barco na água?;"A) 31 kmph
+B) 16 kmph
+C) 19 kmph
+D) 15 kmph
+E) 14 kmph";"A) 31 kmph
+B) 16 kmph
+C) 19 kmph
+D) 15 kmph
+E) 14 kmph";grave;"'still water' virou 'na água', omitindo 'parada'; fração '11â„2' corrompida."
+aqua_rat;aqua_rat_train_00039;train;"Suppose a, b, and c are positive integers with a < b < c such that
+1/a
++
+1/b
++
+1/c
+= 1. What is
+a + b + c?";"Suponha que a, b, e c são inteiros positivos com a < b < c tal que
+1/a
++
+1/b
++
+1/c
+= 1. O que é
+a + b + c?";"A) 1
+B) 4
+C) 9
+D) 11
+E) no such integers exist";"A) 1
+B) 4
+C) 9
+D) 11
+E) não existem tais números inteiros";correta;
+aqua_rat;aqua_rat_train_00181;train;Otto and Han are driving at constant speeds in opposite directions on a straight highway. At a certain time they are driving toward each other and are 40 miles apart. One and a half hours later, they are again 40 miles apart, driving away from each other. If Otto drives at a speed of x miles per hour, then, in terms of x, Han drives at a speed of how many miles per hour?;Otto e Han estão dirigindo em velocidades constantes em direções opostas em uma estrada reta. Em um determinado momento eles estão dirigindo um para o outro e são 40 A quilómetros de distância. Uma hora e meia depois, estão outra vez. 40 A quilómetros de distância, a afastarem-se uns dos outros. Se Otto dirige a uma velocidade de x milhas por hora, então, em termos de x, Han dirige a uma velocidade de quantos quilômetros por hora?;"A) a) 80-x
+B) b) 53.33-x
+C) c) 80-2x
+D) d) 120-x
+E) e) 40-x/2";"A) a) 80-x
+B) b) 53.33-x
+C) c) 80-2x
+D) d) 120-x
+E) e) 40-x/2";grave;'40 miles' virou '40 A quilómetros' e a pergunta pede 'quilômetros por hora' enquanto x está em milhas.
+aqua_rat;aqua_rat_train_00086;train;How long does a train 165 meters long running at the rate of 72 kmph take to cross a bridge 660 meters in length?;Quanto tempo um trem 165 metros de longa duração à taxa de 72 kmph levar para atravessar uma ponte 660 metros de comprimento?;"A) 28
+B) 41.25
+C) 55
+D) 18
+E) 12";"A) 28
+B) 41.25
+C) 55
+D) 18
+E) 12";leve;"'165 meters long' traduzido como '165 metros de longa duração'; sentido recuperável."
+aqua_rat;aqua_rat_train_00190;train;If 73! has 16 zeroes at the end, how many zeroes will 80! have at the end?;Se 73Tem! 16 zeros no final, quantos zeros 80Tem no final?;"A) 16
+B) 17
+C) 18
+D) 19
+E) 20";"A) 16
+B) 17
+C) 18
+D) 19
+E) 20";grave;Fatorial corrompido: '73! has' virou '73Tem!' e '80!' virou '80Tem', perdendo o '!'.
+aqua_rat;aqua_rat_train_00182;train;The angle between two hands at 3.45 is;O ângulo entre duas mãos em 3.45 é;"A) 110 degree
+B) 115 degree
+C) 112 1/2 degree
+D) 117 degree
+E) 157 1/2 degree";"A) 110 grau
+B) 115 grau
+C) 112 1/2 degree
+D) 117 grau
+E) 157 1/2 degree";grave;"'hands' (ponteiros) traduzido como 'mãos', perdendo o contexto do relógio; alternativas com 'degree' sem tradução."
+aqua_rat;aqua_rat_train_00097;train;If the sum and difference of two numbers are 20 and 8 respectively, then the difference of their square is:;Se a soma e a diferença de dois números forem 20 e 8 respectivamente, então a diferença de seu quadrado é:;"A) 12
+B) 28
+C) 160
+D) 180
+E) 18";"A) 12
+B) 28
+C) 160
+D) 180
+E) 18";correta;
+aqua_rat;aqua_rat_train_00024;train;A debtor reached an agreement with his creditor to repay a loan by making a monthly payment which is double of the amount she paid the previous month. If the debtors first payment was $200, and he is expected to pay back 51200, how many months will it take to fully repay the loan?;Um devedor chegou a um acordo com o seu credor para reembolsar um empréstimo, fazendo um pagamento mensal que é o dobro do montante que pagou no mês anterior. Se os devedores primeiro pagamento foi $200, e espera-se que ele pague 51200, quantos meses será necessário para reembolsar totalmente o empréstimo?;"A) 9
+B) 10
+C) 9
+D) 12
+E) 10";"A) 9
+B) 10
+C) 9
+D) 12
+E) 10";leve;"'debtors first payment' traduzido como 'os devedores primeiro pagamento'; sentido preservado."
+aqua_rat;aqua_rat_train_00091;train;I bought three toys for my triplet boys (one for each). I placed the toys in the dark store. One by one each boy went to the store and pick the toy. What is the probability that no boy will choose his own toy?;Comprei três brinquedos para meus trigêmeos (um para cada). Coloquei os brinquedos na loja escura. Um por um, cada rapaz foi à loja e escolheu o brinquedo. Qual é a probabilidade de nenhum rapaz escolher o seu próprio brinquedo?;"A) 1/3
+B) 2/3
+C) 3/3
+D) 4/3
+E) 5/3";"A) 1/3
+B) 2/3
+C) 3/3
+D) 4/3
+E) 5/3";correta;
+aqua_rat;aqua_rat_train_00088;train;Half of 2 percent written as decimal is;Metade de 2 % escrito como decimal é;"A) 0.01
+B) 0.5
+C) 0.05
+D) 0.005
+E) None of these";"A) 0.01
+B) 0.5
+C) 0.05
+D) 0.005
+E) Nenhum destes";correta;
+aqua_rat;aqua_rat_train_00067;train;10 women can complete a work in 9 days and 10 children take 12 days to complete the work. How many days will 6 women and 7 children take to complete the work?;10 mulheres podem completar um trabalho em 9 dias e 10 crianças tomar 12 dias para completar o trabalho. Quantos dias 6 mulheres e 7 As crianças levam para completar o trabalho?;"A) 4
+B) 5
+C) 7
+D) 8
+E) 2";"A) 4
+B) 5
+C) 7
+D) 8
+E) 2";leve;Verbo no infinitivo ('crianças tomar') e maiúscula indevida ('As').
+aqua_rat;aqua_rat_train_00011;train;Rs. 825 becomes Rs. 956 in 3 years at a certain rate of simple interest.If the rate of interest is increased by 4% ,What amount will Rs. 825 become in 3 years ?;Rs. 825 torna- se Rs. 956 em 3 anos a uma certa taxa de juros simples. Se a taxa de juro for aumentada em 4% ,Qual será o montante Rs. 825 entrar 3 anos?;"A) Rs. 1020.80
+B) Rs. 1025
+C) Rs. 1055
+D) Data inadequate
+E) None of these";"A) Rs. 1020.80
+B) Rs. 1025
+C) Rs. 1055
+D) Dados inadequados
+E) Nenhum destes";leve;"Frase final truncada ('Qual será o montante Rs. 825 entrar 3 anos?'); sentido recuperável."
+aqua_rat;aqua_rat_train_00117;train;P and Q started a business investing Rs. 85,000 and Rs. 30,000 respectively. In what ratio the profit earned after 2 years be divided between P and Q respectively?;P e Q iniciaram um investimento empresarial Rs. 85,000 e Rs. 30,000 respectivamente. Em que proporção o lucro obtido depois 2 os anos serem divididos entre P e Q respectivamente?;"A) 17:6
+B) 17:0
+C) 17:4
+D) 17:2
+E) 17:3";"A) 17:6
+B) 17:0
+C) 17:4
+D) 17:2
+E) 17:3";leve;"Ordem das palavras alterada ('depois 2 os anos serem divididos'); dados preservados."
+aqua_rat;aqua_rat_train_00137;train;Product M is produced by mixing chemical X and chemical Y in the ratio of 5 : 4. Chemical X is prepared by mixing two raw materials, A and B, in the ratio of 1 : 3. Chemical Y is prepared by mixing raw materials, B and C, in the ratio of 2 : 1. Then the final mixture is prepared by mixing 864 units of product M with water. If the concentration of the raw material B in the final mixture is 50%, how much water had been added to product M?;O produto M é produzido misturando X químico e Y químico na relação de 5 : 4. Químico X é preparado misturando duas matérias-primas, A e B, na proporção de 1 : 3. O produto químico Y é preparado misturando matérias-primas, B e C, na proporção de 2 : 1. Em seguida, a mistura final é preparada pela mistura 864 unidades de produto M com água. Se a concentração da matéria-prima B na mistura final for 50%, quanta água foi adicionada ao produto M?;"A) 328 units
+B) 368 units
+C) 392 units
+D) 616 units
+E) None of the above";"A) 328 unidades
+B) 368 unidades
+C) 392 unidades
+D) 616 unidades
+E) Nenhuma das anteriores";correta;

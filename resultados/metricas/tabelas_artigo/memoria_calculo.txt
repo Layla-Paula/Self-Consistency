@@ -1,0 +1,1016 @@
+Tabela 1 — Acurácia (%)
+Conjunto      | Limite | Few-Shot                     | CoT                          | SC                          
+--------------+--------+------------------------------+------------------------------+-----------------------------
+GSM8K         | 1200   | 10,3% (3 exec.: 9,5 a 11,5)  | 63,1% (5 exec.: 62,0 a 64,5) | 71,3% (5 exec.: 69,5 a 72,5)
+GSM8K         | 2400   | 10,0% (2 exec.: 9,0 a 11,0)  | 63,2% (3 exec.: 62,5 a 64,5) | 72,5% (3 exec.: 72,5 a 72,5)
+AQuA-RAT      | 1200   | 31,5% (2 exec.: 31,0 a 32,0) | 38,3% (4 exec.: 35,5 a 40,0) | 47,5% (5 exec.: 45,0 a 49,5)
+AQuA-RAT      | 2400   | 31,0% (2 exec.: 30,0 a 32,0) | 41,5% (2 exec.: 40,0 a 43,0) | 44,5% (2 exec.: 44,5 a 44,5)
+Censo Escolar | 1200   | 17,0% (2 exec.: 13,6 a 20,5) | 13,6% (3 exec.: 2,3 a 25,0)  | 10,2% (4 exec.: 6,8 a 13,6) 
+Censo Escolar | 2400   | 21,6% (2 exec.: 20,5 a 22,7) | 13,6% (2 exec.: 11,4 a 15,9) | 6,8% (2 exec.: 6,8 a 6,8)   
+
+Tabela 2 — Diferenças (pp) e McNemar
+Conjunto      | Limite | SC-CoT | p CoT           | SC-FS | p FS           
+--------------+--------+--------+-----------------+-------+----------------
+GSM8K         | 1200   | +8,2   | 0,002 a 0,193   | +61,0 | < 0,001        
+GSM8K         | 2400   | +9,3   | 0,002 a 0,017   | +62,5 | < 0,001        
+AQuA-RAT      | 1200   | +9,3   | < 0,001 a 0,220 | +16,0 | < 0,001 a 0,005
+AQuA-RAT      | 2400   | +3,0   | 0,272 a 0,795   | +13,5 | 0,002 a 0,006  
+Censo Escolar | 1200   | -3,4   | 0,021 a 1,000   | -6,8  | 0,070 a 1,000  
+Censo Escolar | 2400   | -6,8   | 0,125 a 0,625   | -14,8 | 0,016 a 0,070  
+
+Tabela 3 — Tokens e ICER
+Conjunto      | Limite | Few-Shot | CoT    | SC      | ICER FS       | ICER CoT     
+--------------+--------+----------+--------+---------+---------------+--------------
+GSM8K         | 1200   | 1.088    | 2.416  | 12.103  | 181           | 1.181        
+GSM8K         | 2400   | 1.088    | 2.428  | 12.107  | 176           | 1.037        
+AQuA-RAT      | 1200   | 1.591    | 3.044  | 14.983  | 837           | 1.291        
+AQuA-RAT      | 2400   | 1.641    | 3.268  | 15.701  | 1.041         | 4.144        
+Censo Escolar | 1200   | 19.089   | 19.264 | 111.197 | não se aplica | não se aplica
+Censo Escolar | 2400   | 16.490   | 16.637 | 113.594 | não se aplica | não se aplica
+
+
+GSM8K | 1200
+
+FS — execuções
+JSON (ID)                          | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio 
+-----------------------------------+---------+-------+----------+----------+---------------+-------------+-------------
+few_shot_gsm8k_24102026_173553_941 | 19      | 181   | 200      | 9,5000   | 1.082,280000  | 6,115000    | 1.088,395000
+few_shot_gsm8k_01112026_094258_337 | 23      | 177   | 200      | 11,5000  | 1.082,280000  | 6,125000    | 1.088,405000
+few_shot_gsm8k_23102026_173932_363 | 20      | 180   | 200      | 10,0000  | 1.082,280000  | 6,110000    | 1.088,390000
+Acurácia = (19 + 23 + 20) / 600 × 100 = 10,33333333%
+Dispersão: 9,50000000 a 11,50000000%; n=3
+Tokens = (1.088,39500000 + 1.088,40500000 + 1.088,39000000) / 3 = 1.088,39666667
+Arquivo: few_shot/gsm8k/limite_2000_exemplos_10/few_shot_gsm8k_24102026_173553_941.json
+Arquivo: few_shot/gsm8k/limite_300_exemplos_10/few_shot_gsm8k_01112026_094258_337.json
+Arquivo: few_shot/gsm8k/limite_500_exemplos_10/few_shot_gsm8k_23102026_173932_363.json
+
+CoT — execuções
+JSON (ID)                                  | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio 
+-------------------------------------------+---------+-------+----------+----------+---------------+-------------+-------------
+chain_of_thought_gsm8k_24102026_173622_971 | 124     | 76    | 200      | 62,0000  | 2.166,280000  | 252,245000  | 2.418,525000
+chain_of_thought_gsm8k_10112026_074821_000 | 129     | 71    | 200      | 64,5000  | 2.166,280000  | 250,525000  | 2.416,805000
+chain_of_thought_gsm8k_10112026_075921_073 | 125     | 75    | 200      | 62,5000  | 2.166,280000  | 249,130000  | 2.415,410000
+chain_of_thought_gsm8k_31102026_191245_813 | 124     | 76    | 200      | 62,0000  | 2.166,280000  | 252,590000  | 2.418,870000
+chain_of_thought_gsm8k_23102026_173810_433 | 129     | 71    | 200      | 64,5000  | 2.166,280000  | 244,500000  | 2.410,780000
+Acurácia = (124 + 129 + 125 + 124 + 129) / 1000 × 100 = 63,10000000%
+Dispersão: 62,00000000 a 64,50000000%; n=5
+Tokens = (2.418,52500000 + 2.416,80500000 + 2.415,41000000 + 2.418,87000000 + 2.410,78000000) / 5 = 2.416,07800000
+Arquivo: chain_of_thought/gsm8k/limite_2000_exemplos_10/chain_of_thought_gsm8k_24102026_173622_971.json
+Arquivo: chain_of_thought/gsm8k/limite_200_exemplos_10/chain_of_thought_gsm8k_10112026_074821_000.json
+Arquivo: chain_of_thought/gsm8k/limite_200_exemplos_10/chain_of_thought_gsm8k_10112026_075921_073.json
+Arquivo: chain_of_thought/gsm8k/limite_300_exemplos_10/chain_of_thought_gsm8k_31102026_191245_813.json
+Arquivo: chain_of_thought/gsm8k/limite_500_exemplos_10/chain_of_thought_gsm8k_23102026_173810_433.json
+
+SC — execuções
+JSON (ID)                                  | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média  | Total médio  
+-------------------------------------------+---------+-------+----------+----------+---------------+--------------+--------------
+self_consistency_gsm8k_02112026_172343_666 | 139     | 61    | 200      | 69,5000  | 10.831,400000 | 1.291,560000 | 12.122,960000
+self_consistency_gsm8k_02112026_181703_963 | 145     | 55    | 200      | 72,5000  | 10.831,400000 | 1.256,990000 | 12.088,390000
+self_consistency_gsm8k_04112026_064138_008 | 144     | 56    | 200      | 72,0000  | 10.831,400000 | 1.302,565000 | 12.133,965000
+self_consistency_gsm8k_01112026_094317_987 | 145     | 55    | 200      | 72,5000  | 10.831,400000 | 1.256,990000 | 12.088,390000
+self_consistency_gsm8k_23102026_174408_346 | 140     | 60    | 200      | 70,0000  | 10.831,400000 | 1.251,005000 | 12.082,405000
+Acurácia = (139 + 145 + 144 + 145 + 140) / 1000 × 100 = 71,30000000%
+Dispersão: 69,50000000 a 72,50000000%; n=5
+Tokens = (12.122,96000000 + 12.088,39000000 + 12.133,96500000 + 12.088,39000000 + 12.082,40500000) / 5 = 12.103,22200000
+Arquivo: self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_02112026_172343_666.json
+Arquivo: self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_02112026_181703_963.json
+Arquivo: self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_04112026_064138_008.json
+Arquivo: self_consistency/gsm8k/limite_300_exemplos_10/self_consistency_gsm8k_01112026_094317_987.json
+Arquivo: self_consistency/gsm8k/limite_500_exemplos_10/self_consistency_gsm8k_23102026_174408_346.json
+
+SC × CoT — 25 comparações
+self_consistency_gsm8k_02112026_172343_666 × chain_of_thought_gsm8k_24102026_173622_971
+b=25; c=10; ambas acertaram=114; ambas erraram=51
+Diferença = (25 - 10) / 200 × 100 = 7,50000000 pp
+p = min(1, 2 × 286454524 / 2^35) = 0.0166738478001
+self_consistency_gsm8k_02112026_172343_666 × chain_of_thought_gsm8k_10112026_074821_000
+b=29; c=19; ambas acertaram=110; ambas erraram=42
+Diferença = (29 - 19) / 200 × 100 = 5,00000000 pp
+p = min(1, 2 × 27220410979930 / 2^48) = 0.193412652862
+self_consistency_gsm8k_02112026_172343_666 × chain_of_thought_gsm8k_10112026_075921_073
+b=29; c=15; ambas acertaram=110; ambas erraram=46
+Diferença = (29 - 15) / 200 × 100 = 7,00000000 pp
+p = min(1, 2 × 428957009288 / 2^44) = 0.0487667659045
+self_consistency_gsm8k_02112026_172343_666 × chain_of_thought_gsm8k_31102026_191245_813
+b=29; c=14; ambas acertaram=110; ambas erraram=47
+Diferença = (29 - 14) / 200 × 100 = 7,50000000 pp
+p = min(1, 2 × 138712176296 / 2^43) = 0.0315394973532
+self_consistency_gsm8k_02112026_172343_666 × chain_of_thought_gsm8k_23102026_173810_433
+b=25; c=15; ambas acertaram=114; ambas erraram=46
+Diferença = (25 - 15) / 200 × 100 = 5,00000000 pp
+p = min(1, 2 × 84585398828 / 2^40) = 0.153859944163
+self_consistency_gsm8k_02112026_181703_963 × chain_of_thought_gsm8k_24102026_173622_971
+b=34; c=13; ambas acertaram=111; ambas erraram=42
+Diferença = (34 - 13) / 200 × 100 = 10,50000000 pp
+p = min(1, 2 × 217275915024 / 2^47) = 0.00308767646152
+self_consistency_gsm8k_02112026_181703_963 × chain_of_thought_gsm8k_10112026_074821_000
+b=28; c=12; ambas acertaram=117; ambas erraram=43
+Diferença = (28 - 12) / 200 × 100 = 8,00000000 pp
+p = min(1, 2 × 9119901052 / 2^40) = 0.016589003375
+self_consistency_gsm8k_02112026_181703_963 × chain_of_thought_gsm8k_10112026_075921_073
+b=30; c=10; ambas acertaram=115; ambas erraram=45
+Diferença = (30 - 10) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1221246132 / 2^40) = 0.00222143377323
+self_consistency_gsm8k_02112026_181703_963 × chain_of_thought_gsm8k_31102026_191245_813
+b=32; c=11; ambas acertaram=113; ambas erraram=44
+Diferença = (32 - 11) / 200 × 100 = 10,50000000 pp
+p = min(1, 2 × 8417689504 / 2^43) = 0.00191396100126
+self_consistency_gsm8k_02112026_181703_963 × chain_of_thought_gsm8k_23102026_173810_433
+b=28; c=12; ambas acertaram=117; ambas erraram=43
+Diferença = (28 - 12) / 200 × 100 = 8,00000000 pp
+p = min(1, 2 × 9119901052 / 2^40) = 0.016589003375
+self_consistency_gsm8k_04112026_064138_008 × chain_of_thought_gsm8k_24102026_173622_971
+b=30; c=10; ambas acertaram=114; ambas erraram=46
+Diferença = (30 - 10) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1221246132 / 2^40) = 0.00222143377323
+self_consistency_gsm8k_04112026_064138_008 × chain_of_thought_gsm8k_10112026_074821_000
+b=27; c=12; ambas acertaram=117; ambas erraram=44
+Diferença = (27 - 12) / 200 × 100 = 7,50000000 pp
+p = min(1, 2 × 6515349244 / 2^39) = 0.0237027024705
+self_consistency_gsm8k_04112026_064138_008 × chain_of_thought_gsm8k_10112026_075921_073
+b=27; c=8; ambas acertaram=117; ambas erraram=48
+Diferença = (27 - 8) / 200 × 100 = 9,50000000 pp
+p = min(1, 2 × 32267668 / 2^35) = 0.00187822547741
+self_consistency_gsm8k_04112026_064138_008 × chain_of_thought_gsm8k_31102026_191245_813
+b=30; c=10; ambas acertaram=114; ambas erraram=46
+Diferença = (30 - 10) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1221246132 / 2^40) = 0.00222143377323
+self_consistency_gsm8k_04112026_064138_008 × chain_of_thought_gsm8k_23102026_173810_433
+b=26; c=11; ambas acertaram=118; ambas erraram=45
+Diferença = (26 - 11) / 200 × 100 = 7,50000000 pp
+p = min(1, 2 × 1379464600 / 2^37) = 0.0200738519197
+self_consistency_gsm8k_01112026_094317_987 × chain_of_thought_gsm8k_24102026_173622_971
+b=34; c=13; ambas acertaram=111; ambas erraram=42
+Diferença = (34 - 13) / 200 × 100 = 10,50000000 pp
+p = min(1, 2 × 217275915024 / 2^47) = 0.00308767646152
+self_consistency_gsm8k_01112026_094317_987 × chain_of_thought_gsm8k_10112026_074821_000
+b=28; c=12; ambas acertaram=117; ambas erraram=43
+Diferença = (28 - 12) / 200 × 100 = 8,00000000 pp
+p = min(1, 2 × 9119901052 / 2^40) = 0.016589003375
+self_consistency_gsm8k_01112026_094317_987 × chain_of_thought_gsm8k_10112026_075921_073
+b=30; c=10; ambas acertaram=115; ambas erraram=45
+Diferença = (30 - 10) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1221246132 / 2^40) = 0.00222143377323
+self_consistency_gsm8k_01112026_094317_987 × chain_of_thought_gsm8k_31102026_191245_813
+b=32; c=11; ambas acertaram=113; ambas erraram=44
+Diferença = (32 - 11) / 200 × 100 = 10,50000000 pp
+p = min(1, 2 × 8417689504 / 2^43) = 0.00191396100126
+self_consistency_gsm8k_01112026_094317_987 × chain_of_thought_gsm8k_23102026_173810_433
+b=28; c=12; ambas acertaram=117; ambas erraram=43
+Diferença = (28 - 12) / 200 × 100 = 8,00000000 pp
+p = min(1, 2 × 9119901052 / 2^40) = 0.016589003375
+self_consistency_gsm8k_23102026_174408_346 × chain_of_thought_gsm8k_24102026_173622_971
+b=29; c=13; ambas acertaram=111; ambas erraram=47
+Diferença = (29 - 13) / 200 × 100 = 8,00000000 pp
+p = min(1, 2 × 42925973608 / 2^42) = 0.0195204727825
+self_consistency_gsm8k_23102026_174408_346 × chain_of_thought_gsm8k_10112026_074821_000
+b=26; c=15; ambas acertaram=114; ambas erraram=45
+Diferença = (26 - 15) / 200 × 100 = 5,50000000 pp
+p = min(1, 2 × 128945452600 / 2^41) = 0.117275205957
+self_consistency_gsm8k_23102026_174408_346 × chain_of_thought_gsm8k_10112026_075921_073
+b=27; c=12; ambas acertaram=113; ambas erraram=48
+Diferença = (27 - 12) / 200 × 100 = 7,50000000 pp
+p = min(1, 2 × 6515349244 / 2^39) = 0.0237027024705
+self_consistency_gsm8k_23102026_174408_346 × chain_of_thought_gsm8k_31102026_191245_813
+b=27; c=11; ambas acertaram=113; ambas erraram=49
+Diferença = (27 - 11) / 200 × 100 = 8,00000000 pp
+p = min(1, 2 × 1903937048 / 2^38) = 0.0138529652613
+self_consistency_gsm8k_23102026_174408_346 × chain_of_thought_gsm8k_23102026_173810_433
+b=27; c=16; ambas acertaram=113; ambas erraram=44
+Diferença = (27 - 16) / 200 × 100 = 5,50000000 pp
+p = min(1, 2 × 555426982210 / 2^43) = 0.126289474385
+Média das diferenças = (7,50000000 + 5,00000000 + 7,00000000 + 7,50000000 + 5,00000000 + 10,50000000 + 8,00000000 + 10,00000000 + 10,50000000 + 8,00000000 + 10,00000000 + 7,50000000 + 9,50000000 + 10,00000000 + 7,50000000 + 10,50000000 + 8,00000000 + 10,00000000 + 10,50000000 + 8,00000000 + 8,00000000 + 5,50000000 + 7,50000000 + 8,00000000 + 5,50000000) / 25 = 8,20000000 pp
+p mínimo=0.00187822547741; p máximo=0.193412652862; significativas=21/25
+Tokens adicionais = 12.103,22200000 - 2.416,07800000 = 9.687,14400000
+ICER = 9.687,14400000 / (8,20000000) = 1.181,35902439
+Razão de tokens SC/CoT = 5,00945003; atende 1000: False; atende 2000: False
+
+SC × FS — 15 comparações
+self_consistency_gsm8k_02112026_172343_666 × few_shot_gsm8k_24102026_173553_941
+b=124; c=4; ambas acertaram=15; ambas erraram=57
+Diferença = (124 - 4) / 200 × 100 = 60,00000000 pp
+p = min(1, 2 × 11017633 / 2^128) = 6.47558267547e-32
+self_consistency_gsm8k_02112026_172343_666 × few_shot_gsm8k_01112026_094258_337
+b=120; c=4; ambas acertaram=19; ambas erraram=57
+Diferença = (120 - 4) / 200 × 100 = 58,00000000 pp
+p = min(1, 2 × 9699126 / 2^124) = 9.12101425673e-31
+self_consistency_gsm8k_02112026_172343_666 × few_shot_gsm8k_23102026_173932_363
+b=122; c=3; ambas acertaram=17; ambas erraram=58
+Diferença = (122 - 3) / 200 × 100 = 59,50000000 pp
+p = min(1, 2 × 325626 / 2^125) = 1.53108609392e-32
+self_consistency_gsm8k_02112026_181703_963 × few_shot_gsm8k_24102026_173553_941
+b=127; c=1; ambas acertaram=18; ambas erraram=54
+Diferença = (127 - 1) / 200 × 100 = 63,00000000 pp
+p = min(1, 2 × 129 / 2^128) = 7.5819385628e-37
+self_consistency_gsm8k_02112026_181703_963 × few_shot_gsm8k_01112026_094258_337
+b=124; c=2; ambas acertaram=21; ambas erraram=53
+Diferença = (124 - 2) / 200 × 100 = 61,00000000 pp
+p = min(1, 2 × 8002 / 2^126) = 1.88126115906e-34
+self_consistency_gsm8k_02112026_181703_963 × few_shot_gsm8k_23102026_173932_363
+b=126; c=1; ambas acertaram=19; ambas erraram=54
+Diferença = (126 - 1) / 200 × 100 = 62,50000000 pp
+p = min(1, 2 × 128 / 2^127) = 1.50463276905e-36
+self_consistency_gsm8k_04112026_064138_008 × few_shot_gsm8k_24102026_173553_941
+b=127; c=2; ambas acertaram=17; ambas erraram=54
+Diferença = (127 - 2) / 200 × 100 = 62,50000000 pp
+p = min(1, 2 × 8386 / 2^129) = 2.4644239065e-35
+self_consistency_gsm8k_04112026_064138_008 × few_shot_gsm8k_01112026_094258_337
+b=124; c=3; ambas acertaram=20; ambas erraram=53
+Diferença = (124 - 3) / 200 × 100 = 60,50000000 pp
+p = min(1, 2 × 341504 / 2^127) = 4.01436022783e-33
+self_consistency_gsm8k_04112026_064138_008 × few_shot_gsm8k_23102026_173932_363
+b=125; c=1; ambas acertaram=19; ambas erraram=55
+Diferença = (125 - 1) / 200 × 100 = 62,00000000 pp
+p = min(1, 2 × 127 / 2^126) = 2.98575565109e-36
+self_consistency_gsm8k_01112026_094317_987 × few_shot_gsm8k_24102026_173553_941
+b=127; c=1; ambas acertaram=18; ambas erraram=54
+Diferença = (127 - 1) / 200 × 100 = 63,00000000 pp
+p = min(1, 2 × 129 / 2^128) = 7.5819385628e-37
+self_consistency_gsm8k_01112026_094317_987 × few_shot_gsm8k_01112026_094258_337
+b=124; c=2; ambas acertaram=21; ambas erraram=53
+Diferença = (124 - 2) / 200 × 100 = 61,00000000 pp
+p = min(1, 2 × 8002 / 2^126) = 1.88126115906e-34
+self_consistency_gsm8k_01112026_094317_987 × few_shot_gsm8k_23102026_173932_363
+b=126; c=1; ambas acertaram=19; ambas erraram=54
+Diferença = (126 - 1) / 200 × 100 = 62,50000000 pp
+p = min(1, 2 × 128 / 2^127) = 1.50463276905e-36
+self_consistency_gsm8k_23102026_174408_346 × few_shot_gsm8k_24102026_173553_941
+b=124; c=3; ambas acertaram=16; ambas erraram=57
+Diferença = (124 - 3) / 200 × 100 = 60,50000000 pp
+p = min(1, 2 × 341504 / 2^127) = 4.01436022783e-33
+self_consistency_gsm8k_23102026_174408_346 × few_shot_gsm8k_01112026_094258_337
+b=121; c=4; ambas acertaram=19; ambas erraram=56
+Diferença = (121 - 4) / 200 × 100 = 58,50000000 pp
+p = min(1, 2 × 10017001 / 2^125) = 4.70997123507e-31
+self_consistency_gsm8k_23102026_174408_346 × few_shot_gsm8k_23102026_173932_363
+b=122; c=2; ambas acertaram=18; ambas erraram=58
+Diferença = (122 - 2) / 200 × 100 = 60,00000000 pp
+p = min(1, 2 × 7751 / 2^124) = 7.28900537058e-34
+Média das diferenças = (60,00000000 + 58,00000000 + 59,50000000 + 63,00000000 + 61,00000000 + 62,50000000 + 62,50000000 + 60,50000000 + 62,00000000 + 63,00000000 + 61,00000000 + 62,50000000 + 60,50000000 + 58,50000000 + 60,00000000) / 15 = 60,96666667 pp
+p mínimo=7.5819385628e-37; p máximo=9.12101425673e-31; significativas=15/15
+Tokens adicionais = 12.103,22200000 - 1.088,39666667 = 11.014,82533333
+ICER = 11.014,82533333 / (60,96666667) = 180,66963368
+Razão de tokens SC/FS = 11,12023068; atende 1000: True; atende 2000: True
+
+GSM8K | 2400
+
+FS — execuções
+JSON (ID)                          | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio 
+-----------------------------------+---------+-------+----------+----------+---------------+-------------+-------------
+few_shot_gsm8k_10112026_003629_320 | 22      | 178   | 200      | 11,0000  | 1.082,280000  | 6,105000    | 1.088,385000
+few_shot_gsm8k_10112026_003806_673 | 18      | 182   | 200      | 9,0000   | 1.082,280000  | 6,105000    | 1.088,385000
+Acurácia = (22 + 18) / 400 × 100 = 10,00000000%
+Dispersão: 9,00000000 a 11,00000000%; n=2
+Tokens = (1.088,38500000 + 1.088,38500000) / 2 = 1.088,38500000
+Arquivo: few_shot/gsm8k/limite_200_exemplos_10/few_shot_gsm8k_10112026_003629_320.json
+Arquivo: few_shot/gsm8k/limite_200_exemplos_10/few_shot_gsm8k_10112026_003806_673.json
+
+CoT — execuções
+JSON (ID)                                  | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio 
+-------------------------------------------+---------+-------+----------+----------+---------------+-------------+-------------
+chain_of_thought_gsm8k_09112026_112836_587 | 125     | 75    | 200      | 62,5000  | 2.166,280000  | 261,130000  | 2.427,410000
+chain_of_thought_gsm8k_09112026_122742_240 | 129     | 71    | 200      | 64,5000  | 2.166,280000  | 262,525000  | 2.428,805000
+chain_of_thought_gsm8k_09112026_142158_447 | 125     | 75    | 200      | 62,5000  | 2.166,280000  | 261,130000  | 2.427,410000
+Acurácia = (125 + 129 + 125) / 600 × 100 = 63,16666667%
+Dispersão: 62,50000000 a 64,50000000%; n=3
+Tokens = (2.427,41000000 + 2.428,80500000 + 2.427,41000000) / 3 = 2.427,87500000
+Arquivo: chain_of_thought/gsm8k/limite_200_exemplos_10/chain_of_thought_gsm8k_09112026_112836_587.json
+Arquivo: chain_of_thought/gsm8k/limite_200_exemplos_10/chain_of_thought_gsm8k_09112026_122742_240.json
+Arquivo: chain_of_thought/gsm8k/limite_200_exemplos_10/chain_of_thought_gsm8k_09112026_142158_447.json
+
+SC — execuções
+JSON (ID)                                  | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média  | Total médio  
+-------------------------------------------+---------+-------+----------+----------+---------------+--------------+--------------
+self_consistency_gsm8k_03112026_181106_970 | 145     | 55    | 200      | 72,5000  | 10.831,400000 | 1.275,165000 | 12.106,565000
+self_consistency_gsm8k_04112026_064224_865 | 145     | 55    | 200      | 72,5000  | 10.831,400000 | 1.275,180000 | 12.106,580000
+self_consistency_gsm8k_05112026_104203_537 | 145     | 55    | 200      | 72,5000  | 10.831,400000 | 1.275,180000 | 12.106,580000
+Acurácia = (145 + 145 + 145) / 600 × 100 = 72,50000000%
+Dispersão: 72,50000000 a 72,50000000%; n=3
+Tokens = (12.106,56500000 + 12.106,58000000 + 12.106,58000000) / 3 = 12.106,57500000
+Arquivo: self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_03112026_181106_970.json
+Arquivo: self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_04112026_064224_865.json
+Arquivo: self_consistency/gsm8k/limite_200_exemplos_10/self_consistency_gsm8k_05112026_104203_537.json
+
+SC × CoT — 9 comparações
+self_consistency_gsm8k_03112026_181106_970 × chain_of_thought_gsm8k_09112026_112836_587
+b=30; c=10; ambas acertaram=115; ambas erraram=45
+Diferença = (30 - 10) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1221246132 / 2^40) = 0.00222143377323
+self_consistency_gsm8k_03112026_181106_970 × chain_of_thought_gsm8k_09112026_122742_240
+b=28; c=12; ambas acertaram=117; ambas erraram=43
+Diferença = (28 - 12) / 200 × 100 = 8,00000000 pp
+p = min(1, 2 × 9119901052 / 2^40) = 0.016589003375
+self_consistency_gsm8k_03112026_181106_970 × chain_of_thought_gsm8k_09112026_142158_447
+b=30; c=10; ambas acertaram=115; ambas erraram=45
+Diferença = (30 - 10) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1221246132 / 2^40) = 0.00222143377323
+self_consistency_gsm8k_04112026_064224_865 × chain_of_thought_gsm8k_09112026_112836_587
+b=30; c=10; ambas acertaram=115; ambas erraram=45
+Diferença = (30 - 10) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1221246132 / 2^40) = 0.00222143377323
+self_consistency_gsm8k_04112026_064224_865 × chain_of_thought_gsm8k_09112026_122742_240
+b=28; c=12; ambas acertaram=117; ambas erraram=43
+Diferença = (28 - 12) / 200 × 100 = 8,00000000 pp
+p = min(1, 2 × 9119901052 / 2^40) = 0.016589003375
+self_consistency_gsm8k_04112026_064224_865 × chain_of_thought_gsm8k_09112026_142158_447
+b=30; c=10; ambas acertaram=115; ambas erraram=45
+Diferença = (30 - 10) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1221246132 / 2^40) = 0.00222143377323
+self_consistency_gsm8k_05112026_104203_537 × chain_of_thought_gsm8k_09112026_112836_587
+b=30; c=10; ambas acertaram=115; ambas erraram=45
+Diferença = (30 - 10) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1221246132 / 2^40) = 0.00222143377323
+self_consistency_gsm8k_05112026_104203_537 × chain_of_thought_gsm8k_09112026_122742_240
+b=28; c=12; ambas acertaram=117; ambas erraram=43
+Diferença = (28 - 12) / 200 × 100 = 8,00000000 pp
+p = min(1, 2 × 9119901052 / 2^40) = 0.016589003375
+self_consistency_gsm8k_05112026_104203_537 × chain_of_thought_gsm8k_09112026_142158_447
+b=30; c=10; ambas acertaram=115; ambas erraram=45
+Diferença = (30 - 10) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1221246132 / 2^40) = 0.00222143377323
+Média das diferenças = (10,00000000 + 8,00000000 + 10,00000000 + 10,00000000 + 8,00000000 + 10,00000000 + 10,00000000 + 8,00000000 + 10,00000000) / 9 = 9,33333333 pp
+p mínimo=0.00222143377323; p máximo=0.016589003375; significativas=9/9
+Tokens adicionais = 12.106,57500000 - 2.427,87500000 = 9.678,70000000
+ICER = 9.678,70000000 / (9,33333333) = 1.037,00357143
+Razão de tokens SC/CoT = 4,98649024; atende 1000: False; atende 2000: True
+
+SC × FS — 6 comparações
+self_consistency_gsm8k_03112026_181106_970 × few_shot_gsm8k_10112026_003629_320
+b=124; c=1; ambas acertaram=21; ambas erraram=54
+Diferença = (124 - 1) / 200 × 100 = 61,50000000 pp
+p = min(1, 2 × 126 / 2^125) = 5.92449152814e-36
+self_consistency_gsm8k_03112026_181106_970 × few_shot_gsm8k_10112026_003806_673
+b=128; c=1; ambas acertaram=17; ambas erraram=54
+Diferença = (128 - 1) / 200 × 100 = 63,50000000 pp
+p = min(1, 2 × 130 / 2^129) = 3.82035664017e-37
+self_consistency_gsm8k_04112026_064224_865 × few_shot_gsm8k_10112026_003629_320
+b=124; c=1; ambas acertaram=21; ambas erraram=54
+Diferença = (124 - 1) / 200 × 100 = 61,50000000 pp
+p = min(1, 2 × 126 / 2^125) = 5.92449152814e-36
+self_consistency_gsm8k_04112026_064224_865 × few_shot_gsm8k_10112026_003806_673
+b=128; c=1; ambas acertaram=17; ambas erraram=54
+Diferença = (128 - 1) / 200 × 100 = 63,50000000 pp
+p = min(1, 2 × 130 / 2^129) = 3.82035664017e-37
+self_consistency_gsm8k_05112026_104203_537 × few_shot_gsm8k_10112026_003629_320
+b=124; c=1; ambas acertaram=21; ambas erraram=54
+Diferença = (124 - 1) / 200 × 100 = 61,50000000 pp
+p = min(1, 2 × 126 / 2^125) = 5.92449152814e-36
+self_consistency_gsm8k_05112026_104203_537 × few_shot_gsm8k_10112026_003806_673
+b=128; c=1; ambas acertaram=17; ambas erraram=54
+Diferença = (128 - 1) / 200 × 100 = 63,50000000 pp
+p = min(1, 2 × 130 / 2^129) = 3.82035664017e-37
+Média das diferenças = (61,50000000 + 63,50000000 + 61,50000000 + 63,50000000 + 61,50000000 + 63,50000000) / 6 = 62,50000000 pp
+p mínimo=3.82035664017e-37; p máximo=5.92449152814e-36; significativas=6/6
+Tokens adicionais = 12.106,57500000 - 1.088,38500000 = 11.018,19000000
+ICER = 11.018,19000000 / (62,50000000) = 176,29104000
+Razão de tokens SC/FS = 11,12343059; atende 1000: True; atende 2000: True
+
+AQuA-RAT | 1200
+
+FS — execuções
+JSON (ID)                             | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio 
+--------------------------------------+---------+-------+----------+----------+---------------+-------------+-------------
+few_shot_aqua_rat_01112026_095918_674 | 64      | 136   | 200      | 32,0000  | 1.415,555000  | 177,310000  | 1.592,865000
+few_shot_aqua_rat_23102026_182538_594 | 62      | 138   | 200      | 31,0000  | 1.415,555000  | 174,000000  | 1.589,555000
+Acurácia = (64 + 62) / 400 × 100 = 31,50000000%
+Dispersão: 31,00000000 a 32,00000000%; n=2
+Tokens = (1.592,86500000 + 1.589,55500000) / 2 = 1.591,21000000
+Arquivo: few_shot/aqua_rat/limite_300_exemplos_10/few_shot_aqua_rat_01112026_095918_674.json
+Arquivo: few_shot/aqua_rat/limite_500_exemplos_10/few_shot_aqua_rat_23102026_182538_594.json
+
+CoT — execuções
+JSON (ID)                                     | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio 
+----------------------------------------------+---------+-------+----------+----------+---------------+-------------+-------------
+chain_of_thought_aqua_rat_10112026_090139_499 | 79      | 121   | 200      | 39,5000  | 2.575,555000  | 484,040000  | 3.059,595000
+chain_of_thought_aqua_rat_10112026_090451_319 | 80      | 120   | 200      | 40,0000  | 2.575,555000  | 469,970000  | 3.045,525000
+chain_of_thought_aqua_rat_31102026_205138_005 | 71      | 129   | 200      | 35,5000  | 2.575,555000  | 466,600000  | 3.042,155000
+chain_of_thought_aqua_rat_23102026_182358_684 | 76      | 124   | 200      | 38,0000  | 2.575,555000  | 453,570000  | 3.029,125000
+Acurácia = (79 + 80 + 71 + 76) / 800 × 100 = 38,25000000%
+Dispersão: 35,50000000 a 40,00000000%; n=4
+Tokens = (3.059,59500000 + 3.045,52500000 + 3.042,15500000 + 3.029,12500000) / 4 = 3.044,10000000
+Arquivo: chain_of_thought/aqua_rat/limite_200_exemplos_10/chain_of_thought_aqua_rat_10112026_090139_499.json
+Arquivo: chain_of_thought/aqua_rat/limite_200_exemplos_10/chain_of_thought_aqua_rat_10112026_090451_319.json
+Arquivo: chain_of_thought/aqua_rat/limite_300_exemplos_10/chain_of_thought_aqua_rat_31102026_205138_005.json
+Arquivo: chain_of_thought/aqua_rat/limite_500_exemplos_10/chain_of_thought_aqua_rat_23102026_182358_684.json
+
+SC — execuções
+JSON (ID)                                     | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média  | Total médio  
+----------------------------------------------+---------+-------+----------+----------+---------------+--------------+--------------
+self_consistency_aqua_rat_02112026_230152_194 | 99      | 101   | 200      | 49,5000  | 12.877,775000 | 2.096,120000 | 14.973,895000
+self_consistency_aqua_rat_03112026_001535_638 | 90      | 110   | 200      | 45,0000  | 12.877,775000 | 2.148,425000 | 15.026,200000
+self_consistency_aqua_rat_04112026_121642_917 | 99      | 101   | 200      | 49,5000  | 12.877,775000 | 2.096,120000 | 14.973,895000
+self_consistency_aqua_rat_01112026_185821_073 | 90      | 110   | 200      | 45,0000  | 12.877,775000 | 2.148,425000 | 15.026,200000
+self_consistency_aqua_rat_23102026_214529_970 | 97      | 103   | 200      | 48,5000  | 12.877,775000 | 2.034,700000 | 14.912,475000
+Acurácia = (99 + 90 + 99 + 90 + 97) / 1000 × 100 = 47,50000000%
+Dispersão: 45,00000000 a 49,50000000%; n=5
+Tokens = (14.973,89500000 + 15.026,20000000 + 14.973,89500000 + 15.026,20000000 + 14.912,47500000) / 5 = 14.982,53300000
+Arquivo: self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_02112026_230152_194.json
+Arquivo: self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_03112026_001535_638.json
+Arquivo: self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_04112026_121642_917.json
+Arquivo: self_consistency/aqua_rat/limite_300_exemplos_10/self_consistency_aqua_rat_01112026_185821_073.json
+Arquivo: self_consistency/aqua_rat/limite_500_exemplos_10/self_consistency_aqua_rat_23102026_214529_970.json
+
+SC × CoT — 20 comparações
+self_consistency_aqua_rat_02112026_230152_194 × chain_of_thought_aqua_rat_10112026_090139_499
+b=39; c=19; ambas acertaram=60; ambas erraram=82
+Diferença = (39 - 19) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1719026098532296 / 2^58) = 0.0119281397158
+self_consistency_aqua_rat_02112026_230152_194 × chain_of_thought_aqua_rat_10112026_090451_319
+b=38; c=19; ambas acertaram=61; ambas erraram=82
+Diferença = (38 - 19) / 200 × 100 = 9,50000000 pp
+p = min(1, 2 × 1178005033926998 / 2^57) = 0.0163481038974
+self_consistency_aqua_rat_02112026_230152_194 × chain_of_thought_aqua_rat_31102026_205138_005
+b=47; c=19; ambas acertaram=52; ambas erraram=82
+Diferença = (47 - 19) / 200 × 100 = 14,00000000 pp
+p = min(1, 2 × 27895427002439476 / 2^66) = 0.000756107063961
+self_consistency_aqua_rat_02112026_230152_194 × chain_of_thought_aqua_rat_23102026_182358_684
+b=40; c=17; ambas acertaram=59; ambas erraram=84
+Diferença = (40 - 17) / 200 × 100 = 11,50000000 pp
+p = min(1, 2 × 230695541089598 / 2^57) = 0.00320154376745
+self_consistency_aqua_rat_03112026_001535_638 × chain_of_thought_aqua_rat_10112026_090139_499
+b=33; c=22; ambas acertaram=57; ambas erraram=88
+Diferença = (33 - 22) / 200 × 100 = 5,50000000 pp
+p = min(1, 2 × 3188573121695417 / 2^55) = 0.17700136477
+self_consistency_aqua_rat_03112026_001535_638 × chain_of_thought_aqua_rat_10112026_090451_319
+b=32; c=22; ambas acertaram=58; ambas erraram=88
+Diferença = (32 - 22) / 200 × 100 = 5,00000000 pp
+p = min(1, 2 × 1984542648545776 / 2^54) = 0.220328494177
+self_consistency_aqua_rat_03112026_001535_638 × chain_of_thought_aqua_rat_31102026_205138_005
+b=36; c=17; ambas acertaram=54; ambas erraram=93
+Diferença = (36 - 17) / 200 × 100 = 9,50000000 pp
+p = min(1, 2 × 57017083602138 / 2^53) = 0.0126603358024
+self_consistency_aqua_rat_03112026_001535_638 × chain_of_thought_aqua_rat_23102026_182358_684
+b=33; c=19; ambas acertaram=57; ambas erraram=91
+Diferença = (33 - 19) / 200 × 100 = 7,00000000 pp
+p = min(1, 2 × 158513693883329 / 2^52) = 0.0703942210671
+self_consistency_aqua_rat_04112026_121642_917 × chain_of_thought_aqua_rat_10112026_090139_499
+b=39; c=19; ambas acertaram=60; ambas erraram=82
+Diferença = (39 - 19) / 200 × 100 = 10,00000000 pp
+p = min(1, 2 × 1719026098532296 / 2^58) = 0.0119281397158
+self_consistency_aqua_rat_04112026_121642_917 × chain_of_thought_aqua_rat_10112026_090451_319
+b=38; c=19; ambas acertaram=61; ambas erraram=82
+Diferença = (38 - 19) / 200 × 100 = 9,50000000 pp
+p = min(1, 2 × 1178005033926998 / 2^57) = 0.0163481038974
+self_consistency_aqua_rat_04112026_121642_917 × chain_of_thought_aqua_rat_31102026_205138_005
+b=47; c=19; ambas acertaram=52; ambas erraram=82
+Diferença = (47 - 19) / 200 × 100 = 14,00000000 pp
+p = min(1, 2 × 27895427002439476 / 2^66) = 0.000756107063961
+self_consistency_aqua_rat_04112026_121642_917 × chain_of_thought_aqua_rat_23102026_182358_684
+b=40; c=17; ambas acertaram=59; ambas erraram=84
+Diferença = (40 - 17) / 200 × 100 = 11,50000000 pp
+p = min(1, 2 × 230695541089598 / 2^57) = 0.00320154376745
+self_consistency_aqua_rat_01112026_185821_073 × chain_of_thought_aqua_rat_10112026_090139_499
+b=33; c=22; ambas acertaram=57; ambas erraram=88
+Diferença = (33 - 22) / 200 × 100 = 5,50000000 pp
+p = min(1, 2 × 3188573121695417 / 2^55) = 0.17700136477
+self_consistency_aqua_rat_01112026_185821_073 × chain_of_thought_aqua_rat_10112026_090451_319
+b=32; c=22; ambas acertaram=58; ambas erraram=88
+Diferença = (32 - 22) / 200 × 100 = 5,00000000 pp
+p = min(1, 2 × 1984542648545776 / 2^54) = 0.220328494177
+self_consistency_aqua_rat_01112026_185821_073 × chain_of_thought_aqua_rat_31102026_205138_005
+b=36; c=17; ambas acertaram=54; ambas erraram=93
+Diferença = (36 - 17) / 200 × 100 = 9,50000000 pp
+p = min(1, 2 × 57017083602138 / 2^53) = 0.0126603358024
+self_consistency_aqua_rat_01112026_185821_073 × chain_of_thought_aqua_rat_23102026_182358_684
+b=33; c=19; ambas acertaram=57; ambas erraram=91
+Diferença = (33 - 19) / 200 × 100 = 7,00000000 pp
+p = min(1, 2 × 158513693883329 / 2^52) = 0.0703942210671
+self_consistency_aqua_rat_23102026_214529_970 × chain_of_thought_aqua_rat_10112026_090139_499
+b=37; c=19; ambas acertaram=60; ambas erraram=84
+Diferença = (37 - 19) / 200 × 100 = 9,00000000 pp
+p = min(1, 2 × 801330506737399 / 2^56) = 0.0222413894729
+self_consistency_aqua_rat_23102026_214529_970 × chain_of_thought_aqua_rat_10112026_090451_319
+b=37; c=20; ambas acertaram=60; ambas erraram=83
+Diferença = (37 - 20) / 200 × 100 = 8,50000000 pp
+p = min(1, 2 × 2388274575638228 / 2^57) = 0.0331439677875
+self_consistency_aqua_rat_23102026_214529_970 × chain_of_thought_aqua_rat_31102026_205138_005
+b=45; c=19; ambas acertaram=52; ambas erraram=84
+Diferença = (45 - 19) / 200 × 100 = 13,00000000 pp
+p = min(1, 2 × 14414187542581429 / 2^64) = 0.00156278934483
+self_consistency_aqua_rat_23102026_214529_970 × chain_of_thought_aqua_rat_23102026_182358_684
+b=41; c=20; ambas acertaram=56; ambas erraram=83
+Diferença = (41 - 20) / 200 × 100 = 10,50000000 pp
+p = min(1, 2 × 11360252318843933 / 2^61) = 0.00985344819526
+Média das diferenças = (10,00000000 + 9,50000000 + 14,00000000 + 11,50000000 + 5,50000000 + 5,00000000 + 9,50000000 + 7,00000000 + 10,00000000 + 9,50000000 + 14,00000000 + 11,50000000 + 5,50000000 + 5,00000000 + 9,50000000 + 7,00000000 + 9,00000000 + 8,50000000 + 13,00000000 + 10,50000000) / 20 = 9,25000000 pp
+p mínimo=0.000756107063961; p máximo=0.220328494177; significativas=14/20
+Tokens adicionais = 14.982,53300000 - 3.044,10000000 = 11.938,43300000
+ICER = 11.938,43300000 / (9,25000000) = 1.290,64140541
+Razão de tokens SC/CoT = 4,92182681; atende 1000: False; atende 2000: False
+
+SC × FS — 10 comparações
+self_consistency_aqua_rat_02112026_230152_194 × few_shot_aqua_rat_01112026_095918_674
+b=56; c=21; ambas acertaram=43; ambas erraram=80
+Diferença = (56 - 21) / 200 × 100 = 17,50000000 pp
+p = min(1, 2 × 6207775075301862224 / 2^77) = 8.21592190301e-05
+self_consistency_aqua_rat_02112026_230152_194 × few_shot_aqua_rat_23102026_182538_594
+b=57; c=20; ambas acertaram=42; ambas erraram=81
+Diferença = (57 - 20) / 200 × 100 = 18,50000000 pp
+p = min(1, 2 × 2211058130414688244 / 2^77) = 2.92631106993e-05
+self_consistency_aqua_rat_03112026_001535_638 × few_shot_aqua_rat_01112026_095918_674
+b=53; c=27; ambas acertaram=37; ambas erraram=83
+Diferença = (53 - 27) / 200 × 100 = 13,00000000 pp
+p = min(1, 2 × 2942618622633241749660 / 2^80) = 0.00486815414956
+self_consistency_aqua_rat_03112026_001535_638 × few_shot_aqua_rat_23102026_182538_594
+b=52; c=24; ambas acertaram=38; ambas erraram=86
+Diferença = (52 - 24) / 200 × 100 = 14,00000000 pp
+p = min(1, 2 × 66561642350345705332 / 2^76) = 0.00176187200294
+self_consistency_aqua_rat_04112026_121642_917 × few_shot_aqua_rat_01112026_095918_674
+b=56; c=21; ambas acertaram=43; ambas erraram=80
+Diferença = (56 - 21) / 200 × 100 = 17,50000000 pp
+p = min(1, 2 × 6207775075301862224 / 2^77) = 8.21592190301e-05
+self_consistency_aqua_rat_04112026_121642_917 × few_shot_aqua_rat_23102026_182538_594
+b=57; c=20; ambas acertaram=42; ambas erraram=81
+Diferença = (57 - 20) / 200 × 100 = 18,50000000 pp
+p = min(1, 2 × 2211058130414688244 / 2^77) = 2.92631106993e-05
+self_consistency_aqua_rat_01112026_185821_073 × few_shot_aqua_rat_01112026_095918_674
+b=53; c=27; ambas acertaram=37; ambas erraram=83
+Diferença = (53 - 27) / 200 × 100 = 13,00000000 pp
+p = min(1, 2 × 2942618622633241749660 / 2^80) = 0.00486815414956
+self_consistency_aqua_rat_01112026_185821_073 × few_shot_aqua_rat_23102026_182538_594
+b=52; c=24; ambas acertaram=38; ambas erraram=86
+Diferença = (52 - 24) / 200 × 100 = 14,00000000 pp
+p = min(1, 2 × 66561642350345705332 / 2^76) = 0.00176187200294
+self_consistency_aqua_rat_23102026_214529_970 × few_shot_aqua_rat_01112026_095918_674
+b=54; c=21; ambas acertaram=43; ambas erraram=82
+Diferença = (54 - 21) / 200 × 100 = 16,50000000 pp
+p = min(1, 2 × 3330387194062342016 / 2^75) = 0.00017630923003
+self_consistency_aqua_rat_23102026_214529_970 × few_shot_aqua_rat_23102026_182538_594
+b=55; c=20; ambas acertaram=42; ambas erraram=83
+Diferença = (55 - 20) / 200 × 100 = 17,50000000 pp
+p = min(1, 2 × 1226851959911197816 / 2^75) = 6.49490019655e-05
+Média das diferenças = (17,50000000 + 18,50000000 + 13,00000000 + 14,00000000 + 17,50000000 + 18,50000000 + 13,00000000 + 14,00000000 + 16,50000000 + 17,50000000) / 10 = 16,00000000 pp
+p mínimo=2.92631106993e-05; p máximo=0.00486815414956; significativas=10/10
+Tokens adicionais = 14.982,53300000 - 1.591,21000000 = 13.391,32300000
+ICER = 13.391,32300000 / (16,00000000) = 836,95768750
+Razão de tokens SC/FS = 9,41581124; atende 1000: True; atende 2000: True
+
+AQuA-RAT | 2400
+
+FS — execuções
+JSON (ID)                             | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio 
+--------------------------------------+---------+-------+----------+----------+---------------+-------------+-------------
+few_shot_aqua_rat_10112026_015908_460 | 64      | 136   | 200      | 32,0000  | 1.415,555000  | 222,460000  | 1.638,015000
+few_shot_aqua_rat_10112026_025930_983 | 60      | 140   | 200      | 30,0000  | 1.415,555000  | 228,310000  | 1.643,865000
+Acurácia = (64 + 60) / 400 × 100 = 31,00000000%
+Dispersão: 30,00000000 a 32,00000000%; n=2
+Tokens = (1.638,01500000 + 1.643,86500000) / 2 = 1.640,94000000
+Arquivo: few_shot/aqua_rat/limite_200_exemplos_10/few_shot_aqua_rat_10112026_015908_460.json
+Arquivo: few_shot/aqua_rat/limite_200_exemplos_10/few_shot_aqua_rat_10112026_025930_983.json
+
+CoT — execuções
+JSON (ID)                                     | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio 
+----------------------------------------------+---------+-------+----------+----------+---------------+-------------+-------------
+chain_of_thought_aqua_rat_09112026_134546_966 | 86      | 114   | 200      | 43,0000  | 2.575,555000  | 700,750000  | 3.276,305000
+chain_of_thought_aqua_rat_09112026_165916_982 | 80      | 120   | 200      | 40,0000  | 2.575,555000  | 683,265000  | 3.258,820000
+Acurácia = (86 + 80) / 400 × 100 = 41,50000000%
+Dispersão: 40,00000000 a 43,00000000%; n=2
+Tokens = (3.276,30500000 + 3.258,82000000) / 2 = 3.267,56250000
+Arquivo: chain_of_thought/aqua_rat/limite_200_exemplos_10/chain_of_thought_aqua_rat_09112026_134546_966.json
+Arquivo: chain_of_thought/aqua_rat/limite_200_exemplos_10/chain_of_thought_aqua_rat_09112026_165916_982.json
+
+SC — execuções
+JSON (ID)                                     | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média  | Total médio  
+----------------------------------------------+---------+-------+----------+----------+---------------+--------------+--------------
+self_consistency_aqua_rat_04112026_124157_905 | 89      | 111   | 200      | 44,5000  | 12.877,775000 | 2.817,670000 | 15.695,445000
+self_consistency_aqua_rat_05112026_164632_416 | 89      | 111   | 200      | 44,5000  | 12.877,775000 | 2.828,365000 | 15.706,140000
+Acurácia = (89 + 89) / 400 × 100 = 44,50000000%
+Dispersão: 44,50000000 a 44,50000000%; n=2
+Tokens = (15.695,44500000 + 15.706,14000000) / 2 = 15.700,79250000
+Arquivo: self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_04112026_124157_905.json
+Arquivo: self_consistency/aqua_rat/limite_200_exemplos_10/self_consistency_aqua_rat_05112026_164632_416.json
+
+SC × CoT — 4 comparações
+self_consistency_aqua_rat_04112026_124157_905 × chain_of_thought_aqua_rat_09112026_134546_966
+b=31; c=28; ambas acertaram=58; ambas erraram=83
+Diferença = (31 - 28) / 200 × 100 = 1,50000000 pp
+p = min(1, 2 × 229098085369281032 / 2^59) = 0.794843653983
+self_consistency_aqua_rat_04112026_124157_905 × chain_of_thought_aqua_rat_09112026_165916_982
+b=31; c=22; ambas acertaram=58; ambas erraram=89
+Diferença = (31 - 22) / 200 × 100 = 4,50000000 pp
+p = min(1, 2 × 1223534191056928 / 2^53) = 0.271679166066
+self_consistency_aqua_rat_05112026_164632_416 × chain_of_thought_aqua_rat_09112026_134546_966
+b=31; c=28; ambas acertaram=58; ambas erraram=83
+Diferença = (31 - 28) / 200 × 100 = 1,50000000 pp
+p = min(1, 2 × 229098085369281032 / 2^59) = 0.794843653983
+self_consistency_aqua_rat_05112026_164632_416 × chain_of_thought_aqua_rat_09112026_165916_982
+b=31; c=22; ambas acertaram=58; ambas erraram=89
+Diferença = (31 - 22) / 200 × 100 = 4,50000000 pp
+p = min(1, 2 × 1223534191056928 / 2^53) = 0.271679166066
+Média das diferenças = (1,50000000 + 4,50000000 + 1,50000000 + 4,50000000) / 4 = 3,00000000 pp
+p mínimo=0.271679166066; p máximo=0.794843653983; significativas=0/4
+Tokens adicionais = 15.700,79250000 - 3.267,56250000 = 12.433,23000000
+ICER = 12.433,23000000 / (3,00000000) = 4.144,41000000
+Razão de tokens SC/CoT = 4,80504734; atende 1000: False; atende 2000: False
+
+SC × FS — 4 comparações
+self_consistency_aqua_rat_04112026_124157_905 × few_shot_aqua_rat_10112026_015908_460
+b=51; c=26; ambas acertaram=38; ambas erraram=85
+Diferença = (51 - 26) / 200 × 100 = 12,50000000 pp
+p = min(1, 2 × 443578146707413536848 / 2^77) = 0.00587070788974
+self_consistency_aqua_rat_04112026_124157_905 × few_shot_aqua_rat_10112026_025930_983
+b=56; c=27; ambas acertaram=33; ambas erraram=84
+Diferença = (56 - 27) / 200 × 100 = 14,50000000 pp
+p = min(1, 2 × 9339858564933324186592 / 2^83) = 0.00193143748223
+self_consistency_aqua_rat_05112026_164632_416 × few_shot_aqua_rat_10112026_015908_460
+b=51; c=26; ambas acertaram=38; ambas erraram=85
+Diferença = (51 - 26) / 200 × 100 = 12,50000000 pp
+p = min(1, 2 × 443578146707413536848 / 2^77) = 0.00587070788974
+self_consistency_aqua_rat_05112026_164632_416 × few_shot_aqua_rat_10112026_025930_983
+b=56; c=27; ambas acertaram=33; ambas erraram=84
+Diferença = (56 - 27) / 200 × 100 = 14,50000000 pp
+p = min(1, 2 × 9339858564933324186592 / 2^83) = 0.00193143748223
+Média das diferenças = (12,50000000 + 14,50000000 + 12,50000000 + 14,50000000) / 4 = 13,50000000 pp
+p mínimo=0.00193143748223; p máximo=0.00587070788974; significativas=4/4
+Tokens adicionais = 15.700,79250000 - 1.640,94000000 = 14.059,85250000
+ICER = 14.059,85250000 / (13,50000000) = 1.041,47055556
+Razão de tokens SC/FS = 9,56816977; atende 1000: False; atende 2000: True
+
+Censo Escolar | 1200
+
+FS — execuções
+JSON (ID)                          | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio  
+-----------------------------------+---------+-------+----------+----------+---------------+-------------+--------------
+few_shot_censo_01112026_111329_820 | 9       | 35    | 44       | 20,4545  | 18.247,045455 | 738,863636  | 18.985,909091
+few_shot_censo_24102026_165026_358 | 6       | 38    | 44       | 13,6364  | 18.469,227273 | 723,045455  | 19.192,272727
+Acurácia = (9 + 6) / 88 × 100 = 17,04545455%
+Dispersão: 13,63636364 a 20,45454545%; n=2
+Tokens = (18.985,90909091 + 19.192,27272727) / 2 = 19.089,09090909
+Arquivo: few_shot/censo/limite_todos_exemplos_6/few_shot_censo_01112026_111329_820.final.json
+Arquivo: few_shot/censo/limite_todos_exemplos_6/few_shot_censo_24102026_165026_358.final.json
+
+CoT — execuções
+JSON (ID)                                              | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio  
+-------------------------------------------------------+---------+-------+----------+----------+---------------+-------------+--------------
+chain_of_thought_censo_10112026_111223_836_recuperacao | 6       | 38    | 44       | 13,6364  | 16.480,863636 | 529,318182  | 17.010,181818
+chain_of_thought_censo_10112026_113438_387             | 11      | 33    | 44       | 25,0000  | 16.887,886364 | 542,590909  | 17.430,477273
+chain_of_thought_censo_24102026_165056_552             | 1       | 43    | 44       | 2,2727   | 22.612,522727 | 739,772727  | 23.352,295455
+Acurácia = (6 + 11 + 1) / 132 × 100 = 13,63636364%
+Dispersão: 2,27272727 a 25,00000000%; n=3
+Tokens = (17.010,18181818 + 17.430,47727273 + 23.352,29545455) / 3 = 19.264,31818182
+Arquivo: chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_10112026_111223_836_recuperacao.final.json
+Arquivo: chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_10112026_113438_387.final.json
+Arquivo: chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_24102026_165056_552.final.json
+
+SC — execuções
+JSON (ID)                                  | Acertos | Erros | Questões | Acurácia | Entrada média  | Saída média  | Total médio   
+-------------------------------------------+---------+-------+----------+----------+----------------+--------------+---------------
+self_consistency_censo_03112026_085936_418 | 3       | 41    | 44       | 6,8182   | 107.833,363636 | 5.551,886364 | 113.385,250000
+self_consistency_censo_03112026_104526_347 | 4       | 40    | 44       | 9,0909   | 105.466,545455 | 5.316,204545 | 110.782,750000
+self_consistency_censo_03112026_200059_571 | 6       | 38    | 44       | 13,6364  | 106.040,750000 | 5.070,340909 | 111.111,090909
+self_consistency_censo_04112026_221348_220 | 5       | 39    | 44       | 11,3636  | 104.397,363636 | 5.112,681818 | 109.510,045455
+Acurácia = (3 + 4 + 6 + 5) / 176 × 100 = 10,22727273%
+Dispersão: 6,81818182 a 13,63636364%; n=4
+Tokens = (113.385,25000000 + 110.782,75000000 + 111.111,09090909 + 109.510,04545455) / 4 = 111.197,28409091
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_03112026_085936_418.final.json
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_03112026_104526_347.final.json
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_03112026_200059_571.final.json
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_04112026_221348_220.final.json
+
+SC × CoT — 12 comparações
+self_consistency_censo_03112026_085936_418 × chain_of_thought_censo_10112026_111223_836_recuperacao
+b=1; c=4; ambas acertaram=2; ambas erraram=37
+Diferença = (1 - 4) / 44 × 100 = -6,81818182 pp
+p = min(1, 2 × 6 / 2^5) = 0.375
+self_consistency_censo_03112026_085936_418 × chain_of_thought_censo_10112026_113438_387
+b=1; c=9; ambas acertaram=2; ambas erraram=32
+Diferença = (1 - 9) / 44 × 100 = -18,18181818 pp
+p = min(1, 2 × 11 / 2^10) = 0.021484375
+self_consistency_censo_03112026_085936_418 × chain_of_thought_censo_24102026_165056_552
+b=3; c=1; ambas acertaram=0; ambas erraram=40
+Diferença = (3 - 1) / 44 × 100 = 4,54545455 pp
+p = min(1, 2 × 5 / 2^4) = 0.625
+self_consistency_censo_03112026_104526_347 × chain_of_thought_censo_10112026_111223_836_recuperacao
+b=2; c=4; ambas acertaram=2; ambas erraram=36
+Diferença = (2 - 4) / 44 × 100 = -4,54545455 pp
+p = min(1, 2 × 22 / 2^6) = 0.6875
+self_consistency_censo_03112026_104526_347 × chain_of_thought_censo_10112026_113438_387
+b=2; c=9; ambas acertaram=2; ambas erraram=31
+Diferença = (2 - 9) / 44 × 100 = -15,90909091 pp
+p = min(1, 2 × 67 / 2^11) = 0.0654296875
+self_consistency_censo_03112026_104526_347 × chain_of_thought_censo_24102026_165056_552
+b=4; c=1; ambas acertaram=0; ambas erraram=39
+Diferença = (4 - 1) / 44 × 100 = 6,81818182 pp
+p = min(1, 2 × 6 / 2^5) = 0.375
+self_consistency_censo_03112026_200059_571 × chain_of_thought_censo_10112026_111223_836_recuperacao
+b=2; c=2; ambas acertaram=4; ambas erraram=36
+Diferença = (2 - 2) / 44 × 100 = 0,00000000 pp
+p = min(1, 2 × 11 / 2^4) = 1
+self_consistency_censo_03112026_200059_571 × chain_of_thought_censo_10112026_113438_387
+b=1; c=6; ambas acertaram=5; ambas erraram=32
+Diferença = (1 - 6) / 44 × 100 = -11,36363636 pp
+p = min(1, 2 × 8 / 2^7) = 0.125
+self_consistency_censo_03112026_200059_571 × chain_of_thought_censo_24102026_165056_552
+b=6; c=1; ambas acertaram=0; ambas erraram=37
+Diferença = (6 - 1) / 44 × 100 = 11,36363636 pp
+p = min(1, 2 × 8 / 2^7) = 0.125
+self_consistency_censo_04112026_221348_220 × chain_of_thought_censo_10112026_111223_836_recuperacao
+b=1; c=2; ambas acertaram=4; ambas erraram=37
+Diferença = (1 - 2) / 44 × 100 = -2,27272727 pp
+p = min(1, 2 × 4 / 2^3) = 1
+self_consistency_censo_04112026_221348_220 × chain_of_thought_censo_10112026_113438_387
+b=0; c=6; ambas acertaram=5; ambas erraram=33
+Diferença = (0 - 6) / 44 × 100 = -13,63636364 pp
+p = min(1, 2 × 1 / 2^6) = 0.03125
+self_consistency_censo_04112026_221348_220 × chain_of_thought_censo_24102026_165056_552
+b=5; c=1; ambas acertaram=0; ambas erraram=38
+Diferença = (5 - 1) / 44 × 100 = 9,09090909 pp
+p = min(1, 2 × 7 / 2^6) = 0.21875
+Média das diferenças = (-6,81818182 + -18,18181818 + 4,54545455 + -4,54545455 + -15,90909091 + 6,81818182 + 0,00000000 + -11,36363636 + 11,36363636 + -2,27272727 + -13,63636364 + 9,09090909) / 12 = -3,40909091 pp
+p mínimo=0.021484375; p máximo=1; significativas=2/12
+Tokens adicionais = 111.197,28409091 - 19.264,31818182 = 91.932,96590909
+ICER não se aplica: sem ganho de acurácia.
+Razão de tokens SC/CoT = 5,77218893; atende 1000: False; atende 2000: False
+
+SC × FS — 8 comparações
+self_consistency_censo_03112026_085936_418 × few_shot_censo_01112026_111329_820
+b=1; c=7; ambas acertaram=2; ambas erraram=34
+Diferença = (1 - 7) / 44 × 100 = -13,63636364 pp
+p = min(1, 2 × 9 / 2^8) = 0.0703125
+self_consistency_censo_03112026_085936_418 × few_shot_censo_24102026_165026_358
+b=1; c=4; ambas acertaram=2; ambas erraram=37
+Diferença = (1 - 4) / 44 × 100 = -6,81818182 pp
+p = min(1, 2 × 6 / 2^5) = 0.375
+self_consistency_censo_03112026_104526_347 × few_shot_censo_01112026_111329_820
+b=2; c=7; ambas acertaram=2; ambas erraram=33
+Diferença = (2 - 7) / 44 × 100 = -11,36363636 pp
+p = min(1, 2 × 46 / 2^9) = 0.1796875
+self_consistency_censo_03112026_104526_347 × few_shot_censo_24102026_165026_358
+b=2; c=4; ambas acertaram=2; ambas erraram=36
+Diferença = (2 - 4) / 44 × 100 = -4,54545455 pp
+p = min(1, 2 × 22 / 2^6) = 0.6875
+self_consistency_censo_03112026_200059_571 × few_shot_censo_01112026_111329_820
+b=3; c=6; ambas acertaram=3; ambas erraram=32
+Diferença = (3 - 6) / 44 × 100 = -6,81818182 pp
+p = min(1, 2 × 130 / 2^9) = 0.5078125
+self_consistency_censo_03112026_200059_571 × few_shot_censo_24102026_165026_358
+b=3; c=3; ambas acertaram=3; ambas erraram=35
+Diferença = (3 - 3) / 44 × 100 = 0,00000000 pp
+p = min(1, 2 × 42 / 2^6) = 1
+self_consistency_censo_04112026_221348_220 × few_shot_censo_01112026_111329_820
+b=2; c=6; ambas acertaram=3; ambas erraram=33
+Diferença = (2 - 6) / 44 × 100 = -9,09090909 pp
+p = min(1, 2 × 37 / 2^8) = 0.2890625
+self_consistency_censo_04112026_221348_220 × few_shot_censo_24102026_165026_358
+b=2; c=3; ambas acertaram=3; ambas erraram=36
+Diferença = (2 - 3) / 44 × 100 = -2,27272727 pp
+p = min(1, 2 × 16 / 2^5) = 1
+Média das diferenças = (-13,63636364 + -6,81818182 + -11,36363636 + -4,54545455 + -6,81818182 + 0,00000000 + -9,09090909 + -2,27272727) / 8 = -6,81818182 pp
+p mínimo=0.0703125; p máximo=1; significativas=0/8
+Tokens adicionais = 111.197,28409091 - 19.089,09090909 = 92.108,19318182
+ICER não se aplica: sem ganho de acurácia.
+Razão de tokens SC/FS = 5,82517442; atende 1000: False; atende 2000: False
+
+Censo Escolar | 2400
+
+FS — execuções
+JSON (ID)                                      | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio  
+-----------------------------------------------+---------+-------+----------+----------+---------------+-------------+--------------
+few_shot_censo_10112026_025919_976_recuperacao | 10      | 34    | 44       | 22,7273  | 15.669,204545 | 694,886364  | 16.364,090909
+few_shot_censo_10112026_040924_646             | 9       | 35    | 44       | 20,4545  | 15.826,568182 | 788,931818  | 16.615,500000
+Acurácia = (10 + 9) / 88 × 100 = 21,59090909%
+Dispersão: 20,45454545 a 22,72727273%; n=2
+Tokens = (16.364,09090909 + 16.615,50000000) / 2 = 16.489,79545455
+Arquivo: few_shot/censo/limite_todos_exemplos_6/few_shot_censo_10112026_025919_976_recuperacao.final.json
+Arquivo: few_shot/censo/limite_todos_exemplos_6/few_shot_censo_10112026_040924_646.final.json
+
+CoT — execuções
+JSON (ID)                                              | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio  
+-------------------------------------------------------+---------+-------+----------+----------+---------------+-------------+--------------
+chain_of_thought_censo_09112026_213647_659_recuperacao | 5       | 39    | 44       | 11,3636  | 15.735,318182 | 623,454545  | 16.358,772727
+chain_of_thought_censo_09112026_213816_160_recuperacao | 7       | 37    | 44       | 15,9091  | 16.347,113636 | 567,386364  | 16.914,500000
+Acurácia = (5 + 7) / 88 × 100 = 13,63636364%
+Dispersão: 11,36363636 a 15,90909091%; n=2
+Tokens = (16.358,77272727 + 16.914,50000000) / 2 = 16.636,63636364
+Arquivo: chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_09112026_213647_659_recuperacao.final.json
+Arquivo: chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_09112026_213816_160_recuperacao.final.json
+
+SC — execuções
+JSON (ID)                                              | Acertos | Erros | Questões | Acurácia | Entrada média  | Saída média  | Total médio   
+-------------------------------------------------------+---------+-------+----------+----------+----------------+--------------+---------------
+self_consistency_censo_05112026_023410_580             | 3       | 41    | 44       | 6,8182   | 106.595,181818 | 5.979,750000 | 112.574,931818
+self_consistency_censo_06112026_101955_256_recuperacao | 3       | 41    | 44       | 6,8182   | 108.519,886364 | 6.093,318182 | 114.613,204545
+Acurácia = (3 + 3) / 88 × 100 = 6,81818182%
+Dispersão: 6,81818182 a 6,81818182%; n=2
+Tokens = (112.574,93181818 + 114.613,20454545) / 2 = 113.594,06818182
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_05112026_023410_580.final.json
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_06112026_101955_256_recuperacao.final.json
+
+SC × CoT — 4 comparações
+self_consistency_censo_05112026_023410_580 × chain_of_thought_censo_09112026_213647_659_recuperacao
+b=1; c=3; ambas acertaram=2; ambas erraram=38
+Diferença = (1 - 3) / 44 × 100 = -4,54545455 pp
+p = min(1, 2 × 5 / 2^4) = 0.625
+self_consistency_censo_05112026_023410_580 × chain_of_thought_censo_09112026_213816_160_recuperacao
+b=0; c=4; ambas acertaram=3; ambas erraram=37
+Diferença = (0 - 4) / 44 × 100 = -9,09090909 pp
+p = min(1, 2 × 1 / 2^4) = 0.125
+self_consistency_censo_06112026_101955_256_recuperacao × chain_of_thought_censo_09112026_213647_659_recuperacao
+b=1; c=3; ambas acertaram=2; ambas erraram=38
+Diferença = (1 - 3) / 44 × 100 = -4,54545455 pp
+p = min(1, 2 × 5 / 2^4) = 0.625
+self_consistency_censo_06112026_101955_256_recuperacao × chain_of_thought_censo_09112026_213816_160_recuperacao
+b=0; c=4; ambas acertaram=3; ambas erraram=37
+Diferença = (0 - 4) / 44 × 100 = -9,09090909 pp
+p = min(1, 2 × 1 / 2^4) = 0.125
+Média das diferenças = (-4,54545455 + -9,09090909 + -4,54545455 + -9,09090909) / 4 = -6,81818182 pp
+p mínimo=0.125; p máximo=0.625; significativas=0/4
+Tokens adicionais = 113.594,06818182 - 16.636,63636364 = 96.957,43181818
+ICER não se aplica: sem ganho de acurácia.
+Razão de tokens SC/CoT = 6,82794681; atende 1000: False; atende 2000: False
+
+SC × FS — 4 comparações
+self_consistency_censo_05112026_023410_580 × few_shot_censo_10112026_025919_976_recuperacao
+b=0; c=7; ambas acertaram=3; ambas erraram=34
+Diferença = (0 - 7) / 44 × 100 = -15,90909091 pp
+p = min(1, 2 × 1 / 2^7) = 0.015625
+self_consistency_censo_05112026_023410_580 × few_shot_censo_10112026_040924_646
+b=1; c=7; ambas acertaram=2; ambas erraram=34
+Diferença = (1 - 7) / 44 × 100 = -13,63636364 pp
+p = min(1, 2 × 9 / 2^8) = 0.0703125
+self_consistency_censo_06112026_101955_256_recuperacao × few_shot_censo_10112026_025919_976_recuperacao
+b=0; c=7; ambas acertaram=3; ambas erraram=34
+Diferença = (0 - 7) / 44 × 100 = -15,90909091 pp
+p = min(1, 2 × 1 / 2^7) = 0.015625
+self_consistency_censo_06112026_101955_256_recuperacao × few_shot_censo_10112026_040924_646
+b=0; c=6; ambas acertaram=3; ambas erraram=35
+Diferença = (0 - 6) / 44 × 100 = -13,63636364 pp
+p = min(1, 2 × 1 / 2^6) = 0.03125
+Média das diferenças = (-15,90909091 + -13,63636364 + -15,90909091 + -13,63636364) / 4 = -14,77272727 pp
+p mínimo=0.015625; p máximo=0.0703125; significativas=3/4
+Tokens adicionais = 113.594,06818182 - 16.489,79545455 = 97.104,27272727
+ICER não se aplica: sem ganho de acurácia.
+Razão de tokens SC/FS = 6,88874938; atende 1000: False; atende 2000: False
+
+Análise de sensibilidade — Censo 1200
+Métrica               | Sem suspeita  | Com suspeita   
+----------------------+---------------+----------------
+Execuções             | 4             | 5              
+Avaliações            | 176           | 220            
+Acertos               | 18            | 18             
+Acurácia (%)          | 10,2          | 8,2            
+Mínimo (%)            | 6,8           | 0,0            
+Máximo (%)            | 13,6          | 13,6           
+Tokens                | 111.197       | 112.956        
+Diferença (pp) SC/CoT | -3,4          | -5,5           
+Comparações SC/CoT    | 12            | 15             
+Razão tokens SC/CoT   | 5,8           | 5,9            
+p SC/CoT              | 0,021 a 1,000 | < 0,001 a 1,000
+Diferença (pp) SC/FS  | -6,8          | -8,9           
+Comparações SC/FS     | 8             | 10             
+Razão tokens SC/FS    | 5,8           | 5,9            
+p SC/FS               | 0,070 a 1,000 | 0,004 a 1,000  
+
+FS — execuções
+JSON (ID)                          | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio  
+-----------------------------------+---------+-------+----------+----------+---------------+-------------+--------------
+few_shot_censo_01112026_111329_820 | 9       | 35    | 44       | 20,4545  | 18.247,045455 | 738,863636  | 18.985,909091
+few_shot_censo_24102026_165026_358 | 6       | 38    | 44       | 13,6364  | 18.469,227273 | 723,045455  | 19.192,272727
+Acurácia = (9 + 6) / 88 × 100 = 17,04545455%
+Dispersão: 13,63636364 a 20,45454545%; n=2
+Tokens = (18.985,90909091 + 19.192,27272727) / 2 = 19.089,09090909
+Arquivo: few_shot/censo/limite_todos_exemplos_6/few_shot_censo_01112026_111329_820.final.json
+Arquivo: few_shot/censo/limite_todos_exemplos_6/few_shot_censo_24102026_165026_358.final.json
+
+CoT — execuções
+JSON (ID)                                              | Acertos | Erros | Questões | Acurácia | Entrada média | Saída média | Total médio  
+-------------------------------------------------------+---------+-------+----------+----------+---------------+-------------+--------------
+chain_of_thought_censo_10112026_111223_836_recuperacao | 6       | 38    | 44       | 13,6364  | 16.480,863636 | 529,318182  | 17.010,181818
+chain_of_thought_censo_10112026_113438_387             | 11      | 33    | 44       | 25,0000  | 16.887,886364 | 542,590909  | 17.430,477273
+chain_of_thought_censo_24102026_165056_552             | 1       | 43    | 44       | 2,2727   | 22.612,522727 | 739,772727  | 23.352,295455
+Acurácia = (6 + 11 + 1) / 132 × 100 = 13,63636364%
+Dispersão: 2,27272727 a 25,00000000%; n=3
+Tokens = (17.010,18181818 + 17.430,47727273 + 23.352,29545455) / 3 = 19.264,31818182
+Arquivo: chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_10112026_111223_836_recuperacao.final.json
+Arquivo: chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_10112026_113438_387.final.json
+Arquivo: chain_of_thought/censo/limite_todos_exemplos_6/chain_of_thought_censo_24102026_165056_552.final.json
+
+SC — execuções
+JSON (ID)                                  | Acertos | Erros | Questões | Acurácia | Entrada média  | Saída média  | Total médio   
+-------------------------------------------+---------+-------+----------+----------+----------------+--------------+---------------
+self_consistency_censo_02112026_105203_661 | 0       | 44    | 44       | 0,0000   | 114.609,068182 | 5.383,954545 | 119.993,022727
+self_consistency_censo_03112026_085936_418 | 3       | 41    | 44       | 6,8182   | 107.833,363636 | 5.551,886364 | 113.385,250000
+self_consistency_censo_03112026_104526_347 | 4       | 40    | 44       | 9,0909   | 105.466,545455 | 5.316,204545 | 110.782,750000
+self_consistency_censo_03112026_200059_571 | 6       | 38    | 44       | 13,6364  | 106.040,750000 | 5.070,340909 | 111.111,090909
+self_consistency_censo_04112026_221348_220 | 5       | 39    | 44       | 11,3636  | 104.397,363636 | 5.112,681818 | 109.510,045455
+Acurácia = (0 + 3 + 4 + 6 + 5) / 220 × 100 = 8,18181818%
+Dispersão: 0,00000000 a 13,63636364%; n=5
+Tokens = (119.993,02272727 + 113.385,25000000 + 110.782,75000000 + 111.111,09090909 + 109.510,04545455) / 5 = 112.956,43181818
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_02112026_105203_661.final.json
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_03112026_085936_418.final.json
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_03112026_104526_347.final.json
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_03112026_200059_571.final.json
+Arquivo: self_consistency/censo/limite_todos_exemplos_6/self_consistency_censo_04112026_221348_220.final.json
+
+SC × CoT — 15 comparações
+self_consistency_censo_02112026_105203_661 × chain_of_thought_censo_10112026_111223_836_recuperacao
+b=0; c=6; ambas acertaram=0; ambas erraram=38
+Diferença = (0 - 6) / 44 × 100 = -13,63636364 pp
+p = min(1, 2 × 1 / 2^6) = 0.03125
+self_consistency_censo_02112026_105203_661 × chain_of_thought_censo_10112026_113438_387
+b=0; c=11; ambas acertaram=0; ambas erraram=33
+Diferença = (0 - 11) / 44 × 100 = -25,00000000 pp
+p = min(1, 2 × 1 / 2^11) = 0.0009765625
+self_consistency_censo_02112026_105203_661 × chain_of_thought_censo_24102026_165056_552
+b=0; c=1; ambas acertaram=0; ambas erraram=43
+Diferença = (0 - 1) / 44 × 100 = -2,27272727 pp
+p = min(1, 2 × 1 / 2^1) = 1
+self_consistency_censo_03112026_085936_418 × chain_of_thought_censo_10112026_111223_836_recuperacao
+b=1; c=4; ambas acertaram=2; ambas erraram=37
+Diferença = (1 - 4) / 44 × 100 = -6,81818182 pp
+p = min(1, 2 × 6 / 2^5) = 0.375
+self_consistency_censo_03112026_085936_418 × chain_of_thought_censo_10112026_113438_387
+b=1; c=9; ambas acertaram=2; ambas erraram=32
+Diferença = (1 - 9) / 44 × 100 = -18,18181818 pp
+p = min(1, 2 × 11 / 2^10) = 0.021484375
+self_consistency_censo_03112026_085936_418 × chain_of_thought_censo_24102026_165056_552
+b=3; c=1; ambas acertaram=0; ambas erraram=40
+Diferença = (3 - 1) / 44 × 100 = 4,54545455 pp
+p = min(1, 2 × 5 / 2^4) = 0.625
+self_consistency_censo_03112026_104526_347 × chain_of_thought_censo_10112026_111223_836_recuperacao
+b=2; c=4; ambas acertaram=2; ambas erraram=36
+Diferença = (2 - 4) / 44 × 100 = -4,54545455 pp
+p = min(1, 2 × 22 / 2^6) = 0.6875
+self_consistency_censo_03112026_104526_347 × chain_of_thought_censo_10112026_113438_387
+b=2; c=9; ambas acertaram=2; ambas erraram=31
+Diferença = (2 - 9) / 44 × 100 = -15,90909091 pp
+p = min(1, 2 × 67 / 2^11) = 0.0654296875
+self_consistency_censo_03112026_104526_347 × chain_of_thought_censo_24102026_165056_552
+b=4; c=1; ambas acertaram=0; ambas erraram=39
+Diferença = (4 - 1) / 44 × 100 = 6,81818182 pp
+p = min(1, 2 × 6 / 2^5) = 0.375
+self_consistency_censo_03112026_200059_571 × chain_of_thought_censo_10112026_111223_836_recuperacao
+b=2; c=2; ambas acertaram=4; ambas erraram=36
+Diferença = (2 - 2) / 44 × 100 = 0,00000000 pp
+p = min(1, 2 × 11 / 2^4) = 1
+self_consistency_censo_03112026_200059_571 × chain_of_thought_censo_10112026_113438_387
+b=1; c=6; ambas acertaram=5; ambas erraram=32
+Diferença = (1 - 6) / 44 × 100 = -11,36363636 pp
+p = min(1, 2 × 8 / 2^7) = 0.125
+self_consistency_censo_03112026_200059_571 × chain_of_thought_censo_24102026_165056_552
+b=6; c=1; ambas acertaram=0; ambas erraram=37
+Diferença = (6 - 1) / 44 × 100 = 11,36363636 pp
+p = min(1, 2 × 8 / 2^7) = 0.125
+self_consistency_censo_04112026_221348_220 × chain_of_thought_censo_10112026_111223_836_recuperacao
+b=1; c=2; ambas acertaram=4; ambas erraram=37
+Diferença = (1 - 2) / 44 × 100 = -2,27272727 pp
+p = min(1, 2 × 4 / 2^3) = 1
+self_consistency_censo_04112026_221348_220 × chain_of_thought_censo_10112026_113438_387
+b=0; c=6; ambas acertaram=5; ambas erraram=33
+Diferença = (0 - 6) / 44 × 100 = -13,63636364 pp
+p = min(1, 2 × 1 / 2^6) = 0.03125
+self_consistency_censo_04112026_221348_220 × chain_of_thought_censo_24102026_165056_552
+b=5; c=1; ambas acertaram=0; ambas erraram=38
+Diferença = (5 - 1) / 44 × 100 = 9,09090909 pp
+p = min(1, 2 × 7 / 2^6) = 0.21875
+Média das diferenças = (-13,63636364 + -25,00000000 + -2,27272727 + -6,81818182 + -18,18181818 + 4,54545455 + -4,54545455 + -15,90909091 + 6,81818182 + 0,00000000 + -11,36363636 + 11,36363636 + -2,27272727 + -13,63636364 + 9,09090909) / 15 = -5,45454545 pp
+p mínimo=0.0009765625; p máximo=1; significativas=4/15
+Tokens adicionais = 112.956,43181818 - 19.264,31818182 = 93.692,11363636
+ICER não se aplica: sem ganho de acurácia.
+Razão de tokens SC/CoT = 5,86350530; atende 1000: False; atende 2000: False
+
+SC × FS — 10 comparações
+self_consistency_censo_02112026_105203_661 × few_shot_censo_01112026_111329_820
+b=0; c=9; ambas acertaram=0; ambas erraram=35
+Diferença = (0 - 9) / 44 × 100 = -20,45454545 pp
+p = min(1, 2 × 1 / 2^9) = 0.00390625
+self_consistency_censo_02112026_105203_661 × few_shot_censo_24102026_165026_358
+b=0; c=6; ambas acertaram=0; ambas erraram=38
+Diferença = (0 - 6) / 44 × 100 = -13,63636364 pp
+p = min(1, 2 × 1 / 2^6) = 0.03125
+self_consistency_censo_03112026_085936_418 × few_shot_censo_01112026_111329_820
+b=1; c=7; ambas acertaram=2; ambas erraram=34
+Diferença = (1 - 7) / 44 × 100 = -13,63636364 pp
+p = min(1, 2 × 9 / 2^8) = 0.0703125
+self_consistency_censo_03112026_085936_418 × few_shot_censo_24102026_165026_358
+b=1; c=4; ambas acertaram=2; ambas erraram=37
+Diferença = (1 - 4) / 44 × 100 = -6,81818182 pp
+p = min(1, 2 × 6 / 2^5) = 0.375
+self_consistency_censo_03112026_104526_347 × few_shot_censo_01112026_111329_820
+b=2; c=7; ambas acertaram=2; ambas erraram=33
+Diferença = (2 - 7) / 44 × 100 = -11,36363636 pp
+p = min(1, 2 × 46 / 2^9) = 0.1796875
+self_consistency_censo_03112026_104526_347 × few_shot_censo_24102026_165026_358
+b=2; c=4; ambas acertaram=2; ambas erraram=36
+Diferença = (2 - 4) / 44 × 100 = -4,54545455 pp
+p = min(1, 2 × 22 / 2^6) = 0.6875
+self_consistency_censo_03112026_200059_571 × few_shot_censo_01112026_111329_820
+b=3; c=6; ambas acertaram=3; ambas erraram=32
+Diferença = (3 - 6) / 44 × 100 = -6,81818182 pp
+p = min(1, 2 × 130 / 2^9) = 0.5078125
+self_consistency_censo_03112026_200059_571 × few_shot_censo_24102026_165026_358
+b=3; c=3; ambas acertaram=3; ambas erraram=35
+Diferença = (3 - 3) / 44 × 100 = 0,00000000 pp
+p = min(1, 2 × 42 / 2^6) = 1
+self_consistency_censo_04112026_221348_220 × few_shot_censo_01112026_111329_820
+b=2; c=6; ambas acertaram=3; ambas erraram=33
+Diferença = (2 - 6) / 44 × 100 = -9,09090909 pp
+p = min(1, 2 × 37 / 2^8) = 0.2890625
+self_consistency_censo_04112026_221348_220 × few_shot_censo_24102026_165026_358
+b=2; c=3; ambas acertaram=3; ambas erraram=36
+Diferença = (2 - 3) / 44 × 100 = -2,27272727 pp
+p = min(1, 2 × 16 / 2^5) = 1
+Média das diferenças = (-20,45454545 + -13,63636364 + -13,63636364 + -6,81818182 + -11,36363636 + -4,54545455 + -6,81818182 + 0,00000000 + -9,09090909 + -2,27272727) / 10 = -8,86363636 pp
+p mínimo=0.00390625; p máximo=1; significativas=2/10
+Tokens adicionais = 112.956,43181818 - 19.089,09090909 = 93.867,34090909
+ICER não se aplica: sem ganho de acurácia.
+Razão de tokens SC/FS = 5,91732903; atende 1000: False; atende 2000: False
